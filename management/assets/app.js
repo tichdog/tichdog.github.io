@@ -394,7 +394,7 @@
       const hint = document.createElement('p')
       hint.className = 'search-empty'
       hint.innerHTML =
-        '<strong>Начните вводить запрос</strong>Поиск идёт по всем главам и разделам документации.'
+        '<strong>Начните вводить запрос</strong>Поиск идёт по всем разделам документации.'
       searchResults.appendChild(hint)
 
       if (searchStatus) {
@@ -615,23 +615,15 @@
   })
 
   // ---------------------------------------------------------------------------
-  // Scroll spy for the on-page table of contents and sidebar sections
+  // Scroll spy for the on-page table of contents
   // ---------------------------------------------------------------------------
 
   const headings = $$('.prose h2[id], .prose h3[id]')
   const tocLinks = $$('.toc-list a[href^="#"]')
-  const sidebarSectionLinks = $$('.nav-sections a[href*="#"]')
 
   function setActiveHeading(id) {
     tocLinks.forEach((link) => {
       link.classList.toggle('active', link.getAttribute('href') === `#${id}`)
-    })
-
-    sidebarSectionLinks.forEach((link) => {
-      const href = link.getAttribute('href') ?? ''
-      const hashIndex = href.indexOf('#')
-      const hash = hashIndex === -1 ? '' : href.slice(hashIndex)
-      link.classList.toggle('active', hash === `#${id}`)
     })
   }
 

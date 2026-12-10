@@ -7,8 +7,8 @@
   <meta name="description" content="JWT, роли, Argon2, ручной вход без EIOS, ограничения и чек-лист для production.">
   <meta name="theme-color" content="#0b4c8c">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=857467087e7b">
-  <link rel="stylesheet" href="assets/pygments.css?v=857467087e7b">
+  <link rel="stylesheet" href="assets/style.css?v=c22586b497fa">
+  <link rel="stylesheet" href="assets/pygments.css?v=c22586b497fa">
   <script>
     (() => {
       try {
@@ -43,12 +43,12 @@
     </a>
 
     <div class="header-actions">
-      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+      <button class="search-trigger" type="button" data-search-open aria-haspopup="dialog">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5"></circle>
           <path d="m16 16 4.5 4.5"></path>
         </svg>
-        <span>Поиск по документации</span>
+        <span>Поиск</span>
         <kbd>Ctrl K</kbd>
       </button>
 
@@ -76,11 +76,10 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-inner">
       <div class="sidebar-head">
-        <span class="sidebar-kicker">Документация</span>
-        <span class="sidebar-version">Electiv · 2026</span>
+        <a class="sidebar-title" href="index.html">Документация по Electiv</a>
       </div>
-      <nav class="sidebar-nav" aria-label="Главы документации">
-        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page active"><a href="security.html" data-nav-page="security" aria-current="page"><span class="nav-number">05</span><span>Безопасность</span></a><ul class="nav-sections"><li><a href="security.html#chto-zashchishchaet-sistema">Что защищает система</a></li><li><a href="security.html#autentifikatsiya">Аутентификация</a></li><li><a href="security.html#avtorizatsiya">Авторизация</a></li><li><a href="security.html#ruchnoy-vkhod-bez-eios">Ручной вход без EIOS</a></li><li><a href="security.html#validatsiya-vvoda">Валидация ввода</a></li><li><a href="security.html#sekrety-i-konfiguratsiya">Секреты и конфигурация</a></li><li><a href="security.html#transport-i-zagolovki">Транспорт и заголовки</a></li><li><a href="security.html#dannye-i-privatnost">Данные и приватность</a></li><li><a href="security.html#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="security.html#chek-list-production">Чек-лист production</a></li><li><a href="security.html#reagirovanie-na-intsident">Реагирование на инцидент</a></li><li><a href="security.html#svyazannoe">Связанное</a></li></ul></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span class="nav-number">13</span><span>Локализация</span></a></li></ul>
+      <nav class="sidebar-nav" aria-label="Разделы документации">
+        <details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Начало</span></summary><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span>Обзор</span></a></li></ul></details><details class="nav-group" open><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Система</span></summary><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span>Архитектура</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span>База данных</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span>Backend</span></a></li><li class="nav-page"><a href="api.html" data-nav-page="api"><span>API</span></a></li><li class="nav-page active"><a href="security.html" data-nav-page="security" aria-current="page"><span>Безопасность</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Интерфейс</span></summary><ul class="nav-pages"><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span>Админ-панель</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span>Локализация</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Правила</span></summary><ul class="nav-pages"><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span>Excel</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Эксплуатация</span></summary><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span>Разработка</span></a></li></ul></details>
       </nav>
       <div class="sidebar-footer">
         <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
@@ -92,24 +91,9 @@
   <main class="main" id="content">
     <div class="content-grid">
       <article class="article">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="index.html">Документация</a>
-          <span class="sep">/</span>
-          <span>Архитектура</span>
-          <span class="sep">/</span>
-          <span>Безопасность</span>
-        </nav>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Документация</a><span class="sep">/</span><span>Система</span><span class="sep">/</span><span>Безопасность</span></nav>
 
-        <header class="page-header">
-          <p class="page-kicker">Глава 05 · Архитектура</p>
-          <h1>Безопасность</h1>
-          <p class="page-lead">JWT, роли, Argon2, ручной вход без EIOS, ограничения и чек-лист для production.</p>
-          <div class="page-meta">
-            <span>Собрано 10.12.2026</span>
-            <a href="https://github.com/tichdog/management/blob/main/docs/security.md" target="_blank" rel="noopener">Исходник на GitHub</a>
-            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
-          </div>
-        </header>
+        <header class="page-header"><h1>Безопасность</h1><p class="page-lead">JWT, роли, Argon2, ручной вход без EIOS, ограничения и чек-лист для production.</p><div class="page-meta"><span>Собрано 10.12.2026</span><a href="https://github.com/tichdog/management/blob/main/docs/security.md" target="_blank" rel="noopener">Исходник на GitHub</a><a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a></div></header>
 
         <div class="prose">
           <p>Документ описывает фактическую модель безопасности Electiv: как проверяются
@@ -128,8 +112,11 @@
   доступные ему элективы.</li>
 <li><strong>Целостность.</strong> Уникальные и check-ограничения БД не дают создать дубли
   заявок и некорректные приоритеты.</li>
-<li><strong>Секреты.</strong> <code>SECRET_KEY</code> и пароль PostgreSQL берутся из переменных
-  окружения и не коммитятся.</li>
+<li><strong>Секреты.</strong> <code>SECRET_KEY</code> и пароли БД лежат в <code>.secrets/</code> и монтируются как
+  Docker secrets; в Git они не попадают.</li>
+<li><strong>Заголовки.</strong> CSP, HSTS, <code>nosniff</code>, <code>X-Frame-Options</code>, <code>Permissions-Policy</code>
+  и <code>no-store</code> для API.</li>
+<li><strong>БД.</strong> Приложение работает ролью без прав на DDL.</li>
 </ul>
 <h2 id="autentifikatsiya">Аутентификация<a class="heading-link" href="#autentifikatsiya" aria-label="Скопировать ссылку на раздел «Аутентификация»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <h3 id="parol">Пароль<a class="heading-link" href="#parol" aria-label="Скопировать ссылку на раздел «Пароль»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
@@ -137,40 +124,96 @@
 <li>Хеширование — Argon2 через <code>pwdlib.PasswordHash.recommended()</code>.</li>
 <li>Проверка выполняется в <code>asyncio.to_thread</code>, чтобы Argon2 не блокировал
   event loop.</li>
+<li>Одновременно выполняется не больше <code>AUTH_HASH_CONCURRENCY</code> проверок
+  (по умолчанию 4). Один Argon2id-хеш занимает около 64 МБ, поэтому без
+  ограничения десяток параллельных запросов мог бы съесть память небольшой
+  виртуальной машины.</li>
 <li>В БД хранится только <code>users.password_hash</code>.</li>
+<li>Для несуществующего логина проверяется dummy-хеш: время ответа не
+  отличается от реального пользователя.</li>
 <li>Сообщение при неверном логине и пароле одинаковое:
-  <code>401 Incorrect username or password</code>. Это не даёт отличить существующий
-  логин от несуществующего.</li>
-<li>Если пользователь найден, но <code>is_active = false</code>, возвращается
+  <code>401 Incorrect username or password</code>.</li>
+<li>Если пароль верный, но <code>is_active = false</code>, возвращается
   <code>403 Inactive user</code>.</li>
 </ul>
+<p>Публичные auth-эндпоинты ограничены по частоте:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Лимит по умолчанию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /auth/login</code> на логин</td>
+<td>10 попыток / 5 минут</td>
+</tr>
+<tr>
+<td><code>POST /auth/login</code> и <code>/auth/login/manual</code> на IP</td>
+<td>1200 запросов / 5 минут</td>
+</tr>
+<tr>
+<td><code>POST /auth/login/manual</code> на ФИО+группу</td>
+<td>10 попыток / 10 минут</td>
+</tr>
+<tr>
+<td>Новые учётные записи через ручной вход</td>
+<td>1200 / час</td>
+</tr>
+<tr>
+<td><code>GET /auth/groups</code> на IP</td>
+<td>1200 / минуту</td>
+</tr>
+</tbody>
+</table></div>
+<p>При превышении возвращается <code>429</code> с <code>Retry-After</code>. Лимиты хранятся в памяти
+процесса; при нескольких workers нужен Redis или лимиты на внешнем прокси.
+IP берётся из первого адреса <code>X-Forwarded-For</code>, поэтому внешний reverse proxy
+должен сам перезаписывать этот заголовок, а не пропускать значение клиента.</p>
 <h3 id="jwt">JWT<a class="heading-link" href="#jwt" aria-label="Скопировать ссылку на раздел «JWT»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p>Токен создаётся <code>create_access_token(subject)</code>:</p>
+<p>Токен создаётся <code>create_access_token(subject, token_version)</code>:</p>
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"42"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ver"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"iat"</span><span class="p">:</span><span class="w"> </span><span class="mi">1764850000</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"exp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1764853600</span>
+<span class="w">  </span><span class="nt">"exp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1764879200</span>
 <span class="p">}</span>
 </code></pre></div></figure>
 
 <ul>
 <li>алгоритм — <code>JWT_ALGORITHM</code> (по умолчанию <code>HS256</code>);</li>
 <li>секрет — <code>SECRET_KEY</code>;</li>
-<li>срок — <code>ACCESS_TOKEN_EXPIRE_MINUTES</code> (по умолчанию 60 минут);</li>
+<li>срок — <code>ACCESS_TOKEN_EXPIRE_MINUTES</code> (по умолчанию 480 минут, 8 часов);</li>
 <li><code>sub</code> — строковый <code>id</code> пользователя;</li>
+<li><code>ver</code> — версия токена пользователя;</li>
 <li>роли, курса и группы в токене нет.</li>
 </ul>
 <p>На каждом защищённом запросе <code>get_current_user</code>:</p>
 <ol>
 <li>извлекает Bearer-токен;</li>
-<li>проверяет подпись и срок;</li>
+<li>проверяет подпись, срок и обязательные claims <code>sub</code>, <code>ver</code>, <code>iat</code>, <code>exp</code>;</li>
 <li>приводит <code>sub</code> к <code>int</code>;</li>
 <li>загружает пользователя из БД;</li>
+<li>сравнивает <code>ver</code> с <code>users.token_version</code>;</li>
 <li>проверяет <code>is_active</code>.</li>
 </ol>
-<p>Преимущество: изменение роли, курса или блокировка действуют сразу, без
-перевыпуска токена. Обратная сторона: каждый запрос делает дополнительный
-<code>SELECT</code> пользователя; это осознанный обмен простоты на актуальность.</p>
+<p>Если версия не совпала, возвращается <code>401</code>: токен был отозван. Версия
+увеличивается при:</p>
+<ul>
+<li><code>POST /auth/logout</code> — выход со всех устройств;</li>
+<li>сбросе пароля через <code>scripts/create_admin --reset-password</code>.</li>
+</ul>
+<p>Токены, выданные до появления <code>ver</code>, после обновления не принимаются — один
+раз нужно войти заново.</p>
+<h3 id="prodlenie-sessii">Продление сессии<a class="heading-link" href="#prodlenie-sessii" aria-label="Скопировать ссылку на раздел «Продление сессии»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><code>POST /auth/refresh</code> принимает действующий Bearer-токен и возвращает новый
+с тем же <code>token_version</code>. Это не refresh-токен и не новая сессия: пока токен
+валиден, его можно продлить.</p>
+<p>Фронтенд вызывает <code>/auth/refresh</code> при загрузке страницы, при возврате на
+вкладку, при восстановлении сети и раз в 30 минут. Поэтому 8-часовой токен
+не истекает посреди работы, пока вкладка открыта. Если вкладка была закрыта
+дольше 8 часов, потребуется повторный вход.</p>
 <h3 id="khranenie-tokena">Хранение токена<a class="heading-link" href="#khranenie-tokena" aria-label="Скопировать ссылку на раздел «Хранение токена»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <p>Фронтенд хранит JWT в <code>localStorage</code> под ключом <code>electiv_access_token</code>.
 Токен добавляется в заголовок <code>Authorization: Bearer &lt;token&gt;</code>.</p>
@@ -178,14 +221,16 @@
 <ul>
 <li>токен доступен JavaScript на странице; XSS может его украсть;</li>
 <li>нет HttpOnly-cookie и CSRF-защиты, потому что токен передаётся заголовком;</li>
-<li>«Выйти» удаляет токен из <code>localStorage</code>, но не отзывает его на сервере;</li>
-<li>после истечения токена защищённый запрос вернёт <code>401</code>, и пользователю нужно
-  войти снова;</li>
-<li>refresh-токена нет.</li>
+<li>риск XSS снижен CSP: <code>script-src 'self'</code>, инлайн-скриптов в <code>index.html</code>
+  нет;</li>
+<li>«Выйти» вызывает <code>POST /auth/logout</code>, который увеличивает
+  <code>token_version</code> и отзывает все токены пользователя, а затем очищает
+  <code>localStorage</code>;</li>
+<li>после истечения токена защищённый запрос вернёт <code>401</code>;</li>
+<li>отдельного refresh-токена нет, но есть продление действующего токена.</li>
 </ul>
 <p>Для текущего внутреннего приложения это приемлемый компромисс. При повышении
-требований можно перейти на HttpOnly-cookie + CSRF или на короткоживущие
-access-токены с refresh и серверным списком отзыва.</p>
+требований можно перейти на HttpOnly-cookie + CSRF.</p>
 <h2 id="avtorizatsiya">Авторизация<a class="heading-link" href="#avtorizatsiya" aria-label="Скопировать ссылку на раздел «Авторизация»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="table-wrap"><table>
 <thead>
@@ -208,7 +253,11 @@ access-токены с refresh и серверным списком отзыва
 <td>публичный</td>
 </tr>
 <tr>
-<td><code>/auth/me</code>, <code>/periods/current</code>, <code>/electives</code>, <code>/applications/me</code></td>
+<td><code>/auth/me</code>, <code>/auth/refresh</code>, <code>/auth/logout</code></td>
+<td>любой авторизованный пользователь</td>
+</tr>
+<tr>
+<td><code>/periods/current</code>, <code>/electives</code>, <code>/applications/me</code></td>
 <td>любой авторизованный пользователь</td>
 </tr>
 <tr>
@@ -237,23 +286,33 @@ access-токены с refresh и серверным списком отзыва
 <h2 id="ruchnoy-vkhod-bez-eios">Ручной вход без EIOS<a class="heading-link" href="#ruchnoy-vkhod-bez-eios" aria-label="Скопировать ссылку на раздел «Ручной вход без EIOS»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Пока EIOS не подключён, работает <code>POST /api/v1/auth/login/manual</code>:</p>
 <ul>
-<li>личность подтверждается только парой «ФИО + группа»;</li>
+<li>личность подтверждается только парой «ФИО + группа»; выбранный курс должен
+  совпадать с годом поступления группы;</li>
 <li>пароль не запрашивается;</li>
 <li>если студент с такой парой уже есть, используется его учётная запись;</li>
 <li>если нет — создаётся <code>eios-fallback-&lt;hash&gt;</code> со случайным паролем;</li>
 <li>при каждом входе ФИО, группа и курс обновляются.</li>
 </ul>
 <p>Это <strong>не безопасная аутентификация</strong>: любой, кто знает ФИО и группу
-однокурсника, может войти под ним и подать заявку. Механизм предназначен
-только для периода, пока EIOS недоступен, и не должен использоваться в
-production без дополнительного контроля.</p>
-<p>Что можно сделать до подключения EIOS:</p>
+однокурсника, может войти под ним и подать заявку. Лимиты снижают массовое
+создание аккаунтов и DoS, но не мешают подмене конкретного студента.</p>
+<p>Ограничения, которые уже действуют:</p>
 <ul>
-<li>ограничить доступ к приложению по IP/VPN или basic auth на reverse proxy;</li>
-<li>отключить ручной вход в production, если он не нужен;</li>
+<li>не больше 10 попыток на пару «ФИО + группа» за 10 минут;</li>
+<li>общий лимит новых учётных записей — 1200 в час;</li>
+<li>лимит запросов на IP;</li>
+<li>Argon2 выполняется не более чем в 4 потока;</li>
+<li>каждое создание аккаунта можно увидеть в логах приложения.</li>
+</ul>
+<p>Что остаётся сделать до EIOS:</p>
+<ul>
+<li>загрузить официальный ростер студентов и запретить автосоздание аккаунтов;</li>
+<li>либо ограничить доступ к приложению по IP/VPN или basic auth на reverse
+  proxy;</li>
 <li>включить аудит и мониторинг входов;</li>
 <li>как можно быстрее заменить <code>auth.py</code>/<code>deps.py</code> на OAuth2/OIDC EIOS.</li>
 </ul>
+<p>Лимиты настраиваются переменными <code>AUTH_*</code> (<code>backend/app/core/config.py</code>).</p>
 <h2 id="validatsiya-vvoda">Валидация ввода<a class="heading-link" href="#validatsiya-vvoda" aria-label="Скопировать ссылку на раздел «Валидация ввода»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="table-wrap"><table>
 <thead>
@@ -304,6 +363,42 @@ production без дополнительного контроля.</p>
 приложении не используется. Excel-ячейки не рендерятся в HTML. Тексты ошибок
 бэкенда выводятся как текст.</p>
 <h2 id="sekrety-i-konfiguratsiya">Секреты и конфигурация<a class="heading-link" href="#sekrety-i-konfiguratsiya" aria-label="Скопировать ссылку на раздел «Секреты и конфигурация»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>В Docker секреты не передаются через <code>environment</code> и не видны в
+<code>docker inspect</code>. Они лежат в <code>.secrets/</code> и монтируются как Docker secrets:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.secrets/secret_key</code></td>
+<td>подпись JWT</td>
+</tr>
+<tr>
+<td><code>.secrets/postgres_password</code></td>
+<td>пароль владельца БД (только миграции)</td>
+</tr>
+<tr>
+<td><code>.secrets/app_db_password</code></td>
+<td>пароль ограниченной роли <code>electiv_app</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Создать файлы:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/init_secrets.py
+</code></pre></div></figure>
+
+<p>Скрипт не печатает значения и не перезаписывает существующие файлы.
+Каталог <code>.secrets/</code> закрыт (0700), а файлы доступны на чтение (0644):
+Compose монтирует <code>file</code>-секреты как bind-mount, и non-root пользователь
+контейнера должен их прочитать. <code>.secrets/</code> и <code>.env</code> не коммитятся.</p>
+<p>Не удаляйте <code>.secrets/postgres_password</code>, пока существует том <code>pgdata</code>:
+пароль владельца хранится внутри БД, и новый файл с другим паролем сломает
+подключение. Пароль роли приложения (<code>app_db_password</code>) можно менять —
+<code>migrate</code> применит его при следующем запуске.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -315,13 +410,18 @@ production без дополнительного контроля.</p>
 <tbody>
 <tr>
 <td><code>SECRET_KEY</code></td>
-<td><code>.env</code> / переменная окружения</td>
+<td><code>.secrets/secret_key</code></td>
 <td>длинная случайная строка; смена инвалидирует все токены</td>
 </tr>
 <tr>
 <td><code>POSTGRES_PASSWORD</code></td>
-<td><code>.env</code> / Docker secret</td>
-<td>длинный пароль без <code>$</code> для Compose</td>
+<td><code>.secrets/postgres_password</code></td>
+<td>длинный случайный пароль владельца БД</td>
+</tr>
+<tr>
+<td><code>APP_DB_PASSWORD</code></td>
+<td><code>.secrets/app_db_password</code></td>
+<td>пароль роли приложения без DDL</td>
 </tr>
 <tr>
 <td><code>ADMIN_PASSWORD</code></td>
@@ -339,23 +439,54 @@ production без дополнительного контроля.</p>
 <ul>
 <li><code>.env</code> не коммитится; в репозитории только <code>.env.example</code> и
   <code>.env.docker.example</code>;</li>
+<li><code>APP_ENV=production</code> требует <code>DEBUG=false</code> и <code>SECRET_KEY</code> не короче
+  32 символов; иначе backend не стартует;</li>
 <li>не передавайте пароль администратора аргументом командной строки:
   <code>create_admin.py</code> читает <code>ADMIN_PASSWORD</code> или спрашивает интерактивно;</li>
 <li>после переноса БД пароли остаются прежними; при необходимости смените их
   через <code>create_admin --reset-password</code>;</li>
-<li>при компрометации <code>SECRET_KEY</code> замените его: все выданные JWT станут
-  недействительными.</li>
+<li>при компрометации <code>SECRET_KEY</code> замените файл <code>.secrets/secret_key</code> и
+  перезапустите backend: все выданные JWT станут недействительными.</li>
 </ul>
+<h3 id="rol-bd">Роль БД<a class="heading-link" href="#rol-bd" aria-label="Скопировать ссылку на раздел «Роль БД»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>PostgreSQL-образ создаёт владельца <code>POSTGRES_USER</code>. Backend подключается
+ролью <code>APP_DB_USER</code> (<code>electiv_app</code>):</p>
+<ul>
+<li>у неё есть <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> и доступ к
+  последовательностям;</li>
+<li>нет прав на <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code> и других DDL;</li>
+<li>роль создаётся и обновляется скриптом <code>scripts/ensure_app_role.py</code> в
+  одноразовом <code>migrate</code>-сервисе.</li>
+</ul>
+<p>Если приложение взломают, атакующий получит данные приложения, но не сможет
+менять схему или создавать свои таблицы.</p>
 <h2 id="transport-i-zagolovki">Транспорт и заголовки<a class="heading-link" href="#transport-i-zagolovki" aria-label="Скопировать ссылку на раздел «Транспорт и заголовки»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>В Docker фронтенд и API находятся на одном origin за nginx. nginx добавляет:</p>
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>X-Content-Type-Options: nosniff
 X-Frame-Options: SAMEORIGIN
 Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: default-src 'self'; script-src 'self'; ...
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Strict-Transport-Security: max-age=31536000
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
 </code></pre></div></figure>
 
-<p>Для production рекомендуется HTTPS на внешнем reverse proxy (nginx/Caddy) и
-<code>APP_BIND=127.0.0.1</code>, чтобы порт приложения не был доступен напрямую.
-Подробности — в <a href="deployment.html#https-i-reverse-proxy">развёртывании</a>.</p>
+<p>CSP:</p>
+<ul>
+<li><code>script-src 'self'</code> — разрешены только свои JS-файлы; инлайн-скрипт темы
+  вынесен в <code>public/theme-init.js</code>;</li>
+<li><code>style-src 'self' 'unsafe-inline'</code> — React использует inline-стили;</li>
+<li><code>img-src 'self'</code> — favicon и логотипы лежат локально, внешний Tildacdn
+  больше не нужен;</li>
+<li><code>connect-src 'self'</code> — API на том же origin.</li>
+</ul>
+<p>Для API (<code>/api/</code>) дополнительно отдаётся <code>Cache-Control: no-store</code>, чтобы
+ФИО, заявки и админские списки не кешировались браузером или прокси.</p>
+<p>HSTS вступает в силу только когда страница уже открыта по HTTPS. TLS
+терминируется на внешнем reverse proxy; <code>APP_BIND=127.0.0.1</code> не даёт обойти
+HTTPS через прямой порт. Подробности — в
+<a href="deployment.html#https-i-reverse-proxy">развёртывании</a>.</p>
 <p>CORS:</p>
 <ul>
 <li>в Docker обычно <code>CORS_ORIGINS=[]</code>, потому что origin один;</li>
@@ -372,8 +503,12 @@ Referrer-Policy: strict-origin-when-cross-origin
   аккуратно, как и саму БД.</li>
 <li>Логи приложения не должны содержать токены и пароли. Uvicorn по умолчанию
   не логирует тело запроса; не включайте подробный debug в production.</li>
-<li>Swagger (<code>/docs</code>) и OpenAPI (<code>/openapi.json</code>) публичны. Если это
-  нежелательно, закройте их на reverse proxy или отключите в FastAPI.</li>
+<li>Swagger (<code>/docs</code>) и OpenAPI (<code>/openapi.json</code>) включены в FastAPI, но
+  внутренний nginx проксирует только <code>/api/</code>, поэтому снаружи они отдают
+  SPA. Если backend когда-нибудь откроют напрямую или добавят проксирование
+  корня, закройте их отдельно.</li>
+<li><code>.secrets/</code> и <code>backups/</code> содержат секреты и персональные данные; доступ к
+  ним должен быть только у администратора сервера.</li>
 </ul>
 <h2 id="izvestnye-ogranicheniya">Известные ограничения<a class="heading-link" href="#izvestnye-ogranicheniya" aria-label="Скопировать ссылку на раздел «Известные ограничения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <div class="table-wrap"><table>
@@ -386,34 +521,19 @@ Referrer-Policy: strict-origin-when-cross-origin
 </thead>
 <tbody>
 <tr>
-<td>Нет rate limiting</td>
-<td>перебор паролей, нагрузка на Argon2</td>
-<td>добавить лимиты на nginx/API или reverse proxy</td>
+<td>Ручной вход по ФИО и группе</td>
+<td>вход под чужим именем</td>
+<td>ростер + запрет автосоздания, VPN/IP allowlist или EIOS</td>
 </tr>
 <tr>
-<td>Нет блокировки после неудачных попыток</td>
-<td>brute force</td>
-<td>WAF/ fail2ban / счётчик попыток</td>
+<td>Нет EIOS</td>
+<td>нельзя подтвердить личность</td>
+<td>подключить EIOS/OIDC</td>
 </tr>
 <tr>
 <td>JWT в localStorage</td>
 <td>кража при XSS</td>
-<td>CSP, запрет inline-скриптов, переход на HttpOnly-cookie</td>
-</tr>
-<tr>
-<td>Нет отзыва токенов</td>
-<td>украденный токен живёт до истечения</td>
-<td>сократить TTL, добавить версию токена/blacklist</td>
-</tr>
-<tr>
-<td>Нет refresh-токена</td>
-<td>пользователь выходит после истечения</td>
-<td>перевыпуск или refresh-поток</td>
-</tr>
-<tr>
-<td>Ручной вход по ФИО и группе</td>
-<td>вход под чужим именем</td>
-<td>не использовать в production без EIOS/VPN</td>
+<td>CSP уже включён; в перспективе HttpOnly-cookie</td>
 </tr>
 <tr>
 <td>Нет аудита</td>
@@ -421,9 +541,14 @@ Referrer-Policy: strict-origin-when-cross-origin
 <td>логировать админ-операции и входы</td>
 </tr>
 <tr>
-<td>Публичные <code>/docs</code></td>
-<td>раскрытие контракта API</td>
-<td>ограничить на reverse proxy</td>
+<td>Rate limiting в памяти процесса</td>
+<td>при нескольких workers лимиты отдельные</td>
+<td>один worker или Redis/внешний прокси</td>
+</tr>
+<tr>
+<td>Публичный <code>/health/db</code></td>
+<td>раскрытие статуса БД, лишняя нагрузка</td>
+<td>закрыть на reverse proxy, если не нужен</td>
 </tr>
 <tr>
 <td>Нет CSRF-токена</td>
@@ -431,46 +556,62 @@ Referrer-Policy: strict-origin-when-cross-origin
 <td>добавить при смене схемы</td>
 </tr>
 <tr>
-<td><code>is_active</code> проверяется после загрузки</td>
-<td>отключение действует сразу</td>
-<td>уже учтено</td>
-</tr>
-<tr>
 <td>Пароль администратора минимум 10 символов</td>
 <td>слабее рекомендуемого</td>
 <td>использовать 16+ и менеджер паролей</td>
+</tr>
+<tr>
+<td>Нет MFA</td>
+<td>украденный пароль админа даёт полный доступ</td>
+<td>TOTP/SSO для админов</td>
+</tr>
+<tr>
+<td>Тестовые пользователи</td>
+<td>известный пароль, мусор в распределении</td>
+<td>не запускать seed-скрипты в production</td>
+</tr>
+<tr>
+<td>Бэкапы на той же VM</td>
+<td>потеря при отказе диска/шифровальщике</td>
+<td>регулярно копировать дампы за пределы VM</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="chek-list-production">Чек-лист production<a class="heading-link" href="#chek-list-production" aria-label="Скопировать ссылку на раздел «Чек-лист production»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
-<li>[ ] <code>SECRET_KEY</code> заменён на случайный, не <code>change-me</code>.</li>
-<li>[ ] <code>POSTGRES_PASSWORD</code> длинный и уникальный; <code>.env</code> не в Git.</li>
+<li>[ ] <code>python scripts/init_secrets.py</code> выполнен; <code>.secrets/</code> не в Git.</li>
+<li>[ ] <code>APP_ENV=production</code>, <code>DEBUG=false</code>; backend стартует с валидацией
+  секрета.</li>
 <li>[ ] Приложение доступно только по HTTPS.</li>
 <li>[ ] <code>APP_BIND=127.0.0.1</code>, если впереди reverse proxy.</li>
-<li>[ ] <code>APP_ENV=production</code>, <code>DEBUG=false</code>.</li>
 <li>[ ] <code>CORS_ORIGINS=[]</code> при одном origin.</li>
 <li>[ ] Тестовые пользователи и демо-данные не перенесены в production.</li>
 <li>[ ] Администратор создан через <code>create_admin</code>, пароль сохранён в менеджере.</li>
-<li>[ ] Ручной вход без EIOS отключён или ограничен сетевым доступом.</li>
-<li>[ ] Настроены backup и проверка восстановления.</li>
-<li>[ ] Настроены логи и мониторинг <code>503</code>, <code>500</code>, <code>401</code>.</li>
-<li>[ ] <code>/docs</code> и <code>/openapi.json</code> закрыты, если не нужны публично.</li>
+<li>[ ] Ручной вход ограничен сетевым доступом (VPN/IP allowlist) и/или
+  ростером студентов.</li>
+<li>[ ] Настроены backup (<code>scripts/backup_db.sh</code>) и проверка восстановления.</li>
+<li>[ ] Копия бэкапов хранится вне VM.</li>
+<li>[ ] Настроены логи и мониторинг <code>429</code>, <code>503</code>, <code>500</code>, <code>401</code>.</li>
 <li>[ ] Проверено, что студенческий токен получает <code>403</code> на <code>/admin/*</code>.</li>
+<li>[ ] Проверено, что после <code>POST /auth/logout</code> старый токен получает <code>401</code>.</li>
+<li>[ ] Проверено, что роль <code>electiv_app</code> не является суперпользователем.</li>
 </ul>
 <h2 id="reagirovanie-na-intsident">Реагирование на инцидент<a class="heading-link" href="#reagirovanie-na-intsident" aria-label="Скопировать ссылку на раздел «Реагирование на инцидент»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ol>
-<li><strong>Утечка <code>SECRET_KEY</code>.</strong> Заменить секрет и перезапустить backend; все
-   токены станут недействительными, пользователи войдут заново.</li>
-<li><strong>Утечка пароля БД.</strong> Сменить пароль PostgreSQL, обновить <code>.env</code>,
-   перезапустить backend и <code>migrate</code>.</li>
+<li><strong>Утечка <code>SECRET_KEY</code>.</strong> Заменить <code>.secrets/secret_key</code> и перезапустить
+   backend; все токены станут недействительными, пользователи войдут заново.</li>
+<li><strong>Утечка пароля БД.</strong> Сменить пароль в <code>.secrets/postgres_password</code>,
+   перезапустить <code>db</code>, затем <code>migrate</code> и <code>backend</code>. Пароль роли приложения
+   меняется в <code>.secrets/app_db_password</code> и применяется через <code>migrate</code>.</li>
 <li><strong>Компрометация администратора.</strong> Сбросить пароль:
-   <code>python -m scripts.create_admin --username admin --reset-password</code>; при
-   необходимости отключить учётную запись в БД (<code>is_active=false</code>) и проверить
-   журналы.</li>
+   <code>docker compose exec backend python -m scripts.create_admin --username admin --reset-password</code>.
+   Скрипт увеличивает <code>token_version</code>, поэтому старые токены перестают
+   работать. При необходимости отключить учётную запись (<code>is_active=false</code>)
+   и проверить журналы.</li>
 <li><strong>Подозрительные заявки.</strong> Проверить <code>applications.student_eios_id</code>,
-   <code>submitted_at</code>, входы в reverse proxy; при необходимости удалить заявку
-   SQL-запросом (API удаления не имеет).</li>
+   <code>submitted_at</code>, входы в reverse proxy; при необходимости отменить заявку
+   в админ-панели (<code>DELETE /admin/applications/{id}</code>) и попросить студента
+   подать её заново.</li>
 <li><strong>Утечка Excel.</strong> Файлы содержат ФИО и логины; ограничить круг лиц и
    удалить старые выгрузки.</li>
 </ol>
@@ -482,13 +623,13 @@ Referrer-Policy: strict-origin-when-cross-origin
 </ul>
         </div>
 
-        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="database.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">База данных</span></a><a class="next" href="api.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">API</span></a></nav>
+        <nav class="page-nav" aria-label="Навигация по разделам"><a class="prev" href="api.html"><span class="page-nav-label">← Назад</span><span class="page-nav-title">API</span></a><a class="next" href="frontend.html"><span class="page-nav-label">Далее →</span><span class="page-nav-title">Frontend</span></a></nav>
       </article>
 
       <aside class="toc" aria-label="Содержание страницы">
         <div class="toc-inner">
           <p class="toc-title">На этой странице</p>
-          <ul class="toc-list"><li class="toc-level-2"><a href="#chto-zashchishchaet-sistema">Что защищает система</a></li><li class="toc-level-2"><a href="#autentifikatsiya">Аутентификация</a><ul class="toc-list"><li class="toc-level-3"><a href="#parol">Пароль</a></li><li class="toc-level-3"><a href="#jwt">JWT</a></li><li class="toc-level-3"><a href="#khranenie-tokena">Хранение токена</a></li></ul></li><li class="toc-level-2"><a href="#avtorizatsiya">Авторизация</a></li><li class="toc-level-2"><a href="#ruchnoy-vkhod-bez-eios">Ручной вход без EIOS</a></li><li class="toc-level-2"><a href="#validatsiya-vvoda">Валидация ввода</a></li><li class="toc-level-2"><a href="#sekrety-i-konfiguratsiya">Секреты и конфигурация</a></li><li class="toc-level-2"><a href="#transport-i-zagolovki">Транспорт и заголовки</a></li><li class="toc-level-2"><a href="#dannye-i-privatnost">Данные и приватность</a></li><li class="toc-level-2"><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li class="toc-level-2"><a href="#chek-list-production">Чек-лист production</a></li><li class="toc-level-2"><a href="#reagirovanie-na-intsident">Реагирование на инцидент</a></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#chto-zashchishchaet-sistema">Что защищает система</a></li><li class="toc-level-2"><a href="#autentifikatsiya">Аутентификация</a><ul class="toc-list"><li class="toc-level-3"><a href="#parol">Пароль</a></li><li class="toc-level-3"><a href="#jwt">JWT</a></li><li class="toc-level-3"><a href="#prodlenie-sessii">Продление сессии</a></li><li class="toc-level-3"><a href="#khranenie-tokena">Хранение токена</a></li></ul></li><li class="toc-level-2"><a href="#avtorizatsiya">Авторизация</a></li><li class="toc-level-2"><a href="#ruchnoy-vkhod-bez-eios">Ручной вход без EIOS</a></li><li class="toc-level-2"><a href="#validatsiya-vvoda">Валидация ввода</a></li><li class="toc-level-2"><a href="#sekrety-i-konfiguratsiya">Секреты и конфигурация</a><ul class="toc-list"><li class="toc-level-3"><a href="#rol-bd">Роль БД</a></li></ul></li><li class="toc-level-2"><a href="#transport-i-zagolovki">Транспорт и заголовки</a></li><li class="toc-level-2"><a href="#dannye-i-privatnost">Данные и приватность</a></li><li class="toc-level-2"><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li class="toc-level-2"><a href="#chek-list-production">Чек-лист production</a></li><li class="toc-level-2"><a href="#reagirovanie-na-intsident">Реагирование на инцидент</a></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
           <a class="toc-top" href="#content">Наверх ↑</a>
         </div>
       </aside>
@@ -501,7 +642,6 @@ Referrer-Policy: strict-origin-when-cross-origin
           <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
           <a href="deployment.html">Развёртывание</a>
           <a href="development.html">Разработка</a>
-          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
         </span>
       </div>
     </footer>
@@ -532,7 +672,7 @@ Referrer-Policy: strict-origin-when-cross-origin
 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="search-index.js?v=857467087e7b" defer></script>
-<script src="assets/app.js?v=857467087e7b" defer></script>
+<script src="search-index.js?v=c22586b497fa" defer></script>
+<script src="assets/app.js?v=c22586b497fa" defer></script>
 </body>
 </html>

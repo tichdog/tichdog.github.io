@@ -7,8 +7,8 @@
   <meta name="description" content="React SPA, экраны, состояние, тема, дизайн-система, адаптивность и интеграция с API.">
   <meta name="theme-color" content="#0b4c8c">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=857467087e7b">
-  <link rel="stylesheet" href="assets/pygments.css?v=857467087e7b">
+  <link rel="stylesheet" href="assets/style.css?v=c22586b497fa">
+  <link rel="stylesheet" href="assets/pygments.css?v=c22586b497fa">
   <script>
     (() => {
       try {
@@ -43,12 +43,12 @@
     </a>
 
     <div class="header-actions">
-      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+      <button class="search-trigger" type="button" data-search-open aria-haspopup="dialog">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5"></circle>
           <path d="m16 16 4.5 4.5"></path>
         </svg>
-        <span>Поиск по документации</span>
+        <span>Поиск</span>
         <kbd>Ctrl K</kbd>
       </button>
 
@@ -76,11 +76,10 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-inner">
       <div class="sidebar-head">
-        <span class="sidebar-kicker">Документация</span>
-        <span class="sidebar-version">Electiv · 2026</span>
+        <a class="sidebar-title" href="index.html">Документация по Electiv</a>
       </div>
-      <nav class="sidebar-nav" aria-label="Главы документации">
-        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page active"><a href="frontend.html" data-nav-page="frontend" aria-current="page"><span class="nav-number">07</span><span>Frontend</span></a><ul class="nav-sections"><li><a href="frontend.html#stek">Стек</a></li><li><a href="frontend.html#zapusk">Запуск</a></li><li><a href="frontend.html#temnaya-tema">Тёмная тема</a></li><li><a href="frontend.html#struktura">Структура</a></li><li><a href="frontend.html#vybor-kabineta-po-roli">Выбор кабинета по роли</a></li><li><a href="frontend.html#ekrany">Экраны</a></li><li><a href="frontend.html#dannye-i-sostoyanie">Данные и состояние</a></li><li><a href="frontend.html#integratsiya-s-backend">Интеграция с backend</a></li><li><a href="frontend.html#lokalizatsiya">Локализация</a></li><li><a href="frontend.html#dizayn-sistema">Дизайн-система</a></li><li><a href="frontend.html#adaptivnost">Адаптивность</a></li><li><a href="frontend.html#dostupnost">Доступность</a></li><li><a href="frontend.html#tekushchee-sostoyanie-i-ogranicheniya">Текущее состояние и ограничения</a></li><li><a href="frontend.html#proverka">Проверка</a></li></ul></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span class="nav-number">13</span><span>Локализация</span></a></li></ul>
+      <nav class="sidebar-nav" aria-label="Разделы документации">
+        <details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Начало</span></summary><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span>Обзор</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Система</span></summary><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span>Архитектура</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span>База данных</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span>Backend</span></a></li><li class="nav-page"><a href="api.html" data-nav-page="api"><span>API</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span>Безопасность</span></a></li></ul></details><details class="nav-group" open><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Интерфейс</span></summary><ul class="nav-pages"><li class="nav-page active"><a href="frontend.html" data-nav-page="frontend" aria-current="page"><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span>Админ-панель</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span>Локализация</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Правила</span></summary><ul class="nav-pages"><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span>Excel</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Эксплуатация</span></summary><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span>Разработка</span></a></li></ul></details>
       </nav>
       <div class="sidebar-footer">
         <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
@@ -92,24 +91,9 @@
   <main class="main" id="content">
     <div class="content-grid">
       <article class="article">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="index.html">Документация</a>
-          <span class="sep">/</span>
-          <span>Работа системы</span>
-          <span class="sep">/</span>
-          <span>Frontend</span>
-        </nav>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Документация</a><span class="sep">/</span><span>Интерфейс</span><span class="sep">/</span><span>Frontend</span></nav>
 
-        <header class="page-header">
-          <p class="page-kicker">Глава 07 · Работа системы</p>
-          <h1>Frontend</h1>
-          <p class="page-lead">React SPA, экраны, состояние, тема, дизайн-система, адаптивность и интеграция с API.</p>
-          <div class="page-meta">
-            <span>Собрано 10.12.2026</span>
-            <a href="https://github.com/tichdog/management/blob/main/docs/frontend.md" target="_blank" rel="noopener">Исходник на GitHub</a>
-            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
-          </div>
-        </header>
+        <header class="page-header"><h1>Frontend</h1><p class="page-lead">React SPA, экраны, состояние, тема, дизайн-система, адаптивность и интеграция с API.</p><div class="page-meta"><span>Собрано 10.12.2026</span><a href="https://github.com/tichdog/management/blob/main/docs/frontend.md" target="_blank" rel="noopener">Исходник на GitHub</a><a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a></div></header>
 
         <div class="prose">
           <p>Frontend находится в <code>frontend/</code> и представляет собой одностраничное
@@ -244,10 +228,18 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
   Если он недействителен, токен удаляется и открывается экран входа.</li>
 <li>Пока идёт проверка, показывается экран загрузки с логотипом.</li>
 <li>После успешного входа роль приходит из <code>/auth/me</code>.</li>
-<li>«Выйти» удаляет токен из <code>localStorage</code> и возвращает на экран входа.</li>
+<li>Пока вкладка открыта, <code>App.tsx</code> продлевает токен через
+  <code>POST /api/v1/auth/refresh</code>: при загрузке, при возврате на вкладку, при
+  восстановлении сети и раз в 30 минут. Поэтому сессия не истекает посреди
+  заполнения формы.</li>
+<li>«Выйти» вызывает <code>POST /api/v1/auth/logout</code> (отзыв токенов на сервере), затем
+  удаляет токен из <code>localStorage</code>.</li>
 <li>Если роль изменили на бэкенде после входа, кабинет сам не переключится:
   следующий запрос вернёт <code>403</code>, и пользователь увидит ошибку. Нужно выйти и
   войти снова.</li>
+<li>Ответы API кешируются с <code>Cache-Control: no-store</code>; CSP запрещает сторонние
+  скрипты. <code>index.html</code> не содержит inline-скриптов: тема вынесена в
+  <code>public/theme-init.js</code>.</li>
 </ul>
 <h2 id="ekrany">Экраны<a class="heading-link" href="#ekrany" aria-label="Скопировать ссылку на раздел «Экраны»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <h3 id="1-vkhod-logincard">1. Вход (<code>LoginCard</code>)<a class="heading-link" href="#1-vkhod-logincard" aria-label="Скопировать ссылку на раздел «1. Вход ( LoginCard )»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
@@ -262,11 +254,16 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
 <li>Восстановления пароля и регистрации нет.</li>
 <li>Кнопка «Нет доступа к EIOS» переключает карточку в ручной режим:</li>
 <li>поле «ФИО» с подсказкой, что достаточно фамилии и имени;</li>
-<li>выпадающий список групп, сгруппированный по курсам;</li>
+<li>поле «Курс» с вариантами 1–4;</li>
+<li>выпадающий список групп появляется после выбора курса и содержит только
+    группы этого курса: первые две цифры кода — год поступления, который
+    вычисляется от начала учебного года;</li>
 <li>список загружается из публичного <code>GET /auth/groups</code>;</li>
+<li>при смене курса выбранная группа сбрасывается;</li>
 <li>если группы нет в списке, студент должен обратиться к администратору;</li>
-<li>запрос уходит в <code>POST /auth/login/manual</code>;</li>
-<li>нормализацию группы и проверку ФИО выполняет бэкенд;</li>
+<li>запрос уходит в <code>POST /auth/login/manual</code> с ФИО, курсом и группой;</li>
+<li>нормализацию группы, проверку ФИО и соответствия группы курсу выполняет
+    бэкенд;</li>
 <li>кнопка «Вернуться к входу через EIOS» возвращает обычную форму.</li>
 <li>Одна и та же форма используется студентом и администратором. Роль
   определяется после входа, а не выбором на экране.</li>
@@ -297,6 +294,8 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
   скрыта.</li>
 <li><code>POST /applications</code> создаёт заявку. После успеха форма переключается в
   режим подтверждения: синяя шапка с периодом и датой, ниже три приоритета.</li>
+<li>В подтверждении показывается подсказка: для отмены заявки нужно обратиться
+  к администратору. Самостоятельной отмены у студента нет.</li>
 <li>Ошибка загрузки заменяет содержимое панели; ошибка отправки остаётся в
   форме.</li>
 </ul>
@@ -327,13 +326,15 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
 <li><strong>«Заявки»</strong> — все заявки всех периодов с серверной пагинацией
   (по 10/20/50/100 на странице). Карточки свёрнуты по умолчанию: в заголовке
   видны ФИО, группа, логин, период и дата, а приоритеты раскрываются по клику.
+  В раскрытой карточке администратор может отменить заявку: после
+  подтверждения она удаляется, и студент может подать её заново.
   Поиск по ФИО, группе и логину, фильтр по периоду и сортировка (сначала
   новые/старые, по ФИО, по группе) выполняются на бэкенде.</li>
 <li><strong>«Пользователи»</strong> — учётные записи с серверной пагинацией
   (по 25/50/100) и поиском по ФИО, логину или группе: ФИО, логин, группа,
-  курс, роль, статус, число заявок и дата создания. Для студента курс можно
-  изменить прямо в таблице; от него зависит доступный набор элективов.
-  Группа, роль и статус в интерфейсе только отображаются.</li>
+  курс, роль, статус, число заявок и дата создания. Курс студента выводится
+  справочно и не редактируется: он вычисляется по группе при входе. Группа,
+  роль и статус в интерфейсе только отображаются.</li>
 <li><strong>«Курсы»</strong> — создание и редактирование элективов. Форма раскрывается над
   таблицей и содержит период, курс обучения, дисциплину, преподавателя,
   количество мест, группы, описание электива и краткую информацию о
@@ -362,8 +363,8 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
   при смене страницы, поиска, фильтра или сортировки.</li>
 <li>Поиск в админке имеет задержку 300 мс, чтобы не отправлять запрос на каждый
   символ.</li>
-<li>Повторная загрузка — по кнопке «Обновить» и после успешного сохранения курса
-  или изменения периода.</li>
+<li>Повторная загрузка — по кнопке «Обновить» и после успешного сохранения курса,
+  изменения периода или отмены заявки.</li>
 <li>При первой загрузке показывается «Загрузка данных...»; при обновлении уже
   загруженные данные остаются на экране.</li>
 <li>Итоговое распределение и Excel запрашиваются отдельно на вкладке «Итоги».</li>
@@ -397,7 +398,7 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
 <td>3</td>
 <td><code>LoginCard.tsx</code></td>
 <td><code>POST /auth/login/manual</code></td>
-<td>вход по ФИО и группе</td>
+<td>вход по ФИО, курсу и группе</td>
 </tr>
 <tr>
 <td>4</td>
@@ -410,6 +411,18 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
 <td><code>App.tsx</code></td>
 <td><code>GET /auth/me</code></td>
 <td>проверить сохранённый токен</td>
+</tr>
+<tr>
+<td>5a</td>
+<td><code>App.tsx</code></td>
+<td><code>POST /auth/refresh</code></td>
+<td>продлить токен без выхода</td>
+</tr>
+<tr>
+<td>5b</td>
+<td><code>App.tsx</code></td>
+<td><code>POST /auth/logout</code></td>
+<td>отозвать токены на сервере</td>
 </tr>
 <tr>
 <td>6</td>
@@ -449,72 +462,66 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
 </tr>
 <tr>
 <td>12</td>
-<td><code>UsersPanel.tsx</code></td>
-<td><code>PATCH /admin/users/{id}</code></td>
-<td>изменить курс</td>
-</tr>
-<tr>
-<td>13</td>
 <td><code>AdminDashboard.tsx</code></td>
 <td><code>GET /admin/stats</code></td>
 <td>агрегаты</td>
 </tr>
 <tr>
-<td>14</td>
+<td>13</td>
 <td><code>AdminDashboard.tsx</code></td>
 <td><code>GET /admin/electives</code></td>
 <td>все курсы</td>
 </tr>
 <tr>
-<td>15</td>
+<td>14</td>
 <td><code>AdminDashboard.tsx</code></td>
 <td><code>GET /admin/references</code></td>
 <td>справочники</td>
 </tr>
 <tr>
-<td>16</td>
+<td>15</td>
 <td><code>ElectiveManager.tsx</code></td>
 <td><code>POST/PUT /admin/electives</code></td>
 <td>создать/изменить курс</td>
 </tr>
 <tr>
-<td>17</td>
+<td>16</td>
 <td><code>ElectiveManager.tsx</code></td>
 <td><code>GET /admin/electives/export</code></td>
 <td>выгрузить каталог</td>
 </tr>
 <tr>
-<td>18</td>
+<td>17</td>
 <td><code>ElectiveManager.tsx</code></td>
 <td><code>POST /admin/electives/import</code></td>
 <td>импорт каталога</td>
 </tr>
 <tr>
-<td>19</td>
+<td>18</td>
 <td><code>ElectiveManager.tsx</code></td>
 <td><code>GET /admin/electives/import/template</code></td>
 <td>шаблон</td>
 </tr>
 <tr>
-<td>20</td>
+<td>19</td>
 <td><code>PeriodManager.tsx</code></td>
 <td><code>POST /admin/periods</code></td>
 <td>создать период</td>
 </tr>
 <tr>
-<td>21</td>
+<td>20</td>
 <td><code>PeriodManager.tsx</code></td>
 <td><code>activate</code> / <code>deactivate</code></td>
 <td>открыть/закрыть приём</td>
 </tr>
 <tr>
-<td>22</td>
+<td>21</td>
 <td><code>ResultsPanel.tsx</code></td>
 <td><code>GET /admin/assignments</code></td>
 <td>распределение</td>
 </tr>
 <tr>
-<td>23</td>
+<td>22</td>
 <td><code>ResultsPanel.tsx</code></td>
 <td><code>GET /admin/assignments/export</code></td>
 <td>Excel</td>
@@ -719,9 +726,9 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
 <li>Регистрации и восстановления пароля нет.</li>
 <li>Пользователи и администратор создаются скриптами backend; ручной вход
   создаёт студента автоматически.</li>
-<li>Админ-панель позволяет создавать и редактировать курсы, менять курс
-  студента и управлять периодами. Удаление курсов и периодов, изменение
-  ролей, блокировка пользователей и удаление заявок не реализованы.</li>
+<li>Админ-панель позволяет создавать и редактировать элективы, управлять
+  периодами и отменять заявки. Удаление элективов и периодов, изменение ролей
+  и блокировка пользователей не реализованы.</li>
 <li>Группа студента в интерфейсе не редактируется, хотя API принимает
   <code>group_name</code>.</li>
 <li>Отдельной сущности «группа» нет: список групп собирается из учётных записей
@@ -737,10 +744,9 @@ dev-режиме CORS не мешает. Адрес API можно переоп�
   <code>app/api/deps.py</code> и роут <code>/auth/login/manual</code>.</li>
 <li>При истечении токена защищённый запрос вернёт <code>401</code>; пользователь может
   выйти и войти снова.</li>
-<li>Данные пользователя (<code>course</code>, <code>group_name</code>) загружаются один раз при входе.
-  Если администратор изменил курс во время открытой сессии, карточка студента
-  может показывать старое значение до перезагрузки страницы, хотя сервер уже
-  применяет новый курс в <code>/electives</code> и <code>/applications</code>.</li>
+<li>Данные пользователя (<code>course</code>, <code>group_name</code>) фиксируются при входе. Курс
+  вычисляется по группе и началу учебного года; после смены учебного года
+  нужно войти заново, чтобы карточка и доступные элективы обновились.</li>
 <li>В админ-панели есть поиск, фильтры и пагинация для заявок и пользователей;
   для курсов, периодов и итогов пагинации нет.</li>
 </ul>
@@ -770,7 +776,7 @@ npm<span class="w"> </span>run<span class="w"> </span>build
 </ol>
         </div>
 
-        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="api.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">API</span></a><a class="next" href="admin-panel.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Админ-панель</span></a></nav>
+        <nav class="page-nav" aria-label="Навигация по разделам"><a class="prev" href="security.html"><span class="page-nav-label">← Назад</span><span class="page-nav-title">Безопасность</span></a><a class="next" href="admin-panel.html"><span class="page-nav-label">Далее →</span><span class="page-nav-title">Админ-панель</span></a></nav>
       </article>
 
       <aside class="toc" aria-label="Содержание страницы">
@@ -789,7 +795,6 @@ npm<span class="w"> </span>run<span class="w"> </span>build
           <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
           <a href="deployment.html">Развёртывание</a>
           <a href="development.html">Разработка</a>
-          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
         </span>
       </div>
     </footer>
@@ -820,7 +825,7 @@ npm<span class="w"> </span>run<span class="w"> </span>build
 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="search-index.js?v=857467087e7b" defer></script>
-<script src="assets/app.js?v=857467087e7b" defer></script>
+<script src="search-index.js?v=c22586b497fa" defer></script>
+<script src="assets/app.js?v=c22586b497fa" defer></script>
 </body>
 </html>

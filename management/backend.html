@@ -7,8 +7,8 @@
   <meta name="description" content="FastAPI-приложение, конфигурация, база данных, авторизация, сервисы, скрипты и тесты.">
   <meta name="theme-color" content="#0b4c8c">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=857467087e7b">
-  <link rel="stylesheet" href="assets/pygments.css?v=857467087e7b">
+  <link rel="stylesheet" href="assets/style.css?v=c22586b497fa">
+  <link rel="stylesheet" href="assets/pygments.css?v=c22586b497fa">
   <script>
     (() => {
       try {
@@ -43,12 +43,12 @@
     </a>
 
     <div class="header-actions">
-      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+      <button class="search-trigger" type="button" data-search-open aria-haspopup="dialog">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5"></circle>
           <path d="m16 16 4.5 4.5"></path>
         </svg>
-        <span>Поиск по документации</span>
+        <span>Поиск</span>
         <kbd>Ctrl K</kbd>
       </button>
 
@@ -76,11 +76,10 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-inner">
       <div class="sidebar-head">
-        <span class="sidebar-kicker">Документация</span>
-        <span class="sidebar-version">Electiv · 2026</span>
+        <a class="sidebar-title" href="index.html">Документация по Electiv</a>
       </div>
-      <nav class="sidebar-nav" aria-label="Главы документации">
-        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page active"><a href="backend.html" data-nav-page="backend" aria-current="page"><span class="nav-number">03</span><span>Backend</span></a><ul class="nav-sections"><li><a href="backend.html#stek">Стек</a></li><li><a href="backend.html#struktura">Структура</a></li><li><a href="backend.html#zapusk">Запуск</a></li><li><a href="backend.html#konfiguratsiya">Конфигурация</a></li><li><a href="backend.html#initsializatsiya-prilozheniya">Инициализация приложения</a></li><li><a href="backend.html#baza-dannykh-i-pul">База данных и пул</a></li><li><a href="backend.html#avtorizatsiya-i-roli">Авторизация и роли</a></li><li><a href="backend.html#ruchnoy-vkhod-bez-eios">Ручной вход без EIOS</a></li><li><a href="backend.html#servisy">Сервисы</a></li><li><a href="backend.html#api">API</a></li><li><a href="backend.html#biznes-pravila">Бизнес-правила</a></li><li><a href="backend.html#excel">Excel</a></li><li><a href="backend.html#skripty">Скрипты</a></li><li><a href="backend.html#oshibki">Ошибки</a></li><li><a href="backend.html#testy">Тесты</a></li><li><a href="backend.html#diagnostika">Диагностика</a></li><li><a href="backend.html#ogranicheniya-tekushchey-versii">Ограничения текущей версии</a></li><li><a href="backend.html#svyazannoe">Связанное</a></li></ul></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span class="nav-number">13</span><span>Локализация</span></a></li></ul>
+      <nav class="sidebar-nav" aria-label="Разделы документации">
+        <details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Начало</span></summary><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span>Обзор</span></a></li></ul></details><details class="nav-group" open><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Система</span></summary><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span>Архитектура</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span>База данных</span></a></li><li class="nav-page active"><a href="backend.html" data-nav-page="backend" aria-current="page"><span>Backend</span></a></li><li class="nav-page"><a href="api.html" data-nav-page="api"><span>API</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span>Безопасность</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Интерфейс</span></summary><ul class="nav-pages"><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span>Админ-панель</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span>Локализация</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Правила</span></summary><ul class="nav-pages"><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span>Excel</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Эксплуатация</span></summary><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span>Разработка</span></a></li></ul></details>
       </nav>
       <div class="sidebar-footer">
         <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
@@ -92,24 +91,9 @@
   <main class="main" id="content">
     <div class="content-grid">
       <article class="article">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="index.html">Документация</a>
-          <span class="sep">/</span>
-          <span>Архитектура</span>
-          <span class="sep">/</span>
-          <span>Backend</span>
-        </nav>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Документация</a><span class="sep">/</span><span>Система</span><span class="sep">/</span><span>Backend</span></nav>
 
-        <header class="page-header">
-          <p class="page-kicker">Глава 03 · Архитектура</p>
-          <h1>Backend</h1>
-          <p class="page-lead">FastAPI-приложение, конфигурация, база данных, авторизация, сервисы, скрипты и тесты.</p>
-          <div class="page-meta">
-            <span>Собрано 10.12.2026</span>
-            <a href="https://github.com/tichdog/management/blob/main/docs/backend.md" target="_blank" rel="noopener">Исходник на GitHub</a>
-            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
-          </div>
-        </header>
+        <header class="page-header"><h1>Backend</h1><p class="page-lead">FastAPI-приложение, конфигурация, база данных, авторизация, сервисы, скрипты и тесты.</p><div class="page-meta"><span>Собрано 10.12.2026</span><a href="https://github.com/tichdog/management/blob/main/docs/backend.md" target="_blank" rel="noopener">Исходник на GitHub</a><a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a></div></header>
 
         <div class="prose">
           <p>Backend находится в <code>backend/</code> и представляет собой FastAPI-приложение с
@@ -216,7 +200,7 @@ HTTP.</p>
     create_test_users.py    # student1, student2, admin
     rebalance_groups.py     # перераспределение студентов по группам
     seed_test_users.py      # массовые тестовые студенты
-  tests/                    # 99 unit/smoke-тестов
+  tests/                    # 114 unit/smoke-тестов
   .env.example
   alembic.ini
   pyproject.toml
@@ -270,12 +254,12 @@ cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 <tr>
 <td><code>APP_ENV</code></td>
 <td><code>development</code></td>
-<td>окружение; <code>production</code> включает защиту seed-скриптов</td>
+<td>окружение; <code>production</code> включает проверки секретов и защиту seed-скриптов</td>
 </tr>
 <tr>
 <td><code>DEBUG</code></td>
 <td><code>false</code></td>
-<td>debug FastAPI и echo SQLAlchemy</td>
+<td>debug FastAPI и echo SQLAlchemy; в production обязан быть <code>false</code></td>
 </tr>
 <tr>
 <td><code>API_V1_PREFIX</code></td>
@@ -285,7 +269,7 @@ cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 <tr>
 <td><code>SECRET_KEY</code></td>
 <td><code>change-me</code></td>
-<td>секрет подписи JWT; обязательно заменить</td>
+<td>секрет подписи JWT; в Docker — файл <code>.secrets/secret_key</code></td>
 </tr>
 <tr>
 <td><code>JWT_ALGORITHM</code></td>
@@ -294,8 +278,38 @@ cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 </tr>
 <tr>
 <td><code>ACCESS_TOKEN_EXPIRE_MINUTES</code></td>
-<td><code>60</code></td>
-<td>время жизни access-токена</td>
+<td><code>480</code></td>
+<td>время жизни access-токена (8 часов)</td>
+</tr>
+<tr>
+<td><code>AUTH_HASH_CONCURRENCY</code></td>
+<td><code>4</code></td>
+<td>одновременных Argon2-проверок</td>
+</tr>
+<tr>
+<td><code>AUTH_LOGIN_LIMIT</code> / <code>AUTH_LOGIN_WINDOW_SECONDS</code></td>
+<td><code>10</code> / <code>300</code></td>
+<td>попыток на логин</td>
+</tr>
+<tr>
+<td><code>AUTH_MANUAL_LIMIT</code> / <code>AUTH_MANUAL_WINDOW_SECONDS</code></td>
+<td><code>10</code> / <code>600</code></td>
+<td>попыток ручного входа на ФИО+группу</td>
+</tr>
+<tr>
+<td><code>AUTH_NEW_ACCOUNTS_LIMIT</code> / <code>AUTH_NEW_ACCOUNTS_WINDOW_SECONDS</code></td>
+<td><code>1200</code> / <code>3600</code></td>
+<td>новых учётных записей</td>
+</tr>
+<tr>
+<td><code>AUTH_IP_LIMIT</code> / <code>AUTH_IP_WINDOW_SECONDS</code></td>
+<td><code>1200</code> / <code>300</code></td>
+<td>запросов auth на IP</td>
+</tr>
+<tr>
+<td><code>AUTH_GROUPS_LIMIT</code> / <code>AUTH_GROUPS_WINDOW_SECONDS</code></td>
+<td><code>1200</code> / <code>60</code></td>
+<td>запросов <code>/auth/groups</code> на IP</td>
 </tr>
 <tr>
 <td><code>POSTGRES_HOST</code></td>
@@ -315,12 +329,22 @@ cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 <tr>
 <td><code>POSTGRES_USER</code></td>
 <td><code>electiv</code></td>
-<td>пользователь БД</td>
+<td>владелец БД; только миграции</td>
 </tr>
 <tr>
 <td><code>POSTGRES_PASSWORD</code></td>
 <td>—</td>
-<td>пароль пользователя БД</td>
+<td>пароль владельца; в Docker — секрет</td>
+</tr>
+<tr>
+<td><code>APP_DB_USER</code></td>
+<td><code>electiv_app</code></td>
+<td>роль приложения без DDL</td>
+</tr>
+<tr>
+<td><code>APP_DB_PASSWORD</code></td>
+<td>—</td>
+<td>пароль роли приложения; в Docker — секрет</td>
 </tr>
 <tr>
 <td><code>DATABASE_URL</code></td>
@@ -367,6 +391,21 @@ cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 <td><code>["http://localhost:5173","http://127.0.0.1:5173"]</code></td>
 <td>разрешённые origins, JSON-массив</td>
 </tr>
+<tr>
+<td><code>SECRET_KEY_FILE</code></td>
+<td>—</td>
+<td>путь к Docker secret для <code>SECRET_KEY</code></td>
+</tr>
+<tr>
+<td><code>POSTGRES_PASSWORD_FILE</code></td>
+<td>—</td>
+<td>путь к Docker secret для пароля БД</td>
+</tr>
+<tr>
+<td><code>APP_DB_PASSWORD_FILE</code></td>
+<td>—</td>
+<td>путь к Docker secret для пароля роли приложения</td>
+</tr>
 </tbody>
 </table></div>
 <p>Если задан <code>DATABASE_URL</code>, он имеет приоритет над отдельными <code>POSTGRES_*</code>.
@@ -376,6 +415,9 @@ cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import secrets; print(secrets.token_urlsafe(48))'</span>
 </code></pre></div></figure>
 
+<p>В Docker секреты создаёт <code>scripts/init_secrets.py</code>; значения не попадают в
+<code>.env</code> и <code>docker inspect</code>. <code>migrate</code> запускает <code>scripts/ensure_app_role.py</code>,
+который создаёт роль <code>electiv_app</code> без прав на DDL и выдаёт ей DML-гранты.</p>
 <p><code>CORS_ORIGINS</code> в Docker обычно равен <code>[]</code>, потому что фронтенд и API
 находятся на одном origin через nginx. Если API открыт отдельно, перечислите
 origin фронтенда.</p>
@@ -422,26 +464,33 @@ idle_in_transaction_session_timeout = 60000 ms
 <p>Используется OAuth2 password flow и JWT Bearer:</p>
 <ol>
 <li><code>POST /api/v1/auth/login</code> принимает form-data <code>username</code> и <code>password</code>.</li>
-<li>Пользователь ищется по логину; Argon2-проверка выполняется в
-   <code>asyncio.to_thread</code>, чтобы не блокировать event loop.</li>
+<li>Сначала проверяются лимиты (<code>app/api/rate_limits.py</code>), затем пользователь
+   ищется по логину. Argon2-проверка выполняется в <code>asyncio.to_thread</code> с
+   ограничением <code>AUTH_HASH_CONCURRENCY</code>.</li>
 <li>При успехе возвращается <code>access_token</code> и <code>token_type: bearer</code>.</li>
 <li>Защищённые запросы передают <code>Authorization: Bearer &lt;token&gt;</code>.</li>
 <li><code>GET /api/v1/auth/me</code> возвращает <code>id</code>, <code>username</code>, <code>full_name</code>,
    <code>group_name</code>, <code>course</code>, <code>role</code>.</li>
+<li><code>POST /api/v1/auth/refresh</code> продлевает действующий токен.</li>
+<li><code>POST /api/v1/auth/logout</code> увеличивает <code>token_version</code> и отзывает все
+   выданные пользователю токены.</li>
 </ol>
 <p>Токен подписывается <code>SECRET_KEY</code> алгоритмом <code>JWT_ALGORITHM</code>, живёт
-<code>ACCESS_TOKEN_EXPIRE_MINUTES</code> минут. В <code>sub</code> — строковый <code>id</code> пользователя.
-Роль в токен не записывается: <code>get_current_user</code> при каждом запросе загружает
-пользователя из БД и проверяет <code>is_active</code>. Поэтому смена роли, курса или
-блокировка применяются без перевыпуска токена.</p>
+<code>ACCESS_TOKEN_EXPIRE_MINUTES</code> минут. В <code>sub</code> — строковый <code>id</code> пользователя,
+в <code>ver</code> — <code>users.token_version</code>. Роль в токен не записывается:
+<code>get_current_user</code> при каждом запросе загружает пользователя из БД и
+проверяет <code>is_active</code> и версию токена. Поэтому смена роли, курса, блокировка
+и отзыв применяются сразу.</p>
 <p><code>app/api/deps.py</code>:</p>
 <ul>
-<li><code>get_current_user</code> — декодирует JWT, проверяет <code>sub</code>, загружает <code>User</code>,
-  возвращает <code>401 Could not validate credentials</code> при ошибке и
-  <code>403 Inactive user</code> для отключённого пользователя;</li>
+<li><code>get_current_user</code> — декодирует JWT, проверяет обязательные claims,
+  загружает <code>User</code>, сравнивает <code>ver</code>, возвращает <code>401 Could not validate
+  credentials</code> при ошибке и <code>403 Inactive user</code> для отключённого;</li>
 <li><code>get_current_admin</code> — вызывает <code>get_current_user</code> и требует роль <code>admin</code>,
   иначе <code>403 Admin access required</code>.</li>
 </ul>
+<p>Публичные auth-эндпоинты возвращают <code>429 Too Many Requests</code> с
+<code>Retry-After</code>, если превышен лимит из <code>AUTH_*</code>.</p>
 <p>Пароли хранятся только как Argon2-хеш. Отдельной регистрации нет: тестовые
 пользователи создаются скриптами, а при ручном входе без EIOS учётная запись
 создаётся автоматически.</p>
@@ -453,6 +502,7 @@ idle_in_transaction_session_timeout = 60000 ms
 <p>Публичный <code>POST /api/v1/auth/login/manual</code> принимает JSON:</p>
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"full_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Иванов Иван Иванович"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"course"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"group_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"23-исбо-1а"</span>
 <span class="p">}</span>
 </code></pre></div></figure>
@@ -464,6 +514,8 @@ idle_in_transaction_session_timeout = 60000 ms
    виду: <code>23-исбо-1а</code> → <code>23-ИСБО-1</code>.</li>
 <li>Курс вычисляется по году поступления и началу учебного года активного
    периода; если активного периода нет — по текущему учебному году.</li>
+<li>Если вычисленный курс не совпадает с переданным полем <code>course</code> (допустимы
+   1–4), возвращается <code>400</code>: группа должна относиться к выбранному курсу.</li>
 <li>Бэкенд ищет студента с таким ФИО и группой. Если находит — обновляет ФИО,
    группу и курс.</li>
 <li>Если не находит — строит логин <code>eios-fallback-&lt;sha256&gt;</code>; если такого
@@ -489,8 +541,9 @@ idle_in_transaction_session_timeout = 60000 ms
 </code></pre></div></figure>
 
 <p>В список входят типовые группы всех курсов 1–6 (ИС-1…4, ИБ-1, ПМ-1) и
-сохранённые в БД группы студентов. Неразбираемые коды и группы с курсом вне
-1–6 отбрасываются; дубликаты канонических имён удаляются.</p>
+сохранённые в БД группы студентов. В ручной форме показываются только курсы
+1–4 и группы, относящиеся к выбранному курсу. Неразбираемые коды и группы с
+курсом вне 1–6 отбрасываются; дубликаты канонических имён удаляются.</p>
 <h3 id="razbor-gruppy-i-fio">Разбор группы и ФИО<a class="heading-link" href="#razbor-gruppy-i-fio" aria-label="Скопировать ссылку на раздел «Разбор группы и ФИО»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <p><code>app/services/groups.py</code>:</p>
 <ul>
@@ -580,7 +633,7 @@ idle_in_transaction_session_timeout = 60000 ms
 </tr>
 <tr>
 <td>Админ</td>
-<td><code>GET /admin/applications</code>, <code>/admin/stats</code>, <code>/admin/users</code>, <code>/admin/references</code>, <code>/admin/electives</code>, <code>/admin/periods</code>, <code>/admin/assignments</code>, Excel-эндпоинты</td>
+<td><code>GET /admin/applications</code>, <code>DELETE /admin/applications/{id}</code>, <code>/admin/stats</code>, <code>/admin/users</code>, <code>/admin/references</code>, <code>/admin/electives</code>, <code>/admin/periods</code>, <code>/admin/assignments</code>, Excel-эндпоинты</td>
 </tr>
 </tbody>
 </table></div>
@@ -612,14 +665,18 @@ elective.groups пуст ИЛИ users.group_name входит в группы
 </ul>
 <p>ФИО и группа сохраняются снимком. <code>student_eios_id</code> — текущий <code>username</code>.
 Одна заявка на период защищена unique-ограничением.</p>
+<h3 id="otmena-zayavki">Отмена заявки<a class="heading-link" href="#otmena-zayavki" aria-label="Скопировать ссылку на раздел «Отмена заявки»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><code>DELETE /admin/applications/{id}</code> доступен только администратору. Заявка
+удаляется вместе с приоритетами через <code>ON DELETE CASCADE</code>, после чего студент
+может подать заявку за этот период заново. Если заявки нет, возвращается
+<code>404 Application not found</code>.</p>
 <h3 id="upravlenie-polzovatelyami">Управление пользователями<a class="heading-link" href="#upravlenie-polzovatelyami" aria-label="Скопировать ссылку на раздел «Управление пользователями»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p><code>PATCH /admin/users/{id}</code> принимает <code>course</code> и/или <code>group_name</code>:</p>
+<p><code>PATCH /admin/users/{id}</code> принимает только <code>group_name</code>:</p>
 <ul>
-<li><code>course</code> можно передать <code>null</code>, чтобы очистить; допустимы 1–6;</li>
 <li><code>group_name</code> — непустая строка до 50 символов;</li>
-<li>роль, <code>is_active</code> и пароль не меняются;</li>
-<li>API не проверяет роль пользователя: теоретически можно изменить курс
-  администратора, но интерфейс показывает select только для студентов.</li>
+<li>курс через API не меняется: он определяется группой при входе. Если клиент
+  всё же передаст <code>course</code>, поле игнорируется;</li>
+<li>роль, <code>is_active</code> и пароль не меняются.</li>
 </ul>
 <h3 id="upravlenie-periodami">Управление периодами<a class="heading-link" href="#upravlenie-periodami" aria-label="Скопировать ссылку на раздел «Управление периодами»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <ul>
@@ -785,7 +842,7 @@ elective.groups пуст ИЛИ users.group_name входит в группы
 .venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
 </code></pre></div></figure>
 
-<p>На текущей ветке проходят <strong>99 тестов</strong>. Они не требуют PostgreSQL и
+<p>На текущей ветке проходят <strong>114 тестов</strong>. Они не требуют PostgreSQL и
 проверяют:</p>
 <ul>
 <li>корневой маршрут и liveness;</li>
@@ -799,11 +856,13 @@ elective.groups пуст ИЛИ users.group_name входит в группы
 <li>состав Excel распределения и лист «Не записались»;</li>
 <li>экспорт каталога, шаблон, разбор и ошибки импорта;</li>
 <li>нормализацию группы и ФИО, распределение тестовых групп;</li>
+<li>ручной вход: курс 1–4 и запрет смены курса в админке;</li>
 <li>пул, health-движок, SQLSTATE → <code>503</code>, <code>pool_timeout</code> → <code>503</code>;</li>
-<li>пагинацию и поиск админ-API.</li>
+<li>пагинацию, поиск и отмену заявки в админ-API;</li>
+<li>локализацию API и Excel.</li>
 </ul>
-<p>Тесты с реальной БД, вход и админ-эндпоинты требуют PostgreSQL с миграциями
-и созданными пользователями.</p>
+<p>Тесты используют FastAPI <code>TestClient</code> и подмену зависимостей, поэтому
+PostgreSQL для прогона не нужен. Отдельно <code>alembic check</code> требует доступной БД.</p>
 <p>Проверка моделей и миграций:</p>
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>.venv/bin/alembic<span class="w"> </span>check
 </code></pre></div></figure>
@@ -833,7 +892,9 @@ POSTGRES_PASSWORD=ваш_пароль
 
 <h3 id="password-authentication-failed"><code>password authentication failed</code><a class="heading-link" href="#password-authentication-failed" aria-label="Скопировать ссылку на раздел «password authentication failed»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <p>Неверные <code>POSTGRES_USER</code> / <code>POSTGRES_PASSWORD</code> или у роли нет доступа к базе.
-Пароль указывается без кавычек и пробелов вокруг <code>=</code>.</p>
+Пароль указывается без кавычек и пробелов вокруг <code>=</code>.
+В Docker пароли не лежат в <code>.env</code>: проверьте <code>.secrets/postgres_password</code> и
+<code>.secrets/app_db_password</code>, затем перезапустите <code>migrate</code> и <code>backend</code>.</p>
 <h3 id="relation-users-does-not-exist"><code>relation "users" does not exist</code><a class="heading-link" href="#relation-users-does-not-exist" aria-label="Скопировать ссылку на раздел «relation &quot;users&quot; does not exist»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <p>Миграции не применены:</p>
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>.venv/bin/alembic<span class="w"> </span>upgrade<span class="w"> </span>head
@@ -857,14 +918,16 @@ POSTGRES_PASSWORD=ваш_пароль
 <code>backend/.env</code>, и готовую команду для Docker. Это быстрее, чем искать
 <code>getaddrinfo failed</code> в трейсбеке.</p>
 <h3 id="413-request-entity-too-large-pri-importe-excel"><code>413 Request Entity Too Large</code> при импорте Excel<a class="heading-link" href="#413-request-entity-too-large-pri-importe-excel" aria-label="Скопировать ссылку на раздел «413 Request Entity Too Large при импорте Excel»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
-<p>nginx в Docker разрешает тело до 6 МБ, бэкенд — файл до 5 МБ. Если запрос
-отклоняется раньше FastAPI, проверьте <code>client_max_body_size</code> в
-<code>frontend/nginx.conf</code>.</p>
+<p>nginx в Docker разрешает обычные запросы до 128 КБ и отдельно импорт Excel
+до 6 МБ, бэкенд — файл до 5 МБ. Если запрос отклоняется раньше FastAPI,
+проверьте <code>client_max_body_size</code> в <code>frontend/nginx.conf</code> и на внешнем proxy.</p>
 <h2 id="ogranicheniya-tekushchey-versii">Ограничения текущей версии<a class="heading-link" href="#ogranicheniya-tekushchey-versii" aria-label="Скопировать ссылку на раздел «Ограничения текущей версии»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
-<li>Нет регистрации, восстановления пароля и refresh-токенов.</li>
-<li>Нет rate limiting и защиты от перебора паролей.</li>
-<li>Нет удаления пользователей, элективов и периодов через API.</li>
+<li>Нет регистрации и восстановления пароля через API.</li>
+<li>Rate limiting хранится в памяти процесса; при нескольких workers нужен
+  Redis или внешний прокси.</li>
+<li>Нет удаления пользователей, элективов и периодов через API. Заявку можно
+  отменить только через админский <code>DELETE /admin/applications/{id}</code>.</li>
 <li>Нет изменения ролей и блокировки пользователей через API (только скрипт
   <code>create_admin</code> и прямое редактирование БД).</li>
 <li>Нет аудита действий администратора.</li>
@@ -882,13 +945,13 @@ POSTGRES_PASSWORD=ваш_пароль
 </ul>
         </div>
 
-        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="architecture.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Архитектура</span></a><a class="next" href="database.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">База данных</span></a></nav>
+        <nav class="page-nav" aria-label="Навигация по разделам"><a class="prev" href="database.html"><span class="page-nav-label">← Назад</span><span class="page-nav-title">База данных</span></a><a class="next" href="api.html"><span class="page-nav-label">Далее →</span><span class="page-nav-title">API</span></a></nav>
       </article>
 
       <aside class="toc" aria-label="Содержание страницы">
         <div class="toc-inner">
           <p class="toc-title">На этой странице</p>
-          <ul class="toc-list"><li class="toc-level-2"><a href="#stek">Стек</a></li><li class="toc-level-2"><a href="#struktura">Структура</a></li><li class="toc-level-2"><a href="#zapusk">Запуск</a></li><li class="toc-level-2"><a href="#konfiguratsiya">Конфигурация</a></li><li class="toc-level-2"><a href="#initsializatsiya-prilozheniya">Инициализация приложения</a></li><li class="toc-level-2"><a href="#baza-dannykh-i-pul">База данных и пул</a></li><li class="toc-level-2"><a href="#avtorizatsiya-i-roli">Авторизация и роли</a></li><li class="toc-level-2"><a href="#ruchnoy-vkhod-bez-eios">Ручной вход без EIOS</a><ul class="toc-list"><li class="toc-level-3"><a href="#razbor-gruppy-i-fio">Разбор группы и ФИО</a></li></ul></li><li class="toc-level-2"><a href="#servisy">Сервисы</a></li><li class="toc-level-2"><a href="#api">API</a></li><li class="toc-level-2"><a href="#biznes-pravila">Бизнес-правила</a><ul class="toc-list"><li class="toc-level-3"><a href="#dostupnost-elektivov">Доступность элективов</a></li><li class="toc-level-3"><a href="#sozdanie-zayavki">Создание заявки</a></li><li class="toc-level-3"><a href="#upravlenie-polzovatelyami">Управление пользователями</a></li><li class="toc-level-3"><a href="#upravlenie-periodami">Управление периодами</a></li><li class="toc-level-3"><a href="#opisaniya">Описания</a></li></ul></li><li class="toc-level-2"><a href="#excel">Excel</a></li><li class="toc-level-2"><a href="#skripty">Скрипты</a></li><li class="toc-level-2"><a href="#oshibki">Ошибки</a></li><li class="toc-level-2"><a href="#testy">Тесты</a></li><li class="toc-level-2"><a href="#diagnostika">Диагностика</a><ul class="toc-list"><li class="toc-level-3"><a href="#post-auth-login-vozvrashchaet-500-v-logakh-getaddrinfo-failed">POST /auth/login возвращает 500, в логах getaddrinfo failed</a></li><li class="toc-level-3"><a href="#password-authentication-failed">password authentication failed</a></li><li class="toc-level-3"><a href="#relation-users-does-not-exist">relation &quot;users&quot; does not exist</a></li><li class="toc-level-3"><a href="#get-health-vozvrashchaet-404">GET /health возвращает 404</a></li><li class="toc-level-3"><a href="#503-i-retry-after">503 и Retry-After</a></li><li class="toc-level-3"><a href="#skript-ne-podklyuchaetsya-k-bd">Скрипт не подключается к БД</a></li><li class="toc-level-3"><a href="#413-request-entity-too-large-pri-importe-excel">413 Request Entity Too Large при импорте Excel</a></li></ul></li><li class="toc-level-2"><a href="#ogranicheniya-tekushchey-versii">Ограничения текущей версии</a></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#stek">Стек</a></li><li class="toc-level-2"><a href="#struktura">Структура</a></li><li class="toc-level-2"><a href="#zapusk">Запуск</a></li><li class="toc-level-2"><a href="#konfiguratsiya">Конфигурация</a></li><li class="toc-level-2"><a href="#initsializatsiya-prilozheniya">Инициализация приложения</a></li><li class="toc-level-2"><a href="#baza-dannykh-i-pul">База данных и пул</a></li><li class="toc-level-2"><a href="#avtorizatsiya-i-roli">Авторизация и роли</a></li><li class="toc-level-2"><a href="#ruchnoy-vkhod-bez-eios">Ручной вход без EIOS</a><ul class="toc-list"><li class="toc-level-3"><a href="#razbor-gruppy-i-fio">Разбор группы и ФИО</a></li></ul></li><li class="toc-level-2"><a href="#servisy">Сервисы</a></li><li class="toc-level-2"><a href="#api">API</a></li><li class="toc-level-2"><a href="#biznes-pravila">Бизнес-правила</a><ul class="toc-list"><li class="toc-level-3"><a href="#dostupnost-elektivov">Доступность элективов</a></li><li class="toc-level-3"><a href="#sozdanie-zayavki">Создание заявки</a></li><li class="toc-level-3"><a href="#otmena-zayavki">Отмена заявки</a></li><li class="toc-level-3"><a href="#upravlenie-polzovatelyami">Управление пользователями</a></li><li class="toc-level-3"><a href="#upravlenie-periodami">Управление периодами</a></li><li class="toc-level-3"><a href="#opisaniya">Описания</a></li></ul></li><li class="toc-level-2"><a href="#excel">Excel</a></li><li class="toc-level-2"><a href="#skripty">Скрипты</a></li><li class="toc-level-2"><a href="#oshibki">Ошибки</a></li><li class="toc-level-2"><a href="#testy">Тесты</a></li><li class="toc-level-2"><a href="#diagnostika">Диагностика</a><ul class="toc-list"><li class="toc-level-3"><a href="#post-auth-login-vozvrashchaet-500-v-logakh-getaddrinfo-failed">POST /auth/login возвращает 500, в логах getaddrinfo failed</a></li><li class="toc-level-3"><a href="#password-authentication-failed">password authentication failed</a></li><li class="toc-level-3"><a href="#relation-users-does-not-exist">relation &quot;users&quot; does not exist</a></li><li class="toc-level-3"><a href="#get-health-vozvrashchaet-404">GET /health возвращает 404</a></li><li class="toc-level-3"><a href="#503-i-retry-after">503 и Retry-After</a></li><li class="toc-level-3"><a href="#skript-ne-podklyuchaetsya-k-bd">Скрипт не подключается к БД</a></li><li class="toc-level-3"><a href="#413-request-entity-too-large-pri-importe-excel">413 Request Entity Too Large при импорте Excel</a></li></ul></li><li class="toc-level-2"><a href="#ogranicheniya-tekushchey-versii">Ограничения текущей версии</a></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
           <a class="toc-top" href="#content">Наверх ↑</a>
         </div>
       </aside>
@@ -901,7 +964,6 @@ POSTGRES_PASSWORD=ваш_пароль
           <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
           <a href="deployment.html">Развёртывание</a>
           <a href="development.html">Разработка</a>
-          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
         </span>
       </div>
     </footer>
@@ -932,7 +994,7 @@ POSTGRES_PASSWORD=ваш_пароль
 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="search-index.js?v=857467087e7b" defer></script>
-<script src="assets/app.js?v=857467087e7b" defer></script>
+<script src="search-index.js?v=c22586b497fa" defer></script>
+<script src="assets/app.js?v=c22586b497fa" defer></script>
 </body>
 </html>

@@ -7,8 +7,8 @@
   <meta name="description" content="Форматы выгрузки распределения, каталога элективов, шаблона и правила импорта.">
   <meta name="theme-color" content="#0b4c8c">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=857467087e7b">
-  <link rel="stylesheet" href="assets/pygments.css?v=857467087e7b">
+  <link rel="stylesheet" href="assets/style.css?v=c22586b497fa">
+  <link rel="stylesheet" href="assets/pygments.css?v=c22586b497fa">
   <script>
     (() => {
       try {
@@ -43,12 +43,12 @@
     </a>
 
     <div class="header-actions">
-      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+      <button class="search-trigger" type="button" data-search-open aria-haspopup="dialog">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5"></circle>
           <path d="m16 16 4.5 4.5"></path>
         </svg>
-        <span>Поиск по документации</span>
+        <span>Поиск</span>
         <kbd>Ctrl K</kbd>
       </button>
 
@@ -76,11 +76,10 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-inner">
       <div class="sidebar-head">
-        <span class="sidebar-kicker">Документация</span>
-        <span class="sidebar-version">Electiv · 2026</span>
+        <a class="sidebar-title" href="index.html">Документация по Electiv</a>
       </div>
-      <nav class="sidebar-nav" aria-label="Главы документации">
-        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page active"><a href="excel.html" data-nav-page="excel" aria-current="page"><span class="nav-number">10</span><span>Excel</span></a><ul class="nav-sections"><li><a href="excel.html#yazyk-faylov">Язык файлов</a></li><li><a href="excel.html#raspredelenie">Распределение</a></li><li><a href="excel.html#katalog-elektivov">Каталог элективов</a></li><li><a href="excel.html#import-kataloga">Импорт каталога</a></li><li><a href="excel.html#rekomenduemyy-poryadok-raboty">Рекомендуемый порядок работы</a></li><li><a href="excel.html#ogranicheniya">Ограничения</a></li><li><a href="excel.html#svyazannoe">Связанное</a></li></ul></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span class="nav-number">13</span><span>Локализация</span></a></li></ul>
+      <nav class="sidebar-nav" aria-label="Разделы документации">
+        <details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Начало</span></summary><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span>Обзор</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Система</span></summary><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span>Архитектура</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span>База данных</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span>Backend</span></a></li><li class="nav-page"><a href="api.html" data-nav-page="api"><span>API</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span>Безопасность</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Интерфейс</span></summary><ul class="nav-pages"><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span>Админ-панель</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span>Локализация</span></a></li></ul></details><details class="nav-group" open><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Правила</span></summary><ul class="nav-pages"><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span>Распределение</span></a></li><li class="nav-page active"><a href="excel.html" data-nav-page="excel" aria-current="page"><span>Excel</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Эксплуатация</span></summary><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span>Разработка</span></a></li></ul></details>
       </nav>
       <div class="sidebar-footer">
         <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
@@ -92,24 +91,9 @@
   <main class="main" id="content">
     <div class="content-grid">
       <article class="article">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="index.html">Документация</a>
-          <span class="sep">/</span>
-          <span>Работа системы</span>
-          <span class="sep">/</span>
-          <span>Excel</span>
-        </nav>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Документация</a><span class="sep">/</span><span>Правила</span><span class="sep">/</span><span>Excel</span></nav>
 
-        <header class="page-header">
-          <p class="page-kicker">Глава 10 · Работа системы</p>
-          <h1>Excel</h1>
-          <p class="page-lead">Форматы выгрузки распределения, каталога элективов, шаблона и правила импорта.</p>
-          <div class="page-meta">
-            <span>Собрано 10.12.2026</span>
-            <a href="https://github.com/tichdog/management/blob/main/docs/excel.md" target="_blank" rel="noopener">Исходник на GitHub</a>
-            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
-          </div>
-        </header>
+        <header class="page-header"><h1>Excel</h1><p class="page-lead">Форматы выгрузки распределения, каталога элективов, шаблона и правила импорта.</p><div class="page-meta"><span>Собрано 10.12.2026</span><a href="https://github.com/tichdog/management/blob/main/docs/excel.md" target="_blank" rel="noopener">Исходник на GitHub</a><a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a></div></header>
 
         <div class="prose">
           <p>Excel — основной обменный формат для администратора. Система формирует два
@@ -552,7 +536,7 @@ file=@catalog.xlsx
 </ul>
         </div>
 
-        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="allocation.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Алгоритм распределения</span></a><a class="next" href="deployment.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Развёртывание</span></a></nav>
+        <nav class="page-nav" aria-label="Навигация по разделам"><a class="prev" href="allocation.html"><span class="page-nav-label">← Назад</span><span class="page-nav-title">Алгоритм распределения</span></a><a class="next" href="deployment.html"><span class="page-nav-label">Далее →</span><span class="page-nav-title">Развёртывание</span></a></nav>
       </article>
 
       <aside class="toc" aria-label="Содержание страницы">
@@ -571,7 +555,6 @@ file=@catalog.xlsx
           <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
           <a href="deployment.html">Развёртывание</a>
           <a href="development.html">Разработка</a>
-          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
         </span>
       </div>
     </footer>
@@ -602,7 +585,7 @@ file=@catalog.xlsx
 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="search-index.js?v=857467087e7b" defer></script>
-<script src="assets/app.js?v=857467087e7b" defer></script>
+<script src="search-index.js?v=c22586b497fa" defer></script>
+<script src="assets/app.js?v=c22586b497fa" defer></script>
 </body>
 </html>

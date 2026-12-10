@@ -7,8 +7,8 @@
   <meta name="description" content="Полный справочник эндпоинтов Electiv: параметры, тела запросов, ответы и коды ошибок.">
   <meta name="theme-color" content="#0b4c8c">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=857467087e7b">
-  <link rel="stylesheet" href="assets/pygments.css?v=857467087e7b">
+  <link rel="stylesheet" href="assets/style.css?v=c22586b497fa">
+  <link rel="stylesheet" href="assets/pygments.css?v=c22586b497fa">
   <script>
     (() => {
       try {
@@ -43,12 +43,12 @@
     </a>
 
     <div class="header-actions">
-      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+      <button class="search-trigger" type="button" data-search-open aria-haspopup="dialog">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5"></circle>
           <path d="m16 16 4.5 4.5"></path>
         </svg>
-        <span>Поиск по документации</span>
+        <span>Поиск</span>
         <kbd>Ctrl K</kbd>
       </button>
 
@@ -76,11 +76,10 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-inner">
       <div class="sidebar-head">
-        <span class="sidebar-kicker">Документация</span>
-        <span class="sidebar-version">Electiv · 2026</span>
+        <a class="sidebar-title" href="index.html">Документация по Electiv</a>
       </div>
-      <nav class="sidebar-nav" aria-label="Главы документации">
-        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page active"><a href="api.html" data-nav-page="api" aria-current="page"><span class="nav-number">06</span><span>API</span></a><ul class="nav-sections"><li><a href="api.html#avtorizatsiya">Авторизация</a></li><li><a href="api.html#formaty-i-soglasheniya">Форматы и соглашения</a></li><li><a href="api.html#sistemnye-endpointy">Системные эндпоинты</a></li><li><a href="api.html#avtorizatsiya_1">Авторизация</a></li><li><a href="api.html#periody-i-elektivy">Периоды и элективы</a></li><li><a href="api.html#zayavki">Заявки</a></li><li><a href="api.html#admin-api">Админ-API</a></li><li><a href="api.html#oshibki">Ошибки</a></li><li><a href="api.html#svyazannoe">Связанное</a></li></ul></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span class="nav-number">13</span><span>Локализация</span></a></li></ul>
+      <nav class="sidebar-nav" aria-label="Разделы документации">
+        <details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Начало</span></summary><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span>Обзор</span></a></li></ul></details><details class="nav-group" open><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Система</span></summary><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span>Архитектура</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span>База данных</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span>Backend</span></a></li><li class="nav-page active"><a href="api.html" data-nav-page="api" aria-current="page"><span>API</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span>Безопасность</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Интерфейс</span></summary><ul class="nav-pages"><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span>Админ-панель</span></a></li><li class="nav-page"><a href="localization.html" data-nav-page="localization"><span>Локализация</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Правила</span></summary><ul class="nav-pages"><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span>Excel</span></a></li></ul></details><details class="nav-group"><summary class="nav-group-toggle"><svg class="nav-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span>Эксплуатация</span></summary><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span>Разработка</span></a></li></ul></details>
       </nav>
       <div class="sidebar-footer">
         <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
@@ -92,24 +91,9 @@
   <main class="main" id="content">
     <div class="content-grid">
       <article class="article">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="index.html">Документация</a>
-          <span class="sep">/</span>
-          <span>Работа системы</span>
-          <span class="sep">/</span>
-          <span>API</span>
-        </nav>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Документация</a><span class="sep">/</span><span>Система</span><span class="sep">/</span><span>API</span></nav>
 
-        <header class="page-header">
-          <p class="page-kicker">Глава 06 · Работа системы</p>
-          <h1>API</h1>
-          <p class="page-lead">Полный справочник эндпоинтов Electiv: параметры, тела запросов, ответы и коды ошибок.</p>
-          <div class="page-meta">
-            <span>Собрано 10.12.2026</span>
-            <a href="https://github.com/tichdog/management/blob/main/docs/api.md" target="_blank" rel="noopener">Исходник на GitHub</a>
-            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
-          </div>
-        </header>
+        <header class="page-header"><h1>API</h1><p class="page-lead">Полный справочник эндпоинтов Electiv: параметры, тела запросов, ответы и коды ошибок.</p><div class="page-meta"><span>Собрано 10.12.2026</span><a href="https://github.com/tichdog/management/blob/main/docs/api.md" target="_blank" rel="noopener">Исходник на GitHub</a><a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a></div></header>
 
         <div class="prose">
           <p>Базовый URL в production — тот же origin, что и у фронтенда:
@@ -134,8 +118,10 @@ Accept-Language: ru
 <p><code>Accept-Language</code> необязателен: <code>ru</code> включает русские сообщения, <code>en</code> —
 английские. Без заголовка API отвечает на английском.</p>
 <p>Токен выдаёт <code>POST /auth/login</code> или <code>POST /auth/login/manual</code>. Время жизни по
-умолчанию — 60 минут. Роль и пользователь проверяются на сервере при каждом
-запросе; в токене хранится только <code>id</code>.</p>
+умолчанию — 480 минут (8 часов). Действующий токен можно продлить через
+<code>POST /auth/refresh</code>, а отозвать — через <code>POST /auth/logout</code>. Роль,
+пользователь и версия токена проверяются на сервере при каждом запросе;
+в токене хранится <code>id</code> и <code>token_version</code>.</p>
 <h2 id="formaty-i-soglasheniya">Форматы и соглашения<a class="heading-link" href="#formaty-i-soglasheniya" aria-label="Скопировать ссылку на раздел «Форматы и соглашения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <ul>
 <li>Тела запросов и ответов — JSON, кроме form-data входа и multipart-импорта.</li>
@@ -248,6 +234,7 @@ Accept-Language: ru
 <p>Публичный. JSON:</p>
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"full_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Иванов Иван Иванович"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"course"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"group_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"23-исбо-1а"</span>
 <span class="p">}</span>
 </code></pre></div></figure>
@@ -261,7 +248,8 @@ Accept-Language: ru
 
 <p>Ошибки:</p>
 <ul>
-<li><code>400</code> — неверный формат ФИО или группы;</li>
+<li><code>400</code> — неверный формат ФИО или группы, либо группа не относится к
+  выбранному курсу (<code>course</code> — целое число 1–4);</li>
 <li><code>403 Пользователь отключён</code>;</li>
 <li><code>409 Не удалось создать пользователя</code> при редком конфликте логина.</li>
 </ul>
@@ -270,6 +258,17 @@ Accept-Language: ru
 использоваться в production без EIOS или сетевого ограничения. Подробнее —
 в <a href="security.html#ruchnoy-vkhod-bez-eios">безопасности</a>.</p>
 </blockquote>
+<p>Частые входы и создания аккаунтов ограничены. При превышении API возвращает
+<code>429 Too Many Requests</code> и заголовок <code>Retry-After</code> (секунды).</p>
+<h3 id="prodlenie-sessii">Продление сессии<a class="heading-link" href="#prodlenie-sessii" aria-label="Скопировать ссылку на раздел «Продление сессии»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><span class="method post">POST</span> <code>/api/v1/auth/refresh</code></p>
+<p>Требует JWT и возвращает новый <code>access_token</code> с тем же <code>token_version</code>.
+Используется фронтендом раз в 30 минут, чтобы сессия не истекала во время
+работы.</p>
+<h3 id="vykhod">Выход<a class="heading-link" href="#vykhod" aria-label="Скопировать ссылку на раздел «Выход»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><span class="method post">POST</span> <code>/api/v1/auth/logout</code></p>
+<p>Требует JWT. Увеличивает <code>token_version</code> пользователя и отзывает все ранее
+выданные токены. Ответ — <code>204 No Content</code>.</p>
 <h3 id="tekushchiy-polzovatel">Текущий пользователь<a class="heading-link" href="#tekushchiy-polzovatel" aria-label="Скопировать ссылку на раздел «Текущий пользователь»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <p><span class="method get">GET</span> <code>/api/v1/auth/me</code></p>
 <p>Требует JWT.</p>
@@ -542,6 +541,17 @@ Accept-Language: ru
 <p>Если запрошенная страница больше последней, сервер возвращает последнюю.
 ФИО и группа — снимок на момент подачи. При равном <code>submitted_at</code> порядок
 задаёт <code>id</code>, поэтому страницы не пересекаются.</p>
+<h3 id="otmenit-zayavku">Отменить заявку<a class="heading-link" href="#otmenit-zayavku" aria-label="Скопировать ссылку на раздел «Отменить заявку»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><span class="method delete">DELETE</span> <code>/api/v1/admin/applications/{application_id}</code></p>
+<p>Требует роль <code>admin</code>. Удаляет заявку вместе с приоритетами. После этого
+студент может подать заявку за этот период заново.</p>
+<p>Успех: <code>204 No Content</code>.</p>
+<p>Ошибки:</p>
+<ul>
+<li><code>401</code> — нет авторизации;</li>
+<li><code>403</code> — нет роли администратора;</li>
+<li><code>404</code> — заявка не найдена.</li>
+</ul>
 <h3 id="polzovateli-stranitsa-i-poisk">Пользователи: страница и поиск<a class="heading-link" href="#polzovateli-stranitsa-i-poisk" aria-label="Скопировать ссылку на раздел «Пользователи: страница и поиск»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <p><span class="method get">GET</span> <code>/api/v1/admin/users</code></p>
 <div class="table-wrap"><table>
@@ -597,10 +607,9 @@ Accept-Language: ru
 
 <p>Хеш пароля не возвращается. <code>applications_count</code> считается по всем периодам.
 Пользователи отсортированы по <code>id</code>.</p>
-<h3 id="izmenit-kurs-ili-gruppu-polzovatelya">Изменить курс или группу пользователя<a class="heading-link" href="#izmenit-kurs-ili-gruppu-polzovatelya" aria-label="Скопировать ссылку на раздел «Изменить курс или группу пользователя»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<h3 id="izmenit-gruppu-polzovatelya">Изменить группу пользователя<a class="heading-link" href="#izmenit-gruppu-polzovatelya" aria-label="Скопировать ссылку на раздел «Изменить группу пользователя»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <p><span class="method patch">PATCH</span> <code>/api/v1/admin/users/{user_id}</code></p>
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"course"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"group_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24-ИСБО-1"</span>
 <span class="p">}</span>
 </code></pre></div></figure>
@@ -615,22 +624,18 @@ Accept-Language: ru
 </thead>
 <tbody>
 <tr>
-<td><code>course</code></td>
-<td>int 1–6 или <code>null</code></td>
-<td><code>null</code> очищает курс</td>
-</tr>
-<tr>
 <td><code>group_name</code></td>
 <td>string 1–50</td>
 <td>непустая строка; можно не передавать</td>
 </tr>
 </tbody>
 </table></div>
-<p>Оба поля необязательны; пустой объект <code>{}</code> допустим и возвращает пользователя
-без изменений. Ответ — <code>AdminUserRead</code>, как в списке пользователей.
-Ошибки: <code>404 User not found</code>, <code>422</code> при неверном курсе или пустой группе.</p>
-<p>Роль, <code>is_active</code> и пароль этим эндпоинтом не меняются. API не проверяет, что
-пользователь — студент; интерфейс показывает select только для студентов.</p>
+<p>Курс через этот эндпоинт не меняется: он вычисляется по группе при входе.
+Если передать <code>course</code>, поле будет проигнорировано. Пустой объект <code>{}</code>
+допустим и возвращает пользователя без изменений. Ответ — <code>AdminUserRead</code>,
+как в списке пользователей. Ошибки: <code>404 User not found</code>, <code>422</code> при пустой
+группе.</p>
+<p>Роль, <code>is_active</code> и пароль этим эндпоинтом не меняются.</p>
 <h3 id="spravochniki">Справочники<a class="heading-link" href="#spravochniki" aria-label="Скопировать ссылку на раздел «Справочники»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
 <p><span class="method get">GET</span> <code>/api/v1/admin/references</code></p>
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -989,13 +994,13 @@ JSON-версии.</p>
 </ul>
         </div>
 
-        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="security.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Безопасность</span></a><a class="next" href="frontend.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Frontend</span></a></nav>
+        <nav class="page-nav" aria-label="Навигация по разделам"><a class="prev" href="backend.html"><span class="page-nav-label">← Назад</span><span class="page-nav-title">Backend</span></a><a class="next" href="security.html"><span class="page-nav-label">Далее →</span><span class="page-nav-title">Безопасность</span></a></nav>
       </article>
 
       <aside class="toc" aria-label="Содержание страницы">
         <div class="toc-inner">
           <p class="toc-title">На этой странице</p>
-          <ul class="toc-list"><li class="toc-level-2"><a href="#avtorizatsiya">Авторизация</a></li><li class="toc-level-2"><a href="#formaty-i-soglasheniya">Форматы и соглашения</a></li><li class="toc-level-2"><a href="#sistemnye-endpointy">Системные эндпоинты</a><ul class="toc-list"><li class="toc-level-3"><a href="#koren">Корень</a></li><li class="toc-level-3"><a href="#liveness">Liveness</a></li><li class="toc-level-3"><a href="#proverka-bd">Проверка БД</a></li></ul></li><li class="toc-level-2"><a href="#avtorizatsiya_1">Авторизация</a><ul class="toc-list"><li class="toc-level-3"><a href="#vkhod-po-loginu-i-parolyu">Вход по логину и паролю</a></li><li class="toc-level-3"><a href="#gruppy-dlya-ruchnogo-vkhoda">Группы для ручного входа</a></li><li class="toc-level-3"><a href="#ruchnoy-vkhod-bez-eios">Ручной вход без EIOS</a></li><li class="toc-level-3"><a href="#tekushchiy-polzovatel">Текущий пользователь</a></li></ul></li><li class="toc-level-2"><a href="#periody-i-elektivy">Периоды и элективы</a><ul class="toc-list"><li class="toc-level-3"><a href="#aktivnyy-period">Активный период</a></li><li class="toc-level-3"><a href="#dostupnye-elektivy">Доступные элективы</a></li></ul></li><li class="toc-level-2"><a href="#zayavki">Заявки</a><ul class="toc-list"><li class="toc-level-3"><a href="#sozdat-zayavku">Создать заявку</a></li><li class="toc-level-3"><a href="#moi-zayavki">Мои заявки</a></li></ul></li><li class="toc-level-2"><a href="#admin-api">Админ-API</a><ul class="toc-list"><li class="toc-level-3"><a href="#statistika">Статистика</a></li><li class="toc-level-3"><a href="#zayavki-stranitsa-poisk-sortirovka">Заявки: страница, поиск, сортировка</a></li><li class="toc-level-3"><a href="#polzovateli-stranitsa-i-poisk">Пользователи: страница и поиск</a></li><li class="toc-level-3"><a href="#izmenit-kurs-ili-gruppu-polzovatelya">Изменить курс или группу пользователя</a></li><li class="toc-level-3"><a href="#spravochniki">Справочники</a></li><li class="toc-level-3"><a href="#elektivy-spisok">Элективы: список</a></li><li class="toc-level-3"><a href="#sozdat-elektiv">Создать электив</a></li><li class="toc-level-3"><a href="#izmenit-elektiv">Изменить электив</a></li><li class="toc-level-3"><a href="#vygruzit-katalog-v-excel">Выгрузить каталог в Excel</a></li><li class="toc-level-3"><a href="#shablon-importa">Шаблон импорта</a></li><li class="toc-level-3"><a href="#import-kataloga">Импорт каталога</a></li><li class="toc-level-3"><a href="#periody-spisok">Периоды: список</a></li><li class="toc-level-3"><a href="#sozdat-period">Создать период</a></li><li class="toc-level-3"><a href="#aktivirovat-period">Активировать период</a></li><li class="toc-level-3"><a href="#zakryt-priem">Закрыть приём</a></li><li class="toc-level-3"><a href="#itogovoe-raspredelenie">Итоговое распределение</a></li><li class="toc-level-3"><a href="#excel-raspredeleniya">Excel распределения</a></li></ul></li><li class="toc-level-2"><a href="#oshibki">Ошибки</a></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#avtorizatsiya">Авторизация</a></li><li class="toc-level-2"><a href="#formaty-i-soglasheniya">Форматы и соглашения</a></li><li class="toc-level-2"><a href="#sistemnye-endpointy">Системные эндпоинты</a><ul class="toc-list"><li class="toc-level-3"><a href="#koren">Корень</a></li><li class="toc-level-3"><a href="#liveness">Liveness</a></li><li class="toc-level-3"><a href="#proverka-bd">Проверка БД</a></li></ul></li><li class="toc-level-2"><a href="#avtorizatsiya_1">Авторизация</a><ul class="toc-list"><li class="toc-level-3"><a href="#vkhod-po-loginu-i-parolyu">Вход по логину и паролю</a></li><li class="toc-level-3"><a href="#gruppy-dlya-ruchnogo-vkhoda">Группы для ручного входа</a></li><li class="toc-level-3"><a href="#ruchnoy-vkhod-bez-eios">Ручной вход без EIOS</a></li><li class="toc-level-3"><a href="#prodlenie-sessii">Продление сессии</a></li><li class="toc-level-3"><a href="#vykhod">Выход</a></li><li class="toc-level-3"><a href="#tekushchiy-polzovatel">Текущий пользователь</a></li></ul></li><li class="toc-level-2"><a href="#periody-i-elektivy">Периоды и элективы</a><ul class="toc-list"><li class="toc-level-3"><a href="#aktivnyy-period">Активный период</a></li><li class="toc-level-3"><a href="#dostupnye-elektivy">Доступные элективы</a></li></ul></li><li class="toc-level-2"><a href="#zayavki">Заявки</a><ul class="toc-list"><li class="toc-level-3"><a href="#sozdat-zayavku">Создать заявку</a></li><li class="toc-level-3"><a href="#moi-zayavki">Мои заявки</a></li></ul></li><li class="toc-level-2"><a href="#admin-api">Админ-API</a><ul class="toc-list"><li class="toc-level-3"><a href="#statistika">Статистика</a></li><li class="toc-level-3"><a href="#zayavki-stranitsa-poisk-sortirovka">Заявки: страница, поиск, сортировка</a></li><li class="toc-level-3"><a href="#otmenit-zayavku">Отменить заявку</a></li><li class="toc-level-3"><a href="#polzovateli-stranitsa-i-poisk">Пользователи: страница и поиск</a></li><li class="toc-level-3"><a href="#izmenit-gruppu-polzovatelya">Изменить группу пользователя</a></li><li class="toc-level-3"><a href="#spravochniki">Справочники</a></li><li class="toc-level-3"><a href="#elektivy-spisok">Элективы: список</a></li><li class="toc-level-3"><a href="#sozdat-elektiv">Создать электив</a></li><li class="toc-level-3"><a href="#izmenit-elektiv">Изменить электив</a></li><li class="toc-level-3"><a href="#vygruzit-katalog-v-excel">Выгрузить каталог в Excel</a></li><li class="toc-level-3"><a href="#shablon-importa">Шаблон импорта</a></li><li class="toc-level-3"><a href="#import-kataloga">Импорт каталога</a></li><li class="toc-level-3"><a href="#periody-spisok">Периоды: список</a></li><li class="toc-level-3"><a href="#sozdat-period">Создать период</a></li><li class="toc-level-3"><a href="#aktivirovat-period">Активировать период</a></li><li class="toc-level-3"><a href="#zakryt-priem">Закрыть приём</a></li><li class="toc-level-3"><a href="#itogovoe-raspredelenie">Итоговое распределение</a></li><li class="toc-level-3"><a href="#excel-raspredeleniya">Excel распределения</a></li></ul></li><li class="toc-level-2"><a href="#oshibki">Ошибки</a></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
           <a class="toc-top" href="#content">Наверх ↑</a>
         </div>
       </aside>
@@ -1008,7 +1013,6 @@ JSON-версии.</p>
           <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
           <a href="deployment.html">Развёртывание</a>
           <a href="development.html">Разработка</a>
-          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
         </span>
       </div>
     </footer>
@@ -1039,7 +1043,7 @@ JSON-версии.</p>
 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="search-index.js?v=857467087e7b" defer></script>
-<script src="assets/app.js?v=857467087e7b" defer></script>
+<script src="search-index.js?v=c22586b497fa" defer></script>
+<script src="assets/app.js?v=c22586b497fa" defer></script>
 </body>
 </html>
