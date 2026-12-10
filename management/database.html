@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="ru" data-page="database">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>База данных — Electiv Docs</title>
+  <meta name="description" content="ERD, таблицы, ограничения, индексы, миграции и правила целостности PostgreSQL.">
+  <meta name="theme-color" content="#0b4c8c">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('electiv_docs_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" data-sidebar-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="Electiv Docs — на главную">
+      <img class="brand-logo logo-light" src="assets/img/logo-header.png" alt="Высшая ИТ-школа КГУ">
+      <img class="brand-logo logo-dark" src="assets/img/logo-header-dark.png" alt="Высшая ИТ-школа КГУ">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Electiv Docs</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span>Поиск по документации</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+
+      <a class="icon-button" href="https://github.com/tichdog/management" target="_blank" rel="noopener" aria-label="Репозиторий на GitHub" title="Репозиторий на GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">Документация</span>
+        <span class="sidebar-version">Electiv · 2026</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Главы документации">
+        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page active"><a href="database.html" data-nav-page="database" aria-current="page"><span class="nav-number">04</span><span>База данных</span></a><ul class="nav-sections"><li><a href="database.html#erd">ERD</a></li><li><a href="database.html#tablitsy">Таблицы</a></li><li><a href="database.html#indeksy">Индексы</a></li><li><a href="database.html#invarianty-i-ikh-granitsy">Инварианты и их границы</a></li><li><a href="database.html#zhiznennyy-tsikl-dannykh">Жизненный цикл данных</a></li><li><a href="database.html#tranzaktsii">Транзакции</a></li><li><a href="database.html#migratsii">Миграции</a></li><li><a href="database.html#poleznye-sql-zaprosy">Полезные SQL-запросы</a></li><li><a href="database.html#rezervnoe-kopirovanie">Резервное копирование</a></li><li><a href="database.html#chto-vazhno-pomnit">Что важно помнить</a></li></ul></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li></ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
+        <span>v1 · 10.12.2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="content-grid">
+      <article class="article">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Документация</a>
+          <span class="sep">/</span>
+          <span>Архитектура</span>
+          <span class="sep">/</span>
+          <span>База данных</span>
+        </nav>
+
+        <header class="page-header">
+          <p class="page-kicker">Глава 04 · Архитектура</p>
+          <h1>База данных</h1>
+          <p class="page-lead">ERD, таблицы, ограничения, индексы, миграции и правила целостности PostgreSQL.</p>
+          <div class="page-meta">
+            <span>Собрано 10.12.2026</span>
+            <a href="https://github.com/tichdog/management/blob/main/docs/database.md" target="_blank" rel="noopener">Исходник на GitHub</a>
+            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          </div>
+        </header>
+
+        <div class="prose">
+          <p>База данных — PostgreSQL 18. Схема описана SQLAlchemy-моделями и
+версионируется Alembic. Кроме таблиц ERD (преподаватели, дисциплины, периоды,
+элективы, заявки, приоритеты) есть служебная таблица <code>users</code> для авторизации,
+ролей, курса и группы студента.</p>
+<h2 id="erd">ERD<a class="heading-link" href="#erd" aria-label="Скопировать ссылку на раздел «ERD»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="diagram">
+  <div class="entity-grid">
+    <div class="entity">
+      <div class="entity-head">teachers</div>
+      <ul>
+        <li><span class="entity-key">id</span> — PK</li>
+        <li>full_name — varchar(255)</li>
+        <li>description — text, null</li>
+      </ul>
+    </div>
+    <div class="entity">
+      <div class="entity-head">disciplines</div>
+      <ul>
+        <li><span class="entity-key">id</span> — PK</li>
+        <li>name — varchar(255)</li>
+        <li>description — text, null</li>
+      </ul>
+    </div>
+    <div class="entity">
+      <div class="entity-head">periods</div>
+      <ul>
+        <li><span class="entity-key">id</span> — PK</li>
+        <li>academic_year — varchar(9)</li>
+        <li>semester — autumn / spring</li>
+        <li>is_active — boolean</li>
+      </ul>
+    </div>
+    <div class="entity">
+      <div class="entity-head">electives</div>
+      <ul>
+        <li><span class="entity-key">id</span> — PK</li>
+        <li>discipline_id → disciplines</li>
+        <li>teacher_id → teachers</li>
+        <li>period_id → periods</li>
+        <li>course — 1…6</li>
+        <li>seats — ≥ 0</li>
+        <li>description — text, null</li>
+      </ul>
+    </div>
+    <div class="entity">
+      <div class="entity-head">elective_groups</div>
+      <ul>
+        <li><span class="entity-key">elective_id</span> → electives</li>
+        <li><span class="entity-key">group_name</span> — varchar(50)</li>
+        <li>PK — (elective_id, group_name)</li>
+      </ul>
+    </div>
+    <div class="entity">
+      <div class="entity-head">applications</div>
+      <ul>
+        <li><span class="entity-key">id</span> — PK</li>
+        <li>student_eios_id — varchar(64)</li>
+        <li>student_full_name — varchar(255)</li>
+        <li>student_group — varchar(50)</li>
+        <li>period_id → periods</li>
+        <li>submitted_at — timestamptz</li>
+      </ul>
+    </div>
+    <div class="entity">
+      <div class="entity-head">priorities</div>
+      <ul>
+        <li><span class="entity-key">id</span> — PK</li>
+        <li>application_id → applications</li>
+        <li>elective_id → electives</li>
+        <li>priority — 1…3</li>
+      </ul>
+    </div>
+    <div class="entity">
+      <div class="entity-head">users</div>
+      <ul>
+        <li><span class="entity-key">id</span> — PK</li>
+        <li>username — unique</li>
+        <li>password_hash — varchar(255)</li>
+        <li>full_name, group_name</li>
+        <li>course — 1…6 или null</li>
+        <li>role — student / admin</li>
+        <li>is_active, created_at</li>
+      </ul>
+    </div>
+  </div>
+  <p class="diagram-caption">Сущности и ключевые поля. Полные типы и ограничения — в таблицах ниже.</p>
+</div>
+
+<p>Связи:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Связь</th>
+<th>Кардинальность</th>
+<th>Внешний ключ</th>
+<th>Удаление</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>teachers</code> → <code>electives</code></td>
+<td>1 → N</td>
+<td><code>electives.teacher_id</code></td>
+<td><code>RESTRICT</code></td>
+</tr>
+<tr>
+<td><code>disciplines</code> → <code>electives</code></td>
+<td>1 → N</td>
+<td><code>electives.discipline_id</code></td>
+<td><code>RESTRICT</code></td>
+</tr>
+<tr>
+<td><code>periods</code> → <code>electives</code></td>
+<td>1 → N</td>
+<td><code>electives.period_id</code></td>
+<td><code>RESTRICT</code></td>
+</tr>
+<tr>
+<td><code>periods</code> → <code>applications</code></td>
+<td>1 → N</td>
+<td><code>applications.period_id</code></td>
+<td><code>RESTRICT</code></td>
+</tr>
+<tr>
+<td><code>electives</code> → <code>elective_groups</code></td>
+<td>1 → N</td>
+<td><code>elective_groups.elective_id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr>
+<td><code>applications</code> → <code>priorities</code></td>
+<td>1 → N</td>
+<td><code>priorities.application_id</code></td>
+<td><code>CASCADE</code></td>
+</tr>
+<tr>
+<td><code>electives</code> → <code>priorities</code></td>
+<td>1 → N</td>
+<td><code>priorities.elective_id</code></td>
+<td><code>RESTRICT</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>users</code> не связана внешними ключами с заявками: <code>applications.student_eios_id</code>
+хранит логин (а в будущем — идентификатор ЕИОС) на момент подачи. Это снимок,
+а не ссылка. Поэтому заявка не удаляется вместе с пользователем, а
+распределение сопоставляет её с текущими студентами по <code>username</code>.</p>
+<h2 id="tablitsy">Таблицы<a class="heading-link" href="#tablitsy" aria-label="Скопировать ссылку на раздел «Таблицы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Имена ограничений и индексов строятся по naming convention из
+<code>app/models/base.py</code>: <code>pk_&lt;table&gt;</code>, <code>uq_&lt;table&gt;_&lt;column&gt;</code>,
+<code>fk_&lt;table&gt;_&lt;column&gt;_&lt;referred_table&gt;</code>, <code>ix_&lt;column&gt;</code>. Это делает схему
+предсказуемой в миграциях и SQL-диагностике.</p>
+<h3 id="teachers"><code>teachers</code><a class="heading-link" href="#teachers" aria-label="Скопировать ссылку на раздел «teachers»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>integer</code></td>
+<td>PK, autoincrement</td>
+</tr>
+<tr>
+<td><code>full_name</code></td>
+<td><code>varchar(255)</code></td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>text</code></td>
+<td>NULL</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>description</code> — общее био преподавателя для всех его элективов. Оно
+обновляется из формы курса и из Excel-импорта.</p>
+<h3 id="disciplines"><code>disciplines</code><a class="heading-link" href="#disciplines" aria-label="Скопировать ссылку на раздел «disciplines»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>integer</code></td>
+<td>PK, autoincrement</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>varchar(255)</code></td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>text</code></td>
+<td>NULL</td>
+</tr>
+</tbody>
+</table></div>
+<p>Описание дисциплины — резервное: карточка студента показывает его, если у
+электива пустое собственное описание. Отдельного API для редактирования
+дисциплины нет; запись создаётся при создании электива, если такого названия
+ещё нет.</p>
+<h3 id="periods"><code>periods</code><a class="heading-link" href="#periods" aria-label="Скопировать ссылку на раздел «periods»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>integer</code></td>
+<td>PK, autoincrement</td>
+</tr>
+<tr>
+<td><code>academic_year</code></td>
+<td><code>varchar(9)</code></td>
+<td>NOT NULL, формат проверяет API (<code>2026/2027</code>)</td>
+</tr>
+<tr>
+<td><code>semester</code></td>
+<td><code>varchar</code></td>
+<td>NOT NULL, check <code>autumn</code> / <code>spring</code></td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td><code>boolean</code></td>
+<td>NOT NULL, default <code>false</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ограничения:</p>
+<ul>
+<li><code>uq_periods_academic_year_semester</code> — уникальная пара «учебный год + семестр»;</li>
+<li><code>ck_periods_semester</code> — только <code>autumn</code> или <code>spring</code>.</li>
+</ul>
+<p><code>is_active</code> не имеет уникального ограничения. Инвариант «активен не более чем
+один период» обеспечивает API при создании и активации. Если в БД аномально
+несколько активных периодов, <code>get_active_period()</code> вернёт один из них без
+сортировки.</p>
+<h3 id="electives"><code>electives</code><a class="heading-link" href="#electives" aria-label="Скопировать ссылку на раздел «electives»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>integer</code></td>
+<td>PK, autoincrement</td>
+</tr>
+<tr>
+<td><code>discipline_id</code></td>
+<td><code>integer</code></td>
+<td>FK → <code>disciplines.id</code>, <code>RESTRICT</code>, index</td>
+</tr>
+<tr>
+<td><code>teacher_id</code></td>
+<td><code>integer</code></td>
+<td>FK → <code>teachers.id</code>, <code>RESTRICT</code>, index</td>
+</tr>
+<tr>
+<td><code>period_id</code></td>
+<td><code>integer</code></td>
+<td>FK → <code>periods.id</code>, <code>RESTRICT</code>, index</td>
+</tr>
+<tr>
+<td><code>course</code></td>
+<td><code>smallint</code></td>
+<td>NOT NULL, 1…6</td>
+</tr>
+<tr>
+<td><code>seats</code></td>
+<td><code>integer</code></td>
+<td>NOT NULL, default 0, ≥ 0</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>text</code></td>
+<td>NULL</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ограничения:</p>
+<ul>
+<li><code>ck_electives_course_range</code> — <code>course BETWEEN 1 AND 6</code>;</li>
+<li><code>ck_electives_seats_non_negative</code> — <code>seats &gt;= 0</code>.</li>
+</ul>
+<p>Один и тот же электив определяется комбинацией <code>period_id</code>, <code>course</code>,
+<code>discipline_id</code>, <code>teacher_id</code> — по ней его находит Excel-импорт. Уникального
+ограничения на эту комбинацию в БД нет, поэтому теоретически возможны дубли,
+созданные вручную через API.</p>
+<h3 id="elective-groups"><code>elective_groups</code><a class="heading-link" href="#elective-groups" aria-label="Скопировать ссылку на раздел «elective_groups»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>elective_id</code></td>
+<td><code>integer</code></td>
+<td>FK → <code>electives.id</code>, <code>CASCADE</code>, часть PK</td>
+</tr>
+<tr>
+<td><code>group_name</code></td>
+<td><code>varchar(50)</code></td>
+<td>часть PK</td>
+</tr>
+</tbody>
+</table></div>
+<p>Хранит доступные группы электива. Пустой набор строк означает «все группы
+курса». Отдельной таблицы групп нет: справочник для админки собирается из
+<code>users.group_name</code> и типового набора ИС/ИБ/ПМ. Поэтому <code>group_name</code> здесь —
+свободная строка без FK.</p>
+<h3 id="applications"><code>applications</code><a class="heading-link" href="#applications" aria-label="Скопировать ссылку на раздел «applications»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>integer</code></td>
+<td>PK, autoincrement</td>
+</tr>
+<tr>
+<td><code>student_eios_id</code></td>
+<td><code>varchar(64)</code></td>
+<td>NOT NULL, index</td>
+</tr>
+<tr>
+<td><code>student_full_name</code></td>
+<td><code>varchar(255)</code></td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td><code>student_group</code></td>
+<td><code>varchar(50)</code></td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td><code>period_id</code></td>
+<td><code>integer</code></td>
+<td>FK → <code>periods.id</code>, <code>RESTRICT</code>, index</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td><code>timestamptz</code></td>
+<td>NOT NULL, default <code>now()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ограничения:</p>
+<ul>
+<li><code>uq_applications_student_period</code> — уникальная пара
+  <code>(student_eios_id, period_id)</code>: одна заявка студента на период.</li>
+</ul>
+<p><code>student_full_name</code> и <code>student_group</code> — снимок на момент подачи. Он
+используется в истории и списке заявок администратора. Распределение берёт
+актуальные данные пользователя.</p>
+<h3 id="priorities"><code>priorities</code><a class="heading-link" href="#priorities" aria-label="Скопировать ссылку на раздел «priorities»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>integer</code></td>
+<td>PK, autoincrement</td>
+</tr>
+<tr>
+<td><code>application_id</code></td>
+<td><code>integer</code></td>
+<td>FK → <code>applications.id</code>, <code>CASCADE</code></td>
+</tr>
+<tr>
+<td><code>elective_id</code></td>
+<td><code>integer</code></td>
+<td>FK → <code>electives.id</code>, <code>RESTRICT</code>, index</td>
+</tr>
+<tr>
+<td><code>priority</code></td>
+<td><code>smallint</code></td>
+<td>NOT NULL, 1…3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ограничения:</p>
+<ul>
+<li><code>uq_priorities_application_elective</code> — один электив не может встречаться в
+  заявке дважды;</li>
+<li><code>uq_priorities_application_priority</code> — один номер приоритета не может
+  встречаться дважды;</li>
+<li><code>ck_priorities_priority_range</code> — <code>priority BETWEEN 1 AND 3</code>.</li>
+</ul>
+<p>Вместе с проверкой Pydantic это гарантирует ровно три уникальных приоритета,
+покрывающих 1, 2 и 3.</p>
+<h3 id="users"><code>users</code><a class="heading-link" href="#users" aria-label="Скопировать ссылку на раздел «users»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>integer</code></td>
+<td>PK, autoincrement</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td><code>varchar(64)</code></td>
+<td>NOT NULL, unique</td>
+</tr>
+<tr>
+<td><code>password_hash</code></td>
+<td><code>varchar(255)</code></td>
+<td>NOT NULL, Argon2</td>
+</tr>
+<tr>
+<td><code>full_name</code></td>
+<td><code>varchar(255)</code></td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td><code>group_name</code></td>
+<td><code>varchar(50)</code></td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td><code>course</code></td>
+<td><code>smallint</code></td>
+<td>NULL или 1…6</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>varchar</code></td>
+<td>NOT NULL, <code>student</code> / <code>admin</code>, default <code>student</code></td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td><code>boolean</code></td>
+<td>NOT NULL, default <code>true</code></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>timestamptz</code></td>
+<td>NOT NULL, default <code>now()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ограничения:</p>
+<ul>
+<li><code>uq_users_username</code> — уникальный логин;</li>
+<li><code>ck_users_role</code> — только <code>student</code> или <code>admin</code>;</li>
+<li><code>ck_users_course_range</code> — <code>course IS NULL OR course BETWEEN 1 AND 6</code>.</li>
+</ul>
+<p>Пароль хранится только как Argon2-хеш. <code>course = NULL</code> означает, что студент
+ещё не распределён по курсу; такой студент видит пустой список элективов и не
+может подать заявку.</p>
+<h2 id="indeksy">Индексы<a class="heading-link" href="#indeksy" aria-label="Скопировать ссылку на раздел «Индексы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Индекс</th>
+<th>Таблица</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ix_applications_student_eios_id</code></td>
+<td><code>applications</code></td>
+<td>поиск заявок студента и истории</td>
+</tr>
+<tr>
+<td><code>ix_applications_period_id</code></td>
+<td><code>applications</code></td>
+<td>выборка заявок периода</td>
+</tr>
+<tr>
+<td><code>ix_electives_discipline_id</code></td>
+<td><code>electives</code></td>
+<td>связь и фильтры по дисциплине</td>
+</tr>
+<tr>
+<td><code>ix_electives_period_id</code></td>
+<td><code>electives</code></td>
+<td>выборка каталога периода</td>
+</tr>
+<tr>
+<td><code>ix_electives_teacher_id</code></td>
+<td><code>electives</code></td>
+<td>связь и фильтры по преподавателю</td>
+</tr>
+<tr>
+<td><code>ix_priorities_elective_id</code></td>
+<td><code>priorities</code></td>
+<td>связь электив → приоритеты</td>
+</tr>
+<tr>
+<td><code>uq_users_username</code></td>
+<td><code>users</code></td>
+<td>вход по логину</td>
+</tr>
+<tr>
+<td>PK <code>elective_groups</code></td>
+<td><code>elective_groups</code></td>
+<td>доступ по паре (электив, группа)</td>
+</tr>
+<tr>
+<td>уникальные ограничения <code>priorities</code></td>
+<td><code>priorities</code></td>
+<td>проверка дублей и поиск по заявке</td>
+</tr>
+</tbody>
+</table></div>
+<p>Отдельных индексов на <code>users.group_name</code>, <code>users.course</code>, <code>users.role</code> и
+<code>applications.student_full_name</code> нет. Поиск в админке использует <code>ILIKE</code> с
+<code>%...%</code>, поэтому на больших объёмах может быть медленным; для ускорения
+потребуется pg_trgm или отдельные индексы.</p>
+<h2 id="invarianty-i-ikh-granitsy">Инварианты и их границы<a class="heading-link" href="#invarianty-i-ikh-granitsy" aria-label="Скопировать ссылку на раздел «Инварианты и их границы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Инвариант</th>
+<th>Где закреплён</th>
+<th>Насколько строго</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Одна заявка студента на период</td>
+<td><code>uq_applications_student_period</code></td>
+<td>строго, БД</td>
+</tr>
+<tr>
+<td>Ровно три приоритета 1–3</td>
+<td>Pydantic + <code>ck_priorities_priority_range</code> + две unique-пары</td>
+<td>строго для структуры; количество проверяет API</td>
+</tr>
+<tr>
+<td>Один электив в заявке</td>
+<td><code>uq_priorities_application_elective</code></td>
+<td>строго</td>
+</tr>
+<tr>
+<td>Курс электива 1–6</td>
+<td><code>ck_electives_course_range</code></td>
+<td>строго</td>
+</tr>
+<tr>
+<td>Места ≥ 0</td>
+<td><code>ck_electives_seats_non_negative</code></td>
+<td>строго</td>
+</tr>
+<tr>
+<td>Курс пользователя NULL или 1–6</td>
+<td><code>ck_users_course_range</code></td>
+<td>строго</td>
+</tr>
+<tr>
+<td>Роль только student/admin</td>
+<td><code>ck_users_role</code></td>
+<td>строго</td>
+</tr>
+<tr>
+<td>Учебный год + семестр уникальны</td>
+<td><code>uq_periods_academic_year_semester</code></td>
+<td>строго</td>
+</tr>
+<tr>
+<td>Активен не более чем один период</td>
+<td>API <code>activate</code> / <code>create</code></td>
+<td>не закреплено в БД</td>
+</tr>
+<tr>
+<td>Группы электива существуют</td>
+<td>нет FK</td>
+<td>не закреплено: это строки</td>
+</tr>
+<tr>
+<td><code>student_eios_id</code> ссылается на пользователя</td>
+<td>нет FK</td>
+<td>не закреплено: это снимок</td>
+</tr>
+<tr>
+<td>Приоритеты ссылаются на элективы периода заявки</td>
+<td>API при создании</td>
+<td>старые/ручные данные могут нарушить</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="gonka-aktivatsii-perioda">Гонка активации периода<a class="heading-link" href="#gonka-aktivatsii-perioda" aria-label="Скопировать ссылку на раздел «Гонка активации периода»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p><code>activate_period()</code> выполняет два шага в одной транзакции:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">periods</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">is_active</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">:</span><span class="n">period_id</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">periods</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">is_active</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">period_id</span><span class="p">;</span>
+</code></pre></div></figure>
+
+<p>При конкурентных активациях A и B каждая транзакция снимает флаг только с
+«чужого» периода и ставит свой. В READ COMMITTED теоретически возможен
+результат, когда оба периода остаются активными. Уникального частичного
+индекса <code>UNIQUE (is_active) WHERE is_active</code> в схеме нет. Для текущего
+масштаба и одного администратора это приемлемо; при необходимости инвариант
+усиливается частичным уникальным индексом или отдельной таблицей настроек.</p>
+<h3 id="gonka-podachi-zayavki">Гонка подачи заявки<a class="heading-link" href="#gonka-podachi-zayavki" aria-label="Скопировать ссылку на раздел «Гонка подачи заявки»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Две одновременные отправки проходят проверку «заявки ещё нет», но вторая
+получает <code>IntegrityError</code> на <code>uq_applications_student_period</code>. Роутер
+откатывает транзакцию и возвращает <code>409 Application for this period already
+exists</code>. Это корректная защита, а не ошибка.</p>
+<h3 id="soglasovannost-raspredeleniya">Согласованность распределения<a class="heading-link" href="#soglasovannost-raspredeleniya" aria-label="Скопировать ссылку на раздел «Согласованность распределения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Распределение выполняет три <code>SELECT</code> (студенты, заявки, элективы) в одной
+сессии, но без явного <code>REPEATABLE READ</code>. В READ COMMITTED каждый запрос видит
+последние закоммиченные данные на момент своего начала. Если администратор
+меняет места или заявки во время расчёта, результат может быть основан на
+слегка разных снимках. Это допустимо: результат не сохраняется и будет
+пересчитан при следующем запросе.</p>
+<h2 id="zhiznennyy-tsikl-dannykh">Жизненный цикл данных<a class="heading-link" href="#zhiznennyy-tsikl-dannykh" aria-label="Скопировать ссылку на раздел «Жизненный цикл данных»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>create_db.py → alembic upgrade head → seed-скрипты
+                                         │
+                                         ▼
+                              пользователи, периоды, элективы
+                                         │
+              ┌──────────────────────────┼──────────────────────────┐
+              ▼                          ▼                          ▼
+       студент подаёт заявку      админ правит каталог       админ активирует период
+       INSERT application         INSERT/UPDATE elective      UPDATE periods
+       INSERT priorities          + groups, descriptions
+              │                          │                          │
+              └──────────────────────────┴──────────────────────────┘
+                                         ▼
+                              GET /admin/assignments
+                              SELECT, без записи в БД
+</code></pre></div></figure>
+
+<ul>
+<li><strong>Создание схемы.</strong> <code>scripts/create_db.py</code> создаёт базу, если её нет;
+  <code>alembic upgrade head</code> применяет миграции. Alembic не создаёт БД.</li>
+<li><strong>Наполнение.</strong> <code>create_test_users.py</code>, <code>create_demo_data.py</code>,
+  <code>seed_test_users.py</code> создают пользователей, периоды и элективы.</li>
+<li><strong>Работа.</strong> Пользователи и заявки появляются через API; каталог и периоды
+  меняются через админ-API или Excel-импорт.</li>
+<li><strong>Удаление.</strong> Через API удаления нет. На уровне БД действуют <code>RESTRICT</code> и
+  <code>CASCADE</code>, описанные выше.</li>
+<li><strong>Итоги.</strong> Распределение читает данные и не меняет их.</li>
+</ul>
+<h2 id="tranzaktsii">Транзакции<a class="heading-link" href="#tranzaktsii" aria-label="Скопировать ссылку на раздел «Транзакции»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Настройка / поведение</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Уровень изоляции</td>
+<td>по умолчанию PostgreSQL, <code>READ COMMITTED</code></td>
+</tr>
+<tr>
+<td>Сессия</td>
+<td>одна на HTTP-запрос, закрывается после ответа</td>
+</tr>
+<tr>
+<td><code>expire_on_commit</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>Коммит заявки</td>
+<td>после <code>application</code> и всех <code>priorities</code></td>
+</tr>
+<tr>
+<td>Коммит импорта</td>
+<td>один в конце файла</td>
+</tr>
+<tr>
+<td>Ошибка импорта</td>
+<td>откат всей транзакции</td>
+</tr>
+<tr>
+<td>Чтение распределения</td>
+<td>без коммита, только <code>SELECT</code></td>
+</tr>
+<tr>
+<td>Повторная отправка</td>
+<td>unique-ограничение + <code>IntegrityError</code> → <code>409</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="migratsii">Миграции<a class="heading-link" href="#migratsii" aria-label="Скопировать ссылку на раздел «Миграции»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ревизия</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0001_initial</code></td>
+<td><code>teachers</code>, <code>disciplines</code>, <code>periods</code>, <code>applications</code>, <code>electives</code>, <code>priorities</code>; check приоритета 1–5</td>
+</tr>
+<tr>
+<td><code>0002_users</code></td>
+<td>таблица <code>users</code></td>
+</tr>
+<tr>
+<td><code>0003_user_roles</code></td>
+<td><code>users.role</code>, check на <code>student</code> / <code>admin</code>, существующим — <code>student</code></td>
+</tr>
+<tr>
+<td><code>0004_courses_periods</code></td>
+<td><code>users.course</code>; <code>periods.is_active</code>; <code>applications.period_id</code>; уникальность заявки на период; <code>elective_groups</code></td>
+</tr>
+<tr>
+<td><code>0005_elective_description</code></td>
+<td><code>electives.description</code>; заполнение из описания дисциплины</td>
+</tr>
+<tr>
+<td><code>0006_three_priorities</code></td>
+<td>удаление приоритетов 4–5 и check 1–3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Особенности обновления старой БД до <code>0004</code>:</p>
+<ul>
+<li>все заявки привязываются к периоду с максимальным <code>id</code>;</li>
+<li>для одного студента в периоде остаётся заявка с максимальным <code>id</code>, более
+  ранние дубли удаляются вместе с приоритетами;</li>
+<li>период с максимальным <code>id</code> становится активным;</li>
+<li><code>users.course</code> остаётся пустым до заполнения администратором или повторного
+  запуска <code>create_test_users.py</code>.</li>
+</ul>
+<p><code>0005</code> заполняет <code>electives.description</code> описанием дисциплины только там, где
+описание ещё <code>NULL</code>. <code>0006</code> безвозвратно удаляет приоритеты 4 и 5 у старых
+заявок; после миграции у них остаются первые три выбора.</p>
+<p>Команды:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+.venv/bin/alembic<span class="w"> </span>upgrade<span class="w"> </span>head
+.venv/bin/alembic<span class="w"> </span>downgrade<span class="w"> </span>-1
+.venv/bin/alembic<span class="w"> </span>downgrade<span class="w"> </span>base
+.venv/bin/alembic<span class="w"> </span>current
+.venv/bin/alembic<span class="w"> </span>check
+</code></pre></div></figure>
+
+<p><code>alembic/env.py</code> использует те же <code>Settings</code>, что и приложение, и запускает
+миграции через async engine с <code>NullPool</code>. <code>alembic check</code> требует доступной БД
+и проверяет, что модели не расходятся с последней миграцией.
+<code>alembic revision --autogenerate -m "..."</code> создаёт новую ревизию; перед
+коммитом её нужно просмотреть вручную.</p>
+<h2 id="poleznye-sql-zaprosy">Полезные SQL-запросы<a class="heading-link" href="#poleznye-sql-zaprosy" aria-label="Скопировать ссылку на раздел «Полезные SQL-запросы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="c1">-- Активные периоды (в норме — 0 или 1 строка)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">academic_year</span><span class="p">,</span><span class="w"> </span><span class="n">semester</span><span class="p">,</span><span class="w"> </span><span class="n">is_active</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">periods</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">is_active</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+
+<span class="c1">-- Группы студентов для справочника</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">group_name</span><span class="p">,</span><span class="w"> </span><span class="n">course</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">students</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">users</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="k">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'student'</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">group_name</span><span class="p">,</span><span class="w"> </span><span class="n">course</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">course</span><span class="w"> </span><span class="n">NULLS</span><span class="w"> </span><span class="k">LAST</span><span class="p">,</span><span class="w"> </span><span class="n">group_name</span><span class="p">;</span>
+
+<span class="c1">-- Заявка со всеми приоритетами</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">student_full_name</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">student_group</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">submitted_at</span><span class="p">,</span>
+<span class="w">       </span><span class="n">p</span><span class="p">.</span><span class="n">priority</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">discipline</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">full_name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">teacher</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">applications</span><span class="w"> </span><span class="n">a</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">priorities</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">application_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">id</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">electives</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">elective_id</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">disciplines</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">discipline_id</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">teachers</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">teacher_id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">priority</span><span class="p">;</span>
+
+<span class="c1">-- Проверка дублей заявок (должно быть пусто)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">student_eios_id</span><span class="p">,</span><span class="w"> </span><span class="n">period_id</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">applications</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">student_eios_id</span><span class="p">,</span><span class="w"> </span><span class="n">period_id</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="c1">-- Элективы периода и число мест</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">full_name</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">seats</span><span class="p">,</span>
+<span class="w">       </span><span class="k">count</span><span class="p">(</span><span class="n">eg</span><span class="p">.</span><span class="n">group_name</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">group_count</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">electives</span><span class="w"> </span><span class="n">e</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">disciplines</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">discipline_id</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">teachers</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">teacher_id</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">elective_groups</span><span class="w"> </span><span class="n">eg</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">eg</span><span class="p">.</span><span class="n">elective_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">period_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">full_name</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">course</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">id</span><span class="p">;</span>
+</code></pre></div></figure>
+
+<p>Запрос «сколько реально распределено» нельзя заменить простым <code>COUNT</code>
+приоритетов: распределение зависит от раундов, мест и допустимости. Для этого
+используйте <code>GET /api/v1/admin/assignments</code> или Excel-выгрузку.</p>
+<h2 id="rezervnoe-kopirovanie">Резервное копирование<a class="heading-link" href="#rezervnoe-kopirovanie" aria-label="Скопировать ссылку на раздел «Резервное копирование»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Данные PostgreSQL в Docker лежат в томе <code>pgdata</code> (фактическое имя тома —
+<code>electiv_pgdata</code>). <code>docker compose down</code> сохраняет том, <code>docker compose down -v</code>
+удаляет его. Дампы и восстановление описаны в
+<a href="deployment.html#rezervnoe-kopirovanie">развёртывании</a>.</p>
+<h2 id="chto-vazhno-pomnit">Что важно помнить<a class="heading-link" href="#chto-vazhno-pomnit" aria-label="Скопировать ссылку на раздел «Что важно помнить»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><code>student_eios_id</code> — не FK, а снимок логина/идентификатора. При смене логина
+  пользователя старые заявки перестанут сопоставляться с ним при
+  распределении.</li>
+<li>Группы — строки. Опечатка в <code>group_name</code> не будет замечена БД, но сломает
+  доступ студента к элективу.</li>
+<li><code>periods.is_active</code> — инвариант API, а не БД.</li>
+<li><code>electives.description</code> — собственное описание; <code>disciplines.description</code> —
+  резервное; <code>teachers.description</code> — общее био преподавателя.</li>
+<li>Результат распределения не хранится и не является историческим фактом.</li>
+</ul>
+        </div>
+
+        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="backend.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Backend</span></a><a class="next" href="security.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Безопасность</span></a></nav>
+      </article>
+
+      <aside class="toc" aria-label="Содержание страницы">
+        <div class="toc-inner">
+          <p class="toc-title">На этой странице</p>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#erd">ERD</a></li><li class="toc-level-2"><a href="#tablitsy">Таблицы</a><ul class="toc-list"><li class="toc-level-3"><a href="#teachers">teachers</a></li><li class="toc-level-3"><a href="#disciplines">disciplines</a></li><li class="toc-level-3"><a href="#periods">periods</a></li><li class="toc-level-3"><a href="#electives">electives</a></li><li class="toc-level-3"><a href="#elective-groups">elective_groups</a></li><li class="toc-level-3"><a href="#applications">applications</a></li><li class="toc-level-3"><a href="#priorities">priorities</a></li><li class="toc-level-3"><a href="#users">users</a></li></ul></li><li class="toc-level-2"><a href="#indeksy">Индексы</a></li><li class="toc-level-2"><a href="#invarianty-i-ikh-granitsy">Инварианты и их границы</a><ul class="toc-list"><li class="toc-level-3"><a href="#gonka-aktivatsii-perioda">Гонка активации периода</a></li><li class="toc-level-3"><a href="#gonka-podachi-zayavki">Гонка подачи заявки</a></li><li class="toc-level-3"><a href="#soglasovannost-raspredeleniya">Согласованность распределения</a></li></ul></li><li class="toc-level-2"><a href="#zhiznennyy-tsikl-dannykh">Жизненный цикл данных</a></li><li class="toc-level-2"><a href="#tranzaktsii">Транзакции</a></li><li class="toc-level-2"><a href="#migratsii">Миграции</a></li><li class="toc-level-2"><a href="#poleznye-sql-zaprosy">Полезные SQL-запросы</a></li><li class="toc-level-2"><a href="#rezervnoe-kopirovanie">Резервное копирование</a></li><li class="toc-level-2"><a href="#chto-vazhno-pomnit">Что важно помнить</a></li></ul>
+          <a class="toc-top" href="#content">Наверх ↑</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Electiv · система выбора элективных курсов · Высшая ИТ-школа КГУ</span>
+        <span class="footer-links">
+          <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
+          <a href="deployment.html">Развёртывание</a>
+          <a href="development.html">Разработка</a>
+          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <label class="sr-only" for="search-input" id="search-title">Поиск по документации</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> — выбор, <kbd>Enter</kbd> — открыть</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> — открыть поиск</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
+<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+</body>
+</html>

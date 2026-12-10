@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ru" data-page="admin-panel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ-панель — Electiv Docs</title>
+  <meta name="description" content="Устройство и сценарии админ-кабинета: заявки, пользователи, курсы, периоды и итоги.">
+  <meta name="theme-color" content="#0b4c8c">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('electiv_docs_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" data-sidebar-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="Electiv Docs — на главную">
+      <img class="brand-logo logo-light" src="assets/img/logo-header.png" alt="Высшая ИТ-школа КГУ">
+      <img class="brand-logo logo-dark" src="assets/img/logo-header-dark.png" alt="Высшая ИТ-школа КГУ">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Electiv Docs</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span>Поиск по документации</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+
+      <a class="icon-button" href="https://github.com/tichdog/management" target="_blank" rel="noopener" aria-label="Репозиторий на GitHub" title="Репозиторий на GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">Документация</span>
+        <span class="sidebar-version">Electiv · 2026</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Главы документации">
+        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page active"><a href="admin-panel.html" data-nav-page="admin-panel" aria-current="page"><span class="nav-number">08</span><span>Админ-панель</span></a><ul class="nav-sections"><li><a href="admin-panel.html#dostup-i-avtorizatsiya">Доступ и авторизация</a></li><li><a href="admin-panel.html#ustroystvo">Устройство</a></li><li><a href="admin-panel.html#zagruzka-dannykh">Загрузка данных</a></li><li><a href="admin-panel.html#svodka">Сводка</a></li><li><a href="admin-panel.html#vkladki">Вкладки</a></li><li><a href="admin-panel.html#excel-stsenariy">Excel-сценарий</a></li><li><a href="admin-panel.html#oshibki-i-sostoyaniya">Ошибки и состояния</a></li><li><a href="admin-panel.html#adaptivnost-i-dostupnost">Адаптивность и доступность</a></li><li><a href="admin-panel.html#ogranicheniya-tekushchey-versii">Ограничения текущей версии</a></li><li><a href="admin-panel.html#svyazannoe">Связанное</a></li></ul></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li></ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
+        <span>v1 · 10.12.2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="content-grid">
+      <article class="article">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Документация</a>
+          <span class="sep">/</span>
+          <span>Работа системы</span>
+          <span class="sep">/</span>
+          <span>Админ-панель</span>
+        </nav>
+
+        <header class="page-header">
+          <p class="page-kicker">Глава 08 · Работа системы</p>
+          <h1>Админ-панель</h1>
+          <p class="page-lead">Устройство и сценарии админ-кабинета: заявки, пользователи, курсы, периоды и итоги.</p>
+          <div class="page-meta">
+            <span>Собрано 10.12.2026</span>
+            <a href="https://github.com/tichdog/management/blob/main/docs/admin-panel.md" target="_blank" rel="noopener">Исходник на GitHub</a>
+            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          </div>
+        </header>
+
+        <div class="prose">
+          <p>Админ-панель — часть общего React-приложения. Отдельного URL у неё нет:
+<code>App.tsx</code> после проверки токена и загрузки пользователя выбирает кабинет по
+роли. Пользователь с ролью <code>admin</code> попадает в <code>AdminDashboard</code>, студент — в
+форму заявки.</p>
+<p>Актуальная реализация находится в
+<code>frontend/src/components/AdminDashboard/</code>. Старый прототип
+<code>frontend/src/components/Admin/</code> не используется.</p>
+<h2 id="dostup-i-avtorizatsiya">Доступ и авторизация<a class="heading-link" href="#dostup-i-avtorizatsiya" aria-label="Скопировать ссылку на раздел «Доступ и авторизация»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ol>
+<li>Администратор входит через общую форму <code>LoginCard</code>.</li>
+<li>После <code>POST /api/v1/auth/login</code> фронтенд запрашивает
+   <code>GET /api/v1/auth/me</code> и получает роль.</li>
+<li>Если <code>role === 'admin'</code>, <code>App.tsx</code> открывает админ-панель.</li>
+<li>Все запросы админ-панели передают <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+<li>Бэкенд проверяет роль на каждом запросе через <code>get_current_admin</code>.
+   Студенческий токен на <code>/api/v1/admin/*</code> получает
+   <code>403 Admin access required</code>.</li>
+</ol>
+<p>Если роль изменили на бэкенде уже после входа, фронтенд не переключит кабинет
+автоматически: при следующем запросе он получит <code>403</code> и покажет ошибку.
+Чтобы применить новую роль, нужно выйти и войти снова.</p>
+<h2 id="ustroystvo">Устройство<a class="heading-link" href="#ustroystvo" aria-label="Скопировать ссылку на раздел «Устройство»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Состояние — локальное React-состояние (<code>useState</code>, <code>useEffect</code>), без Redux,
+  MobX и react-router.</li>
+<li>Переключение вкладок — локальный <code>activeTab</code> в <code>AdminDashboard.tsx</code>.</li>
+<li>Оболочка загружает справочники, элективы и агрегаты; заявки и пользователи
+  загружаются панелями при открытии вкладки и повторно при смене страницы,
+  поиска и фильтров.</li>
+<li>Повторная загрузка — по кнопке «Обновить» и после успешного сохранения
+  курса, изменения периода или курса студента.</li>
+<li>Курсы, периоды, справочники и статистика загружаются параллельно через
+  <code>Promise.all</code>.</li>
+<li>Итоговое распределение и Excel запрашиваются отдельно на вкладке «Итоги».</li>
+<li>Сводные карточки используют <code>GET /api/v1/admin/stats</code>; число заявок у
+  пользователя приходит вместе со страницей пользователей.</li>
+<li>Распределение считает бэкенд; фронтенд только отображает ответ.</li>
+</ul>
+<h3 id="fayly">Файлы<a class="heading-link" href="#fayly" aria-label="Скопировать ссылку на раздел «Файлы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>frontend/src/components/AdminDashboard/
+  AdminDashboard.tsx       # оболочка, вкладки, сводка
+  ApplicationsPanel.tsx    # заявки: поиск, период, сортировка, страницы
+  UsersPanel.tsx           # пользователи: поиск, курс, страницы
+  Pagination.tsx           # общая пагинация
+  ElectiveManager.tsx      # создание и редактирование элективов, Excel
+  PeriodManager.tsx        # создание периодов и управление приёмом
+  ResultsPanel.tsx         # итоговое распределение и Excel
+  ComboBox.tsx             # выпадающий список с возможностью ввода
+  formatters.ts            # даты, периоды, сравнение текста
+  AdminDashboard.module.css
+  ComboBox.module.css
+</code></pre></div></figure>
+
+<h2 id="zagruzka-dannykh">Загрузка данных<a class="heading-link" href="#zagruzka-dannykh" aria-label="Скопировать ссылку на раздел «Загрузка данных»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>При открытии кабинета выполняются три запроса:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/v1/admin/stats</code></td>
+<td>агрегаты для сводки и счётчиков вкладок</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/admin/electives</code></td>
+<td>все элективы всех периодов</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/admin/references</code></td>
+<td>преподаватели, дисциплины, периоды, группы</td>
+</tr>
+</tbody>
+</table></div>
+<p>Заявки и пользователи загружаются постранично при открытии соответствующей
+вкладки:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Вкладка</th>
+<th>Запрос</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Заявки»</td>
+<td><code>GET /api/v1/admin/applications?page=&amp;page_size=&amp;search=&amp;period_id=&amp;sort=</code></td>
+</tr>
+<tr>
+<td>«Пользователи»</td>
+<td><code>GET /api/v1/admin/users?page=&amp;page_size=&amp;search=</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Если запрос оболочки завершился ошибкой, <code>Promise.all</code> отклоняется: новые
+данные не применяются, в панели показывается сообщение об ошибке. Ошибка
+загрузки страницы показывается внутри самой вкладки. При повторном
+обновлении уже загруженные данные остаются на экране, пока идёт запрос;
+надпись «Загрузка данных...» показывается только при первой загрузке,
+когда справочники ещё не получены.</p>
+<h2 id="svodka">Сводка<a class="heading-link" href="#svodka" aria-label="Скопировать ссылку на раздел «Сводка»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th>Что показывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Период»</td>
+<td>активный семестр и статус приёма заявок</td>
+</tr>
+<tr>
+<td>«Покрытие заявками»</td>
+<td>процент студентов с заявкой в активном периоде: уникальные заявители / все студенты, с полосой заполнения; при нуле студентов — «—»</td>
+</tr>
+<tr>
+<td>«Заявки»</td>
+<td>число заявок активного периода; если активного периода нет — 0</td>
+</tr>
+<tr>
+<td>«Студенты»</td>
+<td>число учётных записей с ролью <code>student</code></td>
+</tr>
+<tr>
+<td>«Элективы»</td>
+<td>число элективов активного периода и сумма их мест; если активного периода нет — все загруженные элективы</td>
+</tr>
+</tbody>
+</table></div>
+<p>«Уникальные заявители», число заявок и студентов приходят из
+<code>GET /api/v1/admin/stats</code>; процент покрытия считается на фронтенде как
+<code>students_with_application_active_period / students_total</code>. Если активного
+периода нет, показатель «Заявки» показывает 0, а подпись сообщает, что
+активный период не выбран.</p>
+<p>Счётчики вкладок: «Заявки» — все заявки всех периодов, «Пользователи» — все
+учётные записи, «Курсы» — все элективы, «Периоды» — число периодов. «Итоги»
+без счётчика.</p>
+<h2 id="vkladki">Вкладки<a class="heading-link" href="#vkladki" aria-label="Скопировать ссылку на раздел «Вкладки»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="zayavki">«Заявки»<a class="heading-link" href="#zayavki" aria-label="Скопировать ссылку на раздел ««Заявки»»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ul>
+<li>Показывает заявки <strong>всех периодов</strong> постранично: сервер возвращает только
+  текущую страницу (<code>page</code>, <code>page_size</code>), общее число (<code>total</code>) и число
+  страниц (<code>pages</code>).</li>
+<li>Размер страницы — 10, 20, 50 или 100 записей; по умолчанию 20. Внизу
+  показывается «Показано X–Y из N», кнопки страниц и выбор размера.</li>
+<li>Поиск по ФИО, группе и логину, фильтр по периоду и сортировка (сначала
+  новые/старые, по ФИО, по группе) выполняются на бэкенде. При смене любого
+  фильтра страница сбрасывается на первую; поиск срабатывает с задержкой
+  300 мс.</li>
+<li>Для каждой заявки выводятся ФИО, группа, логин, период и дата подачи.</li>
+<li>Карточка заявки свёрнута по умолчанию: в заголовке видны ФИО, группа,
+  логин, период и дата, а приоритеты раскрываются по клику.</li>
+<li>Приоритеты сортируются по номеру и показывают дисциплину, преподавателя,
+  курс электива, период и количество мест.</li>
+<li>Если заявок нет, показывается «Заявок пока нет»; если фильтры ничего не
+  нашли — отдельное сообщение.</li>
+</ul>
+<h3 id="polzovateli">«Пользователи»<a class="heading-link" href="#polzovateli" aria-label="Скопировать ссылку на раздел ««Пользователи»»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Таблица учётных записей с серверной пагинацией:</p>
+<ul>
+<li>Размер страницы — 25, 50 или 100 записей; по умолчанию 25. Есть поиск по
+  ФИО, логину или группе (с задержкой 300 мс) и кнопки страниц.</li>
+<li>ФИО, логин, группа, роль, статус (<code>Активен</code> / <code>Отключён</code>), дата создания
+  без времени.</li>
+<li>Число заявок (<code>applications_count</code>) приходит из API и считается по всем
+  периодам, а не только по активному.</li>
+<li>Для студента курс можно изменить прямо в таблице: варианты «Не указан» и
+  1–6. Изменение отправляется через <code>PATCH /api/v1/admin/users/{id}</code>.</li>
+<li>После успешного изменения курс обновляется в строке, а справочники и
+  сводка перезагружаются, потому что от курса зависит список групп для
+  элективов.</li>
+<li>Во время сохранения select блокируется, ошибка выводится над таблицей.</li>
+<li>Роль, статус и группа в интерфейсе только отображаются. API умеет менять
+  <code>group_name</code>, но отдельного поля в таблице нет.</li>
+<li>Администраторы тоже видны в таблице, но их курс не редактируется.</li>
+</ul>
+<h3 id="kursy">«Курсы»<a class="heading-link" href="#kursy" aria-label="Скопировать ссылку на раздел ««Курсы»»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Вкладка <code>ElectiveManager</code>:</p>
+<ul>
+<li>Показывает все элективы всех периодов: период, курс, дисциплину,
+  преподавателя, количество мест и доступные группы.</li>
+<li>Над таблицей есть поиск по дисциплине, преподавателю и группам, фильтры
+  по периоду и курсу, сортировка по периоду, курсу, дисциплине,
+  преподавателю и местам.</li>
+<li>Над таблицей есть блок «Каталог элективов в Excel»: выбор периода, кнопки
+  «Выгрузить Excel», «Загрузить из Excel» и «Скачать шаблон». В файл попадают
+  все элективы периода с дисциплиной, преподавателем, курсом, местами,
+  группами и описаниями.</li>
+<li>Импорт идёт в выбранный период: найденные элективы обновляются (места
+  всегда; группы и описания — если соответствующие колонки есть в файле),
+  новые создаются. Ошибка хотя бы в одной строке отменяет весь файл, список
+  проблем показывается под блоком.</li>
+<li>Если группы не выбраны, в таблице выводится «Все группы курса».</li>
+<li>Кнопка «Добавить курс» открывает форму.</li>
+<li>Кнопка «Изменить» открывает ту же форму над таблицей.</li>
+<li>Поля формы:</li>
+<li>период — по умолчанию активный, иначе первый из списка;</li>
+<li>курс обучения — 1–6, по умолчанию 2;</li>
+<li>дисциплина — <code>ComboBox</code> с подсказками из справочника и возможностью
+    ввести новое название;</li>
+<li>преподаватель — <code>ComboBox</code> с подсказками из справочника и возможностью
+    ввести новое ФИО;</li>
+<li>описание электива — многострочное поле для карточки студента. Если
+    оставить пустым, показывается описание дисциплины;</li>
+<li>кратко о преподавателе — многострочное поле с информацией о
+    преподавателе. Оно общее для всех его элективов и подставляется
+    автоматически при выборе существующего преподавателя;</li>
+<li>количество мест — целое неотрицательное число;</li>
+<li>группы — чекбоксы. Список групп берётся из <code>GET /admin/references</code> и
+    объединяет типовой набор курса (ИС-1…4, ИБ-1, ПМ-1) с уникальными
+    группами из учётных записей студентов. Показываются только группы
+    выбранного курса (или группы без курса). При смене курса выбранные
+    группы сбрасываются.</li>
+<li>Если для выбранного курса групп нет, форма предупреждает, что электив будет
+  доступен всем студентам этого курса.</li>
+<li>Сохранение отправляет <code>POST /api/v1/admin/electives</code> или
+  <code>PUT /api/v1/admin/electives/{id}</code> с названиями дисциплины и преподавателя,
+  описанием электива и био преподавателя; бэкенд создаёт дисциплину и
+  преподавателя, если такого названия ещё нет.</li>
+<li>Пустые описания сохраняются как <code>NULL</code>, пробелы по краям обрезаются.</li>
+<li>После сохранения форма закрывается, список перезагружается, показывается
+  «Курс создан» или «Курс обновлён».</li>
+<li>Удаления элективов в интерфейсе и API нет.</li>
+</ul>
+<h3 id="periody">«Периоды»<a class="heading-link" href="#periody" aria-label="Скопировать ссылку на раздел ««Периоды»»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Вкладка <code>PeriodManager</code>:</p>
+<ul>
+<li>Форма создания периода: учебный год в формате <code>2026/2027</code>, семестр
+  (<code>Осенний</code> / <code>Весенний</code>) и флажок «Сразу открыть приём».</li>
+<li>Год проверяется на фронтенде регулярным выражением, а на бэкенде —
+  Pydantic-схемой.</li>
+<li>Таблица показывает все периоды и статус «Приём открыт» / «Приём закрыт».</li>
+<li>Кнопка «Открыть приём» вызывает
+  <code>POST /api/v1/admin/periods/{id}/activate</code>, кнопка «Закрыть приём» —
+  <code>POST /api/v1/admin/periods/{id}/deactivate</code>.</li>
+<li>При активации бэкенд снимает флаг <code>is_active</code> со всех остальных периодов.
+  Поэтому в обычном сценарии активным является только один период.</li>
+<li>Редактирования и удаления периодов в интерфейсе и API нет.</li>
+</ul>
+<h3 id="itogi">«Итоги»<a class="heading-link" href="#itogi" aria-label="Скопировать ссылку на раздел ««Итоги»»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Вкладка <code>ResultsPanel</code>:</p>
+<ul>
+<li>Селектор периода; по умолчанию выбирается активный период, иначе первый
+  из списка.</li>
+<li>Кнопка «Сформировать таблицу» вызывает
+  <code>GET /api/v1/admin/assignments?period_id=...</code>.</li>
+<li>Кнопка «Скачать Excel» вызывает
+  <code>GET /api/v1/admin/assignments/export?period_id=...</code> и не требует
+  предварительного формирования таблицы.</li>
+<li>После формирования показываются:</li>
+<li>сводка «Распределено / Не распределено / Не записались»;</li>
+<li>таблица заполняемости: дисциплина, преподаватель, курс, мест,
+    распределено, свободно;</li>
+<li>таблица «Кто куда попал»: курс, группа, студент, электив, приоритет,
+    статус;</li>
+<li>время формирования <code>generated_at</code>.</li>
+<li>Обе таблицы фильтруются по поиску (студент, группа, электив,
+  преподаватель) и курсу. Для таблицы «Кто куда попал» дополнительно есть
+  фильтры по статусу и группе и сортировка по курсу, ФИО, группе,
+  приоритету, статусу и элективу. Заполняемость сортируется по курсу,
+  заполненности, свободным местам и дисциплине.</li>
+<li>Под заголовками таблиц видно, сколько строк осталось после фильтрации.</li>
+<li>Если периодов нет, показывается просьба сначала создать и активировать
+  период; кнопки заблокированы.</li>
+<li>При смене периода ранее сформированная таблица и фильтры сбрасываются,
+  чтобы не показывать данные другого периода.</li>
+<li>В таблицу попадают все студенты, включая тех, кто не подавал заявку.</li>
+<li>Алгоритм распределения описан в <a href="allocation.html">allocation.md</a>.</li>
+</ul>
+<h2 id="excel-stsenariy">Excel-сценарий<a class="heading-link" href="#excel-stsenariy" aria-label="Скопировать ссылку на раздел «Excel-сценарий»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ol>
+<li>Открыть «Курсы».</li>
+<li>Выбрать период в блоке «Каталог элективов в Excel».</li>
+<li>Нажать «Выгрузить Excel» — скачается файл с текущим каталогом.</li>
+<li>Заполнить описания, места, группы или добавить строки.</li>
+<li>Нажать «Загрузить из Excel» и выбрать файл.</li>
+<li>Дождаться сообщения «Импорт завершён: создано N, обновлено M».</li>
+<li>Если есть ошибки, они показываются под блоком: <code>Строка N: ...</code>.
+   Файл при этом не изменяет БД.</li>
+<li>Для новой строки можно скачать шаблон с примером и инструкцией.</li>
+</ol>
+<p>Полный формат — в <a href="excel.html">Excel</a>.</p>
+<h2 id="oshibki-i-sostoyaniya">Ошибки и состояния<a class="heading-link" href="#oshibki-i-sostoyaniya" aria-label="Скопировать ссылку на раздел «Ошибки и состояния»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Ошибка загрузки данных панели — <code>role="alert"</code> над активной вкладкой.</li>
+<li>Ошибка сохранения курса или периода показывается и внутри формы, и в
+  общем блоке ошибки.</li>
+<li>Ошибка смены курса студента показывается над таблицей пользователей.</li>
+<li>Ошибка формирования таблицы и скачивания Excel показывается на вкладке
+  «Итоги».</li>
+<li><code>401</code> означает, что токен истёк или недействителен; нужно выйти и войти
+  снова.</li>
+<li><code>403</code> означает, что у пользователя нет роли <code>admin</code> или роль изменили после
+  входа.</li>
+<li><code>409</code> при создании периода — такой период уже есть.</li>
+<li><code>503</code> — БД занята или недоступна; можно повторить запрос.</li>
+<li>Кнопки на время запроса блокируются и меняют текст: «Обновление...»,
+  «Сохранение...», «Создание...», «Формирование...», «Скачивание...».</li>
+</ul>
+<h2 id="adaptivnost-i-dostupnost">Адаптивность и доступность<a class="heading-link" href="#adaptivnost-i-dostupnost" aria-label="Скопировать ссылку на раздел «Адаптивность и доступность»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>На <code>1024px</code> боковая навигация становится горизонтальной строкой вкладок,
+  блок текущего периода скрывается, контент занимает всю ширину.</li>
+<li>На <code>768px</code> сводная полоса и инструменты перестраиваются в одну колонку,
+  уменьшаются отступы.</li>
+<li>На <code>600px</code> вкладки переносятся на две строки, сводные показатели идут
+  строками, кнопка обновления становится компактной.</li>
+<li>На <code>480px</code> показатели сводки идут строками.</li>
+<li>Таблицы пользователей, курсов, периодов и итогов получают горизонтальную
+  прокрутку внутри контейнера и не растягивают страницу.</li>
+<li>Вкладки имеют <code>role="tab"</code> и <code>aria-selected</code>; активная область —
+  <code>role="tabpanel"</code>.</li>
+<li>Сообщения загрузки и успеха — <code>role="status"</code>, ошибки — <code>role="alert"</code>.</li>
+<li><code>ComboBox</code> поддерживает клавиатуру: стрелки, Enter, Escape, Tab; имеет
+  <code>role="combobox"</code> и <code>role="listbox"</code>.</li>
+</ul>
+<h2 id="ogranicheniya-tekushchey-versii">Ограничения текущей версии<a class="heading-link" href="#ogranicheniya-tekushchey-versii" aria-label="Скопировать ссылку на раздел «Ограничения текущей версии»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Нет удаления элективов и периодов.</li>
+<li>Нет изменения ролей и блокировки пользователей через интерфейс; статус
+  только отображается.</li>
+<li>Нет редактирования группы студента через интерфейс, хотя API принимает
+  <code>group_name</code>.</li>
+<li>Нет отдельной сущности «группа»: список групп — это уникальные значения
+  <code>users.group_name</code> среди студентов плюс типовой набор.</li>
+<li>Нет ручного перераспределения и сохранения результата распределения.</li>
+<li>Нет уведомлений студенту о результате.</li>
+<li>Нет отдельного URL и отдельной сборки для админки: это часть общего SPA.</li>
+<li>Нет пагинации для таблиц курсов, периодов и итогов; для заявок и
+  пользователей пагинация серверная.</li>
+<li>Нет сортировки таблицы пользователей по клику на заголовок; порядок — по
+  <code>id</code>.</li>
+<li>Нет массовых операций над заявками и пользователями.</li>
+</ul>
+<h2 id="svyazannoe">Связанное<a class="heading-link" href="#svyazannoe" aria-label="Скопировать ссылку на раздел «Связанное»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><a href="frontend.html">Frontend</a> — экраны, компоненты и интеграция с API.</li>
+<li><a href="backend.html">Backend</a> — API, модели и ограничения.</li>
+<li><a href="allocation.html">Алгоритм распределения</a> — правила расчёта.</li>
+<li><a href="excel.html">Excel</a> — форматы выгрузки и импорта.</li>
+</ul>
+        </div>
+
+        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="frontend.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Frontend</span></a><a class="next" href="allocation.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Алгоритм распределения</span></a></nav>
+      </article>
+
+      <aside class="toc" aria-label="Содержание страницы">
+        <div class="toc-inner">
+          <p class="toc-title">На этой странице</p>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#dostup-i-avtorizatsiya">Доступ и авторизация</a></li><li class="toc-level-2"><a href="#ustroystvo">Устройство</a><ul class="toc-list"><li class="toc-level-3"><a href="#fayly">Файлы</a></li></ul></li><li class="toc-level-2"><a href="#zagruzka-dannykh">Загрузка данных</a></li><li class="toc-level-2"><a href="#svodka">Сводка</a></li><li class="toc-level-2"><a href="#vkladki">Вкладки</a><ul class="toc-list"><li class="toc-level-3"><a href="#zayavki">«Заявки»</a></li><li class="toc-level-3"><a href="#polzovateli">«Пользователи»</a></li><li class="toc-level-3"><a href="#kursy">«Курсы»</a></li><li class="toc-level-3"><a href="#periody">«Периоды»</a></li><li class="toc-level-3"><a href="#itogi">«Итоги»</a></li></ul></li><li class="toc-level-2"><a href="#excel-stsenariy">Excel-сценарий</a></li><li class="toc-level-2"><a href="#oshibki-i-sostoyaniya">Ошибки и состояния</a></li><li class="toc-level-2"><a href="#adaptivnost-i-dostupnost">Адаптивность и доступность</a></li><li class="toc-level-2"><a href="#ogranicheniya-tekushchey-versii">Ограничения текущей версии</a></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
+          <a class="toc-top" href="#content">Наверх ↑</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Electiv · система выбора элективных курсов · Высшая ИТ-школа КГУ</span>
+        <span class="footer-links">
+          <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
+          <a href="deployment.html">Развёртывание</a>
+          <a href="development.html">Разработка</a>
+          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <label class="sr-only" for="search-input" id="search-title">Поиск по документации</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> — выбор, <kbd>Enter</kbd> — открыть</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> — открыть поиск</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
+<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+</body>
+</html>

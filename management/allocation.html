@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru" data-page="allocation">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Алгоритм распределения — Electiv Docs</title>
+  <meta name="description" content="Как приоритеты, места, курс и группа превращаются в итоговую таблицу.">
+  <meta name="theme-color" content="#0b4c8c">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('electiv_docs_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" data-sidebar-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="Electiv Docs — на главную">
+      <img class="brand-logo logo-light" src="assets/img/logo-header.png" alt="Высшая ИТ-школа КГУ">
+      <img class="brand-logo logo-dark" src="assets/img/logo-header-dark.png" alt="Высшая ИТ-школа КГУ">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Electiv Docs</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span>Поиск по документации</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+
+      <a class="icon-button" href="https://github.com/tichdog/management" target="_blank" rel="noopener" aria-label="Репозиторий на GitHub" title="Репозиторий на GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">Документация</span>
+        <span class="sidebar-version">Electiv · 2026</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Главы документации">
+        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page active"><a href="allocation.html" data-nav-page="allocation" aria-current="page"><span class="nav-number">09</span><span>Распределение</span></a><ul class="nav-sections"><li><a href="allocation.html#gde-ispolzuetsya">Где используется</a></li><li><a href="allocation.html#vkhodnye-dannye">Входные данные</a></li><li><a href="allocation.html#1-vybor-zayavki-studenta">1. Выбор заявки студента</a></li><li><a href="allocation.html#2-dopustimost-elektiva-dlya-studenta">2. Допустимость электива для студента</a></li><li><a href="allocation.html#3-raundy-prioritetov">3. Раунды приоритетов</a></li><li><a href="allocation.html#4-statusy">4. Статусы</a></li><li><a href="allocation.html#5-zapolnyaemost">5. Заполняемость</a></li><li><a href="allocation.html#6-sortirovka-rezultata">6. Сортировка результата</a></li><li><a href="allocation.html#7-primer">7. Пример</a></li><li><a href="allocation.html#8-granichnye-sluchai">8. Граничные случаи</a></li><li><a href="allocation.html#9-garantii-i-ogranicheniya">9. Гарантии и ограничения</a></li><li><a href="allocation.html#10-svyazannoe">10. Связанное</a></li></ul></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li></ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
+        <span>v1 · 10.12.2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="content-grid">
+      <article class="article">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Документация</a>
+          <span class="sep">/</span>
+          <span>Работа системы</span>
+          <span class="sep">/</span>
+          <span>Алгоритм распределения</span>
+        </nav>
+
+        <header class="page-header">
+          <p class="page-kicker">Глава 09 · Работа системы</p>
+          <h1>Алгоритм распределения</h1>
+          <p class="page-lead">Как приоритеты, места, курс и группа превращаются в итоговую таблицу.</p>
+          <div class="page-meta">
+            <span>Собрано 10.12.2026</span>
+            <a href="https://github.com/tichdog/management/blob/main/docs/allocation.md" target="_blank" rel="noopener">Исходник на GitHub</a>
+            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          </div>
+        </header>
+
+        <div class="prose">
+          <p>Документ описывает, как система распределяет студентов по элективам: какие
+данные участвуют, как выбирается заявка, как учитываются приоритеты и места,
+какие есть статусы и границы применимости.</p>
+<p>Реализация:</p>
+<ul>
+<li><code>backend/app/services/allocation.py</code> — выбор последней заявки и раунды
+  приоритетов;</li>
+<li><code>backend/app/services/assignments.py</code> — подготовка данных, статусы,
+  сортировка и заполняемость;</li>
+<li><code>backend/app/services/export.py</code> — Excel на основе тех же строк;</li>
+<li><code>backend/app/api/routes/admin.py</code> — <code>/admin/assignments</code> и
+  <code>/admin/assignments/export</code>.</li>
+</ul>
+<h2 id="gde-ispolzuetsya">Где используется<a class="heading-link" href="#gde-ispolzuetsya" aria-label="Скопировать ссылку на раздел «Где используется»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Алгоритм вызывается при каждом запросе:</p>
+<ul>
+<li><code>GET /api/v1/admin/assignments</code> — JSON;</li>
+<li><code>GET /api/v1/admin/assignments/export</code> — Excel.</li>
+</ul>
+<p>Параметр <code>period_id</code> необязателен. Без него выбирается активный период. Если
+активного периода нет — <code>409 No active period</code>; если передан несуществующий
+<code>period_id</code> — <code>404 Period not found</code>.</p>
+<p>Результат <strong>не сохраняется в БД</strong> и рассчитывается заново на каждом запросе.
+После изменения заявок, мест, курса или группы студента результат может
+измениться.</p>
+<h2 id="vkhodnye-dannye">Входные данные<a class="heading-link" href="#vkhodnye-dannye" aria-label="Скопировать ссылку на раздел «Входные данные»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>В расчёте участвуют три набора данных выбранного периода.</p>
+<h3 id="1-studenty">1. Студенты<a class="heading-link" href="#1-studenty" aria-label="Скопировать ссылку на раздел «1. Студенты»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Все пользователи с ролью <code>student</code>:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>users.role = 'student'
+</code></pre></div></figure>
+
+<p>Администраторы в итоговую таблицу не попадают. Студент включается в результат,
+даже если он не подавал заявку.</p>
+<h3 id="2-zayavki">2. Заявки<a class="heading-link" href="#2-zayavki" aria-label="Скопировать ссылку на раздел «2. Заявки»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Заявки выбранного периода:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>applications.period_id = &lt;выбранный период&gt;
+</code></pre></div></figure>
+
+<p>Заявки других периодов не влияют. Заявка, у которой <code>student_eios_id</code> не
+совпадает с логином ни одного текущего студента, игнорируется и не создаёт
+строку результата. Если у студента нет другой подходящей заявки, он будет
+показан как <code>no_application</code>.</p>
+<h3 id="3-elektivy">3. Элективы<a class="heading-link" href="#3-elektivy" aria-label="Скопировать ссылку на раздел «3. Элективы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Элективы выбранного периода:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>electives.period_id = &lt;выбранный период&gt;
+</code></pre></div></figure>
+
+<p>В сводку заполняемости попадают все элективы периода, включая элективы с
+нулевым количеством мест. Элективы других периодов не участвуют.</p>
+<h2 id="1-vybor-zayavki-studenta">1. Выбор заявки студента<a class="heading-link" href="#1-vybor-zayavki-studenta" aria-label="Скопировать ссылку на раздел «1. Выбор заявки студента»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>На один период у студента должна быть одна заявка — ограничение
+<code>uq_applications_student_period</code>. Если в БД по какой-то причине оказалось
+несколько заявок, алгоритм оставляет одну — самую последнюю.</p>
+<p>Заявки сравниваются по паре:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>(submitted_at, id)
+</code></pre></div></figure>
+
+<p>Побеждает заявка с более поздним <code>submitted_at</code>; при равном времени — с
+большим <code>id</code>. Остальные заявки студента не участвуют.</p>
+<p>Для обхода раундов оставшиеся заявки сортируются по той же паре по
+возрастанию. Поэтому при одинаковом приоритете раньше обрабатывается более
+ранняя заявка; при полностью одинаковом времени — заявка с меньшим <code>id</code>.</p>
+<h2 id="2-dopustimost-elektiva-dlya-studenta">2. Допустимость электива для студента<a class="heading-link" href="#2-dopustimost-elektiva-dlya-studenta" aria-label="Скопировать ссылку на раздел «2. Допустимость электива для студента»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Для каждого студента строится множество допустимых элективов. Электив
+допустим, если выполнены все условия:</p>
+<ol>
+<li><code>elective.period_id</code> совпадает с выбранным периодом;</li>
+<li>у студента указан курс (<code>users.course IS NOT NULL</code>);</li>
+<li><code>elective.course == users.course</code>;</li>
+<li>у электива нет ограничений по группам <strong>или</strong> группа студента входит в
+   список доступных групп:</li>
+</ol>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>elective.groups пуст
+    ИЛИ
+users.group_name ∈ elective.group_names
+</code></pre></div></figure>
+
+<p>Пустой список групп означает «доступен всем группам этого курса».</p>
+<p>Если у студента не указан курс, множество допустимых элективов пусто. Такой
+студент с заявкой получит статус <code>unassigned</code>.</p>
+<p>Важно: при распределении недопустимые приоритеты не вызывают ошибку — они
+просто пропускаются. Это сделано для устойчивости к старым заявкам, созданным
+до появления ограничений по курсу и группам. При создании новой заявки
+бэкенд, наоборот, возвращает <code>400</code>, если электив не подходит студенту.</p>
+<h2 id="3-raundy-prioritetov">3. Раунды приоритетов<a class="heading-link" href="#3-raundy-prioritetov" aria-label="Скопировать ссылку на раздел «3. Раунды приоритетов»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Алгоритм работает раундами от первого приоритета к третьему:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>remaining_seats = {elective.id: elective.seats}
+assignments = {}
+
+для priority_value от 1 до 3:
+    для application в порядке (submitted_at, id) по возрастанию:
+        если application уже распределена:
+            продолжить
+
+        priority = приоритет заявки с номером priority_value
+        если такого приоритета нет:
+            продолжить
+
+        elective = priority.elective
+        если elective недопустим для студента:
+            продолжить
+
+        если remaining_seats[elective.id] &lt;= 0:
+            продолжить
+
+        assignments[application.id] = (priority_value, elective)
+        remaining_seats[elective.id] -= 1
+</code></pre></div></figure>
+
+<p>Смысл раундов:</p>
+<ul>
+<li>сначала все студенты пытаются получить свой первый приоритет;</li>
+<li>затем те, кто ещё не распределён, — второй;</li>
+<li>затем третий;</li>
+<li>распределённый студент в следующих раундах не участвует.</li>
+</ul>
+<p>Внутри одного раунда преимущество имеет более ранняя заявка. Это единственный
+механизм разрешения конкуренции за места: глобальной оптимизации, случайного
+выбора и «взвешивания» приоритетов нет.</p>
+<h2 id="4-statusy">4. Статусы<a class="heading-link" href="#4-statusy" aria-label="Скопировать ссылку на раздел «4. Статусы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>После раундов каждому студенту назначается один из статусов:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Статус</th>
+<th>Значение</th>
+<th>Что заполнено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assigned</code></td>
+<td>студент получил место</td>
+<td><code>assigned_priority</code>, <code>elective</code></td>
+</tr>
+<tr>
+<td><code>unassigned</code></td>
+<td>заявка есть, но места не хватило или все приоритеты недопустимы</td>
+<td><code>application_id</code>, <code>submitted_at</code></td>
+</tr>
+<tr>
+<td><code>no_application</code></td>
+<td>студент не подавал заявку в выбранном периоде</td>
+<td>только данные пользователя</td>
+</tr>
+</tbody>
+</table></div>
+<p>Студент со статусом <code>no_application</code> не участвует в раундах. Студент со
+статусом <code>unassigned</code> участвовал, но не получил место.</p>
+<h2 id="5-zapolnyaemost">5. Заполняемость<a class="heading-link" href="#5-zapolnyaemost" aria-label="Скопировать ссылку на раздел «5. Заполняемость»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Для каждого электива периода считается:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>assigned_count = elective.seats - remaining_seats[elective.id]
+free_seats     = remaining_seats[elective.id]
+</code></pre></div></figure>
+
+<p>Если мест больше, чем заявок, <code>free_seats</code> будет положительным. Если мест
+ноль, электив всё равно попадает в сводку с <code>assigned_count = 0</code>.</p>
+<h2 id="6-sortirovka-rezultata">6. Сортировка результата<a class="heading-link" href="#6-sortirovka-rezultata" aria-label="Скопировать ссылку на раздел «6. Сортировка результата»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Строки студентов сортируются по:</p>
+<ol>
+<li>признаку «курс не указан» — студенты с курсом идут раньше;</li>
+<li>номеру курса по возрастанию;</li>
+<li>группе;</li>
+<li>ФИО.</li>
+</ol>
+<p>В строке отдаются текущие данные пользователя: курс, группа и ФИО. Если
+студент после подачи заявки сменил группу или курс, в распределении
+используются новые значения, а не снимок из заявки. Снимок <code>student_group</code> и
+<code>student_full_name</code> в заявке остаётся для истории и отображается в списке
+заявок администратора.</p>
+<h2 id="7-primer">7. Пример<a class="heading-link" href="#7-primer" aria-label="Скопировать ссылку на раздел «7. Пример»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Элективы:</p>
+<ul>
+<li>A — 1 место;</li>
+<li>B — 2 места;</li>
+<li>оба доступны всем группам 2 курса.</li>
+</ul>
+<p>Заявки:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Студент</th>
+<th>Время</th>
+<th>Приоритет 1</th>
+<th>Приоритет 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Алиса</td>
+<td>10:00</td>
+<td>A</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Боб</td>
+<td>10:01</td>
+<td>A</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Кэрол</td>
+<td>10:02</td>
+<td>B</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<p>Раунд 1:</p>
+<ol>
+<li>Алиса занимает A (осталось 0).</li>
+<li>Боб не получает A — мест нет.</li>
+<li>Кэрол занимает B (осталось 1).</li>
+</ol>
+<p>Раунд 2:</p>
+<ol>
+<li>Боб получает B (осталось 0).</li>
+<li>Кэрол уже распределена и пропускается.</li>
+</ol>
+<p>Итог:</p>
+<ul>
+<li>Алиса — A, приоритет 1;</li>
+<li>Боб — B, приоритет 2;</li>
+<li>Кэрол — B, приоритет 1;</li>
+<li>свободных мест нет.</li>
+</ul>
+<h2 id="8-granichnye-sluchai">8. Граничные случаи<a class="heading-link" href="#8-granichnye-sluchai" aria-label="Скопировать ссылку на раздел «8. Граничные случаи»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>Поведение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Нет активного периода и не передан <code>period_id</code></td>
+<td><code>409 No active period</code></td>
+</tr>
+<tr>
+<td>Передан несуществующий <code>period_id</code></td>
+<td><code>404 Period not found</code></td>
+</tr>
+<tr>
+<td>В периоде нет элективов</td>
+<td>все студенты с заявками получают <code>unassigned</code>, сводка пустая</td>
+</tr>
+<tr>
+<td>В периоде нет студентов</td>
+<td><code>results</code> пустые; <code>summary</code> содержит все элективы периода с <code>assigned_count = 0</code></td>
+</tr>
+<tr>
+<td>У студента нет заявки</td>
+<td><code>no_application</code></td>
+</tr>
+<tr>
+<td>У студента нет курса</td>
+<td>все приоритеты недопустимы, при наличии заявки — <code>unassigned</code></td>
+</tr>
+<tr>
+<td>Электив с 0 мест</td>
+<td>никто не распределяется на него</td>
+</tr>
+<tr>
+<td>Электив ограничен чужой группой</td>
+<td>приоритет игнорируется</td>
+</tr>
+<tr>
+<td>Электив другого периода</td>
+<td>в расчёте не участвует</td>
+</tr>
+<tr>
+<td>Старая заявка с недопустимым элективом</td>
+<td>приоритет игнорируется, заявка может получить другой приоритет</td>
+</tr>
+<tr>
+<td>Несколько заявок студента (аномалия)</td>
+<td>берётся последняя по <code>(submitted_at, id)</code></td>
+</tr>
+<tr>
+<td>Заявка на логин, которого нет среди студентов</td>
+<td>игнорируется, студент без заявки — <code>no_application</code></td>
+</tr>
+<tr>
+<td>Несколько активных периодов в БД (аномалия)</td>
+<td><code>get_active_period</code> вернёт один из них; инвариант обеспечивает API, уникального ограничения в БД нет</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-garantii-i-ogranicheniya">9. Гарантии и ограничения<a class="heading-link" href="#9-garantii-i-ogranicheniya" aria-label="Скопировать ссылку на раздел «9. Гарантии и ограничения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Гарантии:</p>
+<ul>
+<li>алгоритм детерминирован: при одинаковых данных результат одинаков;</li>
+<li>приоритет всегда важнее времени подачи: первый приоритет обрабатывается
+  раньше второго;</li>
+<li>при равном приоритете побеждает более ранняя заявка;</li>
+<li>места не превышают <code>elective.seats</code>;</li>
+<li>распределённый студент получает ровно один электив;</li>
+<li>результат не сохраняется в БД и не меняет заявки.</li>
+</ul>
+<p>Ограничения:</p>
+<ul>
+<li>нет глобальной оптимизации «максимального удовлетворения»;</li>
+<li>нет случайного выбора и «лотереи» при равном времени;</li>
+<li>нет листа ожидания и повторного распределения освободившихся мест;</li>
+<li>нет ручного перераспределения через API;</li>
+<li>нет резервирования мест на время подачи заявки;</li>
+<li>нет гарантии, что студент получит хотя бы один электив;</li>
+<li>изменение мест, курса, группы или состава элективов влияет на следующий
+  расчёт;</li>
+<li>расчёт читает данные без блокировки; при одновременном изменении данных
+  результат может быть основан на снимке, прочитанном в текущем запросе.</li>
+</ul>
+<h2 id="10-svyazannoe">10. Связанное<a class="heading-link" href="#10-svyazannoe" aria-label="Скопировать ссылку на раздел «10. Связанное»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><a href="backend.html">Backend</a> — API, модели и ограничения БД.</li>
+<li><a href="database.html#tranzaktsii">База данных</a> — транзакции и согласованность.</li>
+<li><a href="frontend.html">Frontend</a> — отображение итогов и Excel.</li>
+<li><a href="admin-panel.html#itogi">Админ-панель</a> — вкладка «Итоги».</li>
+<li><a href="excel.html#raspredelenie">Excel</a> — формат выгрузки.</li>
+</ul>
+        </div>
+
+        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="admin-panel.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Админ-панель</span></a><a class="next" href="excel.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Excel</span></a></nav>
+      </article>
+
+      <aside class="toc" aria-label="Содержание страницы">
+        <div class="toc-inner">
+          <p class="toc-title">На этой странице</p>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#gde-ispolzuetsya">Где используется</a></li><li class="toc-level-2"><a href="#vkhodnye-dannye">Входные данные</a><ul class="toc-list"><li class="toc-level-3"><a href="#1-studenty">1. Студенты</a></li><li class="toc-level-3"><a href="#2-zayavki">2. Заявки</a></li><li class="toc-level-3"><a href="#3-elektivy">3. Элективы</a></li></ul></li><li class="toc-level-2"><a href="#1-vybor-zayavki-studenta">1. Выбор заявки студента</a></li><li class="toc-level-2"><a href="#2-dopustimost-elektiva-dlya-studenta">2. Допустимость электива для студента</a></li><li class="toc-level-2"><a href="#3-raundy-prioritetov">3. Раунды приоритетов</a></li><li class="toc-level-2"><a href="#4-statusy">4. Статусы</a></li><li class="toc-level-2"><a href="#5-zapolnyaemost">5. Заполняемость</a></li><li class="toc-level-2"><a href="#6-sortirovka-rezultata">6. Сортировка результата</a></li><li class="toc-level-2"><a href="#7-primer">7. Пример</a></li><li class="toc-level-2"><a href="#8-granichnye-sluchai">8. Граничные случаи</a></li><li class="toc-level-2"><a href="#9-garantii-i-ogranicheniya">9. Гарантии и ограничения</a></li><li class="toc-level-2"><a href="#10-svyazannoe">10. Связанное</a></li></ul>
+          <a class="toc-top" href="#content">Наверх ↑</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Electiv · система выбора элективных курсов · Высшая ИТ-школа КГУ</span>
+        <span class="footer-links">
+          <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
+          <a href="deployment.html">Развёртывание</a>
+          <a href="development.html">Разработка</a>
+          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <label class="sr-only" for="search-input" id="search-title">Поиск по документации</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> — выбор, <kbd>Enter</kbd> — открыть</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> — открыть поиск</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
+<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+</body>
+</html>

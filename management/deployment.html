@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ru" data-page="deployment">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Развёртывание — Electiv Docs</title>
+  <meta name="description" content="Docker Compose, PostgreSQL, миграции, первый администратор, backup, HTTPS и GitHub Pages.">
+  <meta name="theme-color" content="#0b4c8c">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('electiv_docs_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" data-sidebar-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="Electiv Docs — на главную">
+      <img class="brand-logo logo-light" src="assets/img/logo-header.png" alt="Высшая ИТ-школа КГУ">
+      <img class="brand-logo logo-dark" src="assets/img/logo-header-dark.png" alt="Высшая ИТ-школа КГУ">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Electiv Docs</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span>Поиск по документации</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+
+      <a class="icon-button" href="https://github.com/tichdog/management" target="_blank" rel="noopener" aria-label="Репозиторий на GitHub" title="Репозиторий на GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">Документация</span>
+        <span class="sidebar-version">Electiv · 2026</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Главы документации">
+        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page active"><a href="deployment.html" data-nav-page="deployment" aria-current="page"><span class="nav-number">11</span><span>Развёртывание</span></a><ul class="nav-sections"><li><a href="deployment.html#trebovaniya">Требования</a></li><li><a href="deployment.html#pervyy-zapusk">Первый запуск</a></li><li><a href="deployment.html#servisy-compose">Сервисы Compose</a></li><li><a href="deployment.html#pervyy-administrator">Первый администратор</a></li><li><a href="deployment.html#testovye-polzovateli">Тестовые пользователи</a></li><li><a href="deployment.html#obnovlenie-prilozheniya">Обновление приложения</a></li><li><a href="deployment.html#perenos-lokalnoy-bd">Перенос локальной БД</a></li><li><a href="deployment.html#rezervnoe-kopirovanie">Резервное копирование</a></li><li><a href="deployment.html#https-i-reverse-proxy">HTTPS и reverse proxy</a></li><li><a href="deployment.html#proverka-i-diagnostika">Проверка и диагностика</a></li><li><a href="deployment.html#production-chek-list">Production-чек-лист</a></li><li><a href="deployment.html#dokumentatsiya-na-github-pages">Документация на GitHub Pages</a></li><li><a href="deployment.html#fayly">Файлы</a></li></ul></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li></ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
+        <span>v1 · 10.12.2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="content-grid">
+      <article class="article">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Документация</a>
+          <span class="sep">/</span>
+          <span>Эксплуатация</span>
+          <span class="sep">/</span>
+          <span>Развёртывание</span>
+        </nav>
+
+        <header class="page-header">
+          <p class="page-kicker">Глава 11 · Эксплуатация</p>
+          <h1>Развёртывание</h1>
+          <p class="page-lead">Docker Compose, PostgreSQL, миграции, первый администратор, backup, HTTPS и GitHub Pages.</p>
+          <div class="page-meta">
+            <span>Собрано 10.12.2026</span>
+            <a href="https://github.com/tichdog/management/blob/main/docs/deployment.md" target="_blank" rel="noopener">Исходник на GitHub</a>
+            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          </div>
+        </header>
+
+        <div class="prose">
+          <p>Production-развёртывание Electiv — Docker Compose из четырёх сервисов:
+PostgreSQL, одноразовые миграции, backend и frontend. Frontend-nginx отдаёт
+статику и проксирует <code>/api/</code> в backend; backend и база доступны только внутри
+Docker-сети.</p>
+<div class="diagram">
+  <div class="diagram-stack">
+    <div class="diagram-box"><strong>Браузер</strong><span>http://host:8080</span></div>
+    <div class="diagram-arrow" aria-hidden="true"></div>
+    <div class="diagram-box is-accent"><strong>frontend (nginx :80)</strong><span>статика Vite, SPA fallback, /healthz, proxy /api/</span></div>
+    <div class="diagram-arrow" aria-hidden="true"></div>
+    <div class="diagram-row">
+      <div class="diagram-box"><strong>backend (uvicorn :8000)</strong><span>FastAPI, только внутри сети</span></div>
+      <div class="diagram-box"><strong>migrate</strong><span>alembic upgrade head, одноразово</span></div>
+    </div>
+    <div class="diagram-arrow" aria-hidden="true"></div>
+    <div class="diagram-box"><strong>db (PostgreSQL 18)</strong><span>том pgdata, порт не публикуется</span></div>
+  </div>
+  <p class="diagram-caption">Порядок запуска: db healthy → migrate completed → backend healthy → frontend.</p>
+</div>
+
+<h2 id="trebovaniya">Требования<a class="heading-link" href="#trebovaniya" aria-label="Скопировать ссылку на раздел «Требования»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Docker Engine или Docker Desktop с Compose v2.</li>
+<li>Свободный порт на хосте (по умолчанию <code>8080</code>).</li>
+<li>Файл <code>.env</code> в корне репозитория — создаётся из <code>.env.docker.example</code>.</li>
+</ul>
+<h2 id="pervyy-zapusk">Первый запуск<a class="heading-link" href="#pervyy-zapusk" aria-label="Скопировать ссылку на раздел «Первый запуск»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>cp<span class="w"> </span>.env.docker.example<span class="w"> </span>.env
+</code></pre></div></figure>
+
+<p>В PowerShell:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">docker</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span>
+</code></pre></div></figure>
+
+<p>Откройте <code>.env</code> и замените:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Переменная</th>
+<th>Что указать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SECRET_KEY</code></td>
+<td>длинная случайная строка</td>
+</tr>
+<tr>
+<td><code>POSTGRES_PASSWORD</code></td>
+<td>длинный случайный пароль без символа <code>$</code></td>
+</tr>
+<tr>
+<td><code>APP_PORT</code></td>
+<td>свободный порт, по умолчанию <code>8080</code></td>
+</tr>
+<tr>
+<td><code>APP_BIND</code></td>
+<td><code>0.0.0.0</code> для прямого доступа; <code>127.0.0.1</code>, если впереди reverse proxy</td>
+</tr>
+<tr>
+<td><code>CORS_ORIGINS</code></td>
+<td><code>[]</code>, если фронтенд и API на одном домене</td>
+</tr>
+</tbody>
+</table></div>
+<p>В шаблоне <code>SECRET_KEY</code> и <code>POSTGRES_PASSWORD</code> оставлены пустыми: пока вы их не
+заполните, Compose не запустит backend и базу.</p>
+<p>Секрет можно сгенерировать без локального Python:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>python:3.12-slim<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import secrets; print(secrets.token_hex(32))"</span>
+</code></pre></div></figure>
+
+<p>Для пароля PostgreSQL используйте такую же hex-строку: в ней нет <code>$</code>, который
+Compose иначе попытается интерпретировать.</p>
+<p>Запуск:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+docker<span class="w"> </span>compose<span class="w"> </span>ps
+</code></pre></div></figure>
+
+<p>Порядок запуска: <code>db</code> становится healthy → <code>migrate</code> применяет миграции →
+<code>backend</code> проходит healthcheck → стартует <code>frontend</code>.</p>
+<p>Приложение будет доступно по адресу <code>http://localhost:8080</code> (или на порту из
+<code>APP_PORT</code>). Проверка API:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://localhost:8080/api/v1/health/db
+<span class="c1"># {"status":"ok","database":"ok"}</span>
+</code></pre></div></figure>
+
+<p>Контейнер <code>migrate</code> после успешного выполнения остаётся в статусе <code>Exited (0)</code>
+— это нормально. Его логи:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>migrate
+</code></pre></div></figure>
+
+<h2 id="servisy-compose">Сервисы Compose<a class="heading-link" href="#servisy-compose" aria-label="Скопировать ссылку на раздел «Сервисы Compose»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Сервис</th>
+<th>Образ / сборка</th>
+<th>Порт</th>
+<th>Зависит от</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db</code></td>
+<td><code>postgres:18-alpine</code></td>
+<td>не публикуется</td>
+<td>—</td>
+<td>PostgreSQL, том <code>pgdata</code></td>
+</tr>
+<tr>
+<td><code>migrate</code></td>
+<td><code>backend/Dockerfile</code></td>
+<td>—</td>
+<td><code>db</code> healthy</td>
+<td><code>alembic upgrade head</code>, завершается</td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td><code>backend/Dockerfile</code></td>
+<td><code>expose 8000</code></td>
+<td><code>db</code>, <code>migrate</code></td>
+<td>FastAPI/uvicorn</td>
+</tr>
+<tr>
+<td><code>frontend</code></td>
+<td><code>frontend/Dockerfile</code></td>
+<td><code>${APP_BIND}:${APP_PORT}:80</code></td>
+<td><code>backend</code> healthy</td>
+<td>nginx: статика + proxy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Данные БД лежат в именованном томе. Фактическое имя — <code>electiv_pgdata</code>
+(проект Compose называется <code>electiv</code>). Том не попадает в образы и Git.</p>
+<p>Внутренний nginx кеширует <code>/assets/</code> на год (Vite добавляет хеш в имя файла),
+не кеширует <code>index.html</code> и отдаёт <code>index.html</code> для неизвестных путей — это
+нужно для SPA fallback. <code>client_max_body_size</code> равен 6 МБ: запас на
+multipart-обёртку при лимите backend 5 МБ.</p>
+<p>Backend работает не от root (uid 10001). uvicorn запускается с
+<code>--proxy-headers --forwarded-allow-ips "*"</code>, чтобы корректно видеть схему и
+хост за reverse proxy.</p>
+<h2 id="pervyy-administrator">Первый администратор<a class="heading-link" href="#pervyy-administrator" aria-label="Скопировать ссылку на раздел «Первый администратор»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>После чистого запуска в БД нет пользователей. Создайте администратора:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.create_admin<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--full-name<span class="w"> </span><span class="s2">"Администратор"</span>
+</code></pre></div></figure>
+
+<p>Скрипт попросит пароль (не менее 10 символов). Для неинтерактивного запуска
+пароль можно передать через переменную окружения:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">ADMIN_PASSWORD</span><span class="o">=</span><span class="s2">"длинный-пароль"</span><span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.create_admin<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--full-name<span class="w"> </span><span class="s2">"Администратор"</span>
+</code></pre></div></figure>
+
+<p>Сменить пароль существующего администратора:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.create_admin<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--reset-password
+</code></pre></div></figure>
+
+<p>Скрипт не создаёт тестовых студентов и демо-курсы. Для production это
+правильный путь: чистая БД + администратор вручную.</p>
+<h2 id="testovye-polzovateli">Тестовые пользователи<a class="heading-link" href="#testovye-polzovateli" aria-label="Скопировать ссылку на раздел «Тестовые пользователи»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Для тестового стенда можно быстро добавить много студентов:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="c1"># 100 студентов без заявок</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">TEST_USER_PASSWORD</span><span class="o">=</span>student123<span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.seed_test_users<span class="w"> </span>--count<span class="w"> </span><span class="m">100</span><span class="w"> </span>--force
+
+<span class="c1"># те же студенты + по одной заявке с тремя приоритетами</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">TEST_USER_PASSWORD</span><span class="o">=</span>student123<span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.seed_test_users<span class="w"> </span>--count<span class="w"> </span><span class="m">100</span><span class="w"> </span>--with-applications<span class="w"> </span>--force
+
+<span class="c1"># реалистичный поток: 141 студент на каждый курс</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.seed_test_users<span class="w"> </span>--cleanup<span class="w"> </span>--force
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">TEST_USER_PASSWORD</span><span class="o">=</span>student123<span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.seed_test_users<span class="w"> </span>--count<span class="w"> </span><span class="m">141</span><span class="w"> </span>--per-course<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-applications<span class="w"> </span>--force
+
+<span class="c1"># перераспределить существующих тестовых студентов по группам</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.rebalance_groups<span class="w"> </span>--apply<span class="w"> </span>--force
+
+<span class="c1"># удалить тестовых студентов и их заявки</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.seed_test_users<span class="w"> </span>--cleanup<span class="w"> </span>--force
+</code></pre></div></figure>
+
+<p>Логины — <code>test-student-001</code>, <code>test-student-002</code> и так далее; пароль — значение
+<code>TEST_USER_PASSWORD</code> или <code>student123</code>. Если сначала создать 100 студентов без
+заявок, а потом повторить команду с <code>--with-applications</code>, заявки добавятся к
+уже существующим тестовым пользователям.</p>
+<p>Параметры:</p>
+<ul>
+<li><code>--count N</code> — сколько пользователей создать, по умолчанию 100, максимум 1000;</li>
+<li><code>--per-course</code> — считать <code>--count</code> количеством студентов на каждый курс;</li>
+<li><code>--courses 2,3,4</code> — распределение по курсам;</li>
+<li><code>--prefix test-student-</code> — префикс логинов;</li>
+<li><code>--cleanup</code> — удалить пользователей и заявки по префиксу.</li>
+</ul>
+<p>В Compose стоит <code>APP_ENV=production</code>, поэтому для тестового стенда нужен
+<code>--force</code>. На реальном сервере этот скрипт запускать не нужно. Все тестовые
+пользователи имеют один пароль и не предназначены для production.</p>
+<p>Если в чистой Docker-БД ещё нет периодов и элективов, можно добавить
+демонстрационные данные:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.create_demo_data
+</code></pre></div></figure>
+
+<p>Локально, без Docker:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+.venv/bin/python<span class="w"> </span>scripts/seed_test_users.py<span class="w"> </span>--count<span class="w"> </span><span class="m">100</span><span class="w"> </span>--with-applications
+</code></pre></div></figure>
+
+<p>Полный сброс тестового Docker-стенда:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">ADMIN_PASSWORD</span><span class="o">=</span><span class="s2">"admin12345"</span><span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.create_admin<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--full-name<span class="w"> </span><span class="s2">"Администратор системы"</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.create_demo_data
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">TEST_USER_PASSWORD</span><span class="o">=</span>student123<span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.seed_test_users<span class="w"> </span>--count<span class="w"> </span><span class="m">100</span><span class="w"> </span>--with-applications<span class="w"> </span>--force
+</code></pre></div></figure>
+
+<p><code>down -v</code> удаляет только Docker-том. Локальная PostgreSQL на компьютере
+разработчика при этом не затрагивается. Пароль <code>admin12345</code> — тестовый; на
+реальном стенде его нужно заменить через <code>scripts.create_admin
+--reset-password</code>.</p>
+<h2 id="obnovlenie-prilozheniya">Обновление приложения<a class="heading-link" href="#obnovlenie-prilozheniya" aria-label="Скопировать ссылку на раздел «Обновление приложения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>git<span class="w"> </span>pull
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>migrate
+</code></pre></div></figure>
+
+<p><code>migrate</code> применит новые миграции до старта backend. Если миграция упала,
+backend не запустится — это защищает от работы на несовместимой схеме.</p>
+<p>Принудительно запустить миграции:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>migrate
+</code></pre></div></figure>
+
+<h2 id="perenos-lokalnoy-bd">Перенос локальной БД<a class="heading-link" href="#perenos-lokalnoy-bd" aria-label="Скопировать ссылку на раздел «Перенос локальной БД»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>В репозитории нет файла БД: локальная PostgreSQL — отдельный экземпляр, а
+Docker использует свой том. Перенести данные можно через <code>pg_dump</code> /
+<code>pg_restore</code>.</p>
+<blockquote>
+<p><strong>Важно.</strong> В локальной базе могут быть тестовые пользователи и демо-заявки.
+Для сервера вуза лучше развернуть чистую БД и создать администратора. Ниже —
+вариант для проверки Docker с текущими данными, а не для production.</p>
+</blockquote>
+<p>Версия PostgreSQL в Compose (<code>postgres:18-alpine</code>) совпадает с локальной
+версией 18. Если локальная БД другой мажорной версии, используйте тот же тег
+<code>postgres:&lt;версия&gt;-alpine</code> или dump той же версией <code>pg_dump</code>.</p>
+<p>Windows (PowerShell), локальная база <code>electiv</code>:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nv">$env:PGPASSWORD</span> <span class="p">=</span> <span class="s2">"пароль_локального_postgres"</span>
+<span class="p">&amp;</span> <span class="s2">"C:\Program Files\PostgreSQL\18\bin\pg_dump.exe"</span> <span class="p">`</span>
+  <span class="n">-h</span> <span class="n">localhost</span> <span class="n">-p</span> <span class="n">5432</span> <span class="n">-U</span> <span class="n">postgres</span> <span class="n">-d</span> <span class="n">electiv</span> <span class="p">`</span>
+  <span class="n">-Fc</span> <span class="o">-f</span> <span class="s2">"$env:TEMP\electiv.dump"</span>
+
+<span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="n">-d</span> <span class="n">db</span>
+<span class="n">docker</span> <span class="n">compose</span> <span class="nb">cp </span><span class="s2">"$env:TEMP\electiv.dump"</span> <span class="n">db</span><span class="p">:/</span><span class="n">tmp</span><span class="p">/</span><span class="n">electiv</span><span class="p">.</span><span class="n">dump</span>
+<span class="n">docker</span> <span class="n">compose</span> <span class="n">exec</span> <span class="n">db</span> <span class="n">pg_restore</span> <span class="n">-U</span> <span class="n">electiv</span> <span class="n">-d</span> <span class="n">electiv</span> <span class="p">`</span>
+  <span class="p">-</span><span class="n">-clean</span> <span class="p">-</span><span class="n">-if-exists</span> <span class="p">-</span><span class="n">-no-owner</span> <span class="p">-</span><span class="n">-no-privileges</span> <span class="p">/</span><span class="n">tmp</span><span class="p">/</span><span class="n">electiv</span><span class="p">.</span><span class="n">dump</span>
+<span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="n">-d</span>
+</code></pre></div></figure>
+
+<p>Linux/macOS:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>pg_dump<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>electiv<span class="w"> </span>-Fc<span class="w"> </span>-f<span class="w"> </span>/tmp/electiv.dump
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>db
+docker<span class="w"> </span>compose<span class="w"> </span>cp<span class="w"> </span>/tmp/electiv.dump<span class="w"> </span>db:/tmp/electiv.dump
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>db<span class="w"> </span>pg_restore<span class="w"> </span>-U<span class="w"> </span>electiv<span class="w"> </span>-d<span class="w"> </span>electiv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--clean<span class="w"> </span>--if-exists<span class="w"> </span>--no-owner<span class="w"> </span>--no-privileges<span class="w"> </span>/tmp/electiv.dump
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div></figure>
+
+<p>Если стек уже был запущен, перед восстановлением остановите backend и
+frontend, чтобы не держать соединения к таблицам:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>backend<span class="w"> </span>frontend
+<span class="c1"># restore...</span>
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div></figure>
+
+<p>После восстановления дампа, в котором уже есть <code>alembic_version</code> на последней
+ревизии, <code>migrate</code> ничего не изменит. Учётные записи и пароли переносятся
+вместе с данными.</p>
+<h2 id="rezervnoe-kopirovanie">Резервное копирование<a class="heading-link" href="#rezervnoe-kopirovanie" aria-label="Скопировать ссылку на раздел «Резервное копирование»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Сохранить дамп на хост:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>db<span class="w"> </span>pg_dump<span class="w"> </span>-U<span class="w"> </span>electiv<span class="w"> </span>-d<span class="w"> </span>electiv<span class="w"> </span>-Fc<span class="w"> </span>-f<span class="w"> </span>/tmp/electiv.dump
+docker<span class="w"> </span>compose<span class="w"> </span>cp<span class="w"> </span>db:/tmp/electiv.dump<span class="w"> </span>./electiv-backup.dump
+</code></pre></div></figure>
+
+<p>Восстановить:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>backend<span class="w"> </span>frontend
+docker<span class="w"> </span>compose<span class="w"> </span>cp<span class="w"> </span>./electiv-backup.dump<span class="w"> </span>db:/tmp/electiv.dump
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>db<span class="w"> </span>pg_restore<span class="w"> </span>-U<span class="w"> </span>electiv<span class="w"> </span>-d<span class="w"> </span>electiv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--clean<span class="w"> </span>--if-exists<span class="w"> </span>--no-owner<span class="w"> </span>--no-privileges<span class="w"> </span>/tmp/electiv.dump
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div></figure>
+
+<p>Не удаляйте том <code>electiv_pgdata</code> без резервной копии. <code>docker compose down</code>
+сохраняет данные, <code>docker compose down -v</code> удаляет их вместе с томом.</p>
+<p>Рекомендуется:</p>
+<ul>
+<li>делать дамп перед каждым обновлением;</li>
+<li>хранить копии вне сервера;</li>
+<li>периодически проверять восстановление на тестовом стенде;</li>
+<li>ограничить доступ к файлам дампов: в них ФИО и логины.</li>
+</ul>
+<h2 id="https-i-reverse-proxy">HTTPS и reverse proxy<a class="heading-link" href="#https-i-reverse-proxy" aria-label="Скопировать ссылку на раздел «HTTPS и reverse proxy»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Порт приложения можно не открывать в интернет:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>APP_BIND=127.0.0.1
+APP_PORT=8080
+</code></pre></div></figure>
+
+<p>Тогда на хосте nginx/Caddy принимает HTTPS и проксирует на
+<code>http://127.0.0.1:8080</code>. Пример для nginx на хосте:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">443</span><span class="w"> </span><span class="s">ssl</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">server_name</span><span class="w"> </span><span class="s">electives.example.ru</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">ssl_certificate</span><span class="w">     </span><span class="s">/etc/ssl/electives.crt</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">ssl_certificate_key</span><span class="w"> </span><span class="s">/etc/ssl/electives.key</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://127.0.0.1:8080</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$host</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Real-IP</span><span class="w"> </span><span class="nv">$remote_addr</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-For</span><span class="w"> </span><span class="nv">$proxy_add_x_forwarded_for</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-Proto</span><span class="w"> </span><span class="nv">$scheme</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></figure>
+
+<p>Фронтенд и API находятся на одном origin, поэтому CORS не нужен:
+<code>CORS_ORIGINS=[]</code>. Если API открывается отдельно, перечислите публичный
+origin фронтенда.</p>
+<p>Внутренний nginx уже добавляет security headers и ограничивает размер тела
+запроса 6 МБ (backend принимает Excel до 5 МБ). Если вы ставите внешний
+reverse proxy, сохраните эти заголовки и лимит.</p>
+<h2 id="proverka-i-diagnostika">Проверка и диагностика<a class="heading-link" href="#proverka-i-diagnostika" aria-label="Скопировать ссылку на раздел «Проверка и диагностика»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>ps
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>backend
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>frontend
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>migrate
+curl<span class="w"> </span>http://localhost:8080/api/v1/health/db
+</code></pre></div></figure>
+
+<p>Типовые проблемы:</p>
+<ul>
+<li><strong>Порт занят.</strong> Измените <code>APP_PORT</code> в <code>.env</code> и выполните
+  <code>docker compose up -d</code>.</li>
+<li><strong><code>migrate</code> завершился с ошибкой.</strong> Смотрите <code>docker compose logs migrate</code>;
+  чаще всего неверный пароль или недоступная БД.</li>
+<li><strong>502 от frontend.</strong> Backend не прошёл healthcheck; проверьте его логи и
+  подключение к <code>db</code>.</li>
+<li><strong>Не удаётся войти после переноса БД.</strong> Используйте пароль из перенесённой
+  базы или сбросьте его через <code>scripts.create_admin --reset-password</code>.</li>
+<li><strong>413 при импорте Excel.</strong> Проверьте <code>client_max_body_size</code> во внешнем
+  reverse proxy и в <code>frontend/nginx.conf</code>.</li>
+<li><strong>Нужно начать с нуля.</strong> <code>docker compose down -v</code> удалит контейнеры и том
+  БД. После этого снова <code>docker compose up -d --build</code> и создайте
+  администратора.</li>
+</ul>
+<h2 id="production-chek-list">Production-чек-лист<a class="heading-link" href="#production-chek-list" aria-label="Скопировать ссылку на раздел «Production-чек-лист»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>[ ] <code>.env</code> создан из <code>.env.docker.example</code>, секреты заменены.</li>
+<li>[ ] <code>SECRET_KEY</code> случайный и длинный.</li>
+<li>[ ] <code>POSTGRES_PASSWORD</code> случайный, без <code>$</code>.</li>
+<li>[ ] <code>APP_ENV=production</code>, <code>DEBUG=false</code>.</li>
+<li>[ ] <code>APP_BIND=127.0.0.1</code> при работе за reverse proxy.</li>
+<li>[ ] HTTPS настроен, сертификат обновляется.</li>
+<li>[ ] <code>CORS_ORIGINS=[]</code> при одном origin.</li>
+<li>[ ] Администратор создан через <code>create_admin</code>, пароль в менеджере.</li>
+<li>[ ] Тестовые пользователи и демо-данные не перенесены.</li>
+<li>[ ] Настроены backup и проверка восстановления.</li>
+<li>[ ] Логи и healthcheck мониторятся.</li>
+<li>[ ] <code>/docs</code> и <code>/openapi.json</code> закрыты, если не нужны публично.</li>
+<li>[ ] Проверено, что студент получает <code>403</code> на <code>/api/v1/admin/*</code>.</li>
+</ul>
+<h2 id="dokumentatsiya-na-github-pages">Документация на GitHub Pages<a class="heading-link" href="#dokumentatsiya-na-github-pages" aria-label="Скопировать ссылку на раздел «Документация на GitHub Pages»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Сайт документации лежит в <code>docs-site/</code> и собирается из Markdown-файлов
+<code>docs/*.md</code> скриптом <code>docs/build_site.py</code>. Для публикации добавлен workflow
+<code>.github/workflows/pages.yml</code>.</p>
+<p>Что делает workflow:</p>
+<ol>
+<li>запускается при push в <code>main</code>, если изменились <code>docs/**</code>, <code>docs-site/**</code>
+   или сам workflow;</li>
+<li>устанавливает Python 3.12 и зависимости из <code>docs/requirements.txt</code>;</li>
+<li>выполняет <code>python docs/build_site.py</code>;</li>
+<li>загружает <code>docs-site/</code> как artifact GitHub Pages;</li>
+<li>публикует сайт.</li>
+</ol>
+<p>Чтобы включить публикацию:</p>
+<ol>
+<li>Откройте GitHub → репозиторий → <strong>Settings → Pages</strong>.</li>
+<li>В <strong>Build and deployment → Source</strong> выберите <strong>GitHub Actions</strong>.</li>
+<li>Сделайте push в <code>main</code> или запустите workflow вручную
+   (<strong>Actions → Deploy documentation to GitHub Pages → Run workflow</strong>).</li>
+<li>Через несколько минут сайт будет доступен по адресу
+   <code>https://&lt;username&gt;.github.io/management/</code>.</li>
+</ol>
+<p>Локальная сборка и проверка:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>docs/requirements.txt
+python<span class="w"> </span>docs/build_site.py
+<span class="nb">cd</span><span class="w"> </span>docs-site
+python<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8001</span>
+<span class="c1"># открыть http://localhost:8001</span>
+</code></pre></div></figure>
+
+<blockquote>
+<p>Поиск работает и при открытии <code>docs-site/index.html</code> через <code>file://</code>:
+индекс дополнительно записан в <code>search-index.js</code>. JSON-версия
+<code>search-index.json</code> используется как резервная и удобна для внешних
+инструментов. Для полноценной проверки всё равно лучше поднять локальный
+HTTP-сервер.</p>
+</blockquote>
+<p>Сайт использует относительные ссылки, поэтому работает и в подпапке
+<code>/management/</code>. Тема, поиск и навигация не требуют backend.</p>
+<h2 id="fayly">Файлы<a class="heading-link" href="#fayly" aria-label="Скопировать ссылку на раздел «Файлы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>docker-compose.yml              # db, migrate, backend, frontend
+.env.docker.example             # шаблон переменных; .env не коммитится
+backend/Dockerfile              # Python 3.12, uvicorn, non-root пользователь
+backend/.dockerignore
+backend/scripts/create_admin.py
+frontend/Dockerfile             # node build → nginx
+frontend/nginx.conf             # SPA fallback, /api proxy, кеш ассетов
+frontend/.dockerignore
+docs/build_site.py              # сборка HTML-документации
+docs/requirements.txt           # Markdown + Pygments
+docs-site/                      # статический сайт
+.github/workflows/pages.yml     # публикация на GitHub Pages
+</code></pre></div></figure>
+
+<p>Локальная разработка без Docker не меняется: backend запускается через
+<code>uvicorn</code>, frontend через <code>npm run dev</code>, а <code>.env</code> backend остаётся локальным.</p>
+        </div>
+
+        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="excel.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Excel</span></a><a class="next" href="development.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Разработка и тесты</span></a></nav>
+      </article>
+
+      <aside class="toc" aria-label="Содержание страницы">
+        <div class="toc-inner">
+          <p class="toc-title">На этой странице</p>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#trebovaniya">Требования</a></li><li class="toc-level-2"><a href="#pervyy-zapusk">Первый запуск</a></li><li class="toc-level-2"><a href="#servisy-compose">Сервисы Compose</a></li><li class="toc-level-2"><a href="#pervyy-administrator">Первый администратор</a></li><li class="toc-level-2"><a href="#testovye-polzovateli">Тестовые пользователи</a></li><li class="toc-level-2"><a href="#obnovlenie-prilozheniya">Обновление приложения</a></li><li class="toc-level-2"><a href="#perenos-lokalnoy-bd">Перенос локальной БД</a></li><li class="toc-level-2"><a href="#rezervnoe-kopirovanie">Резервное копирование</a></li><li class="toc-level-2"><a href="#https-i-reverse-proxy">HTTPS и reverse proxy</a></li><li class="toc-level-2"><a href="#proverka-i-diagnostika">Проверка и диагностика</a></li><li class="toc-level-2"><a href="#production-chek-list">Production-чек-лист</a></li><li class="toc-level-2"><a href="#dokumentatsiya-na-github-pages">Документация на GitHub Pages</a></li><li class="toc-level-2"><a href="#fayly">Файлы</a></li></ul>
+          <a class="toc-top" href="#content">Наверх ↑</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Electiv · система выбора элективных курсов · Высшая ИТ-школа КГУ</span>
+        <span class="footer-links">
+          <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
+          <a href="deployment.html">Развёртывание</a>
+          <a href="development.html">Разработка</a>
+          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <label class="sr-only" for="search-input" id="search-title">Поиск по документации</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> — выбор, <kbd>Enter</kbd> — открыть</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> — открыть поиск</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
+<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+</body>
+</html>

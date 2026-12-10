@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ru" data-page="development">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разработка и тесты — Electiv Docs</title>
+  <meta name="description" content="Локальный запуск, скрипты, миграции, 94 теста, соглашения и сборка документации.">
+  <meta name="theme-color" content="#0b4c8c">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('electiv_docs_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" data-sidebar-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="Electiv Docs — на главную">
+      <img class="brand-logo logo-light" src="assets/img/logo-header.png" alt="Высшая ИТ-школа КГУ">
+      <img class="brand-logo logo-dark" src="assets/img/logo-header-dark.png" alt="Высшая ИТ-школа КГУ">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Electiv Docs</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span>Поиск по документации</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+
+      <a class="icon-button" href="https://github.com/tichdog/management" target="_blank" rel="noopener" aria-label="Репозиторий на GitHub" title="Репозиторий на GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">Документация</span>
+        <span class="sidebar-version">Electiv · 2026</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Главы документации">
+        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page active"><a href="development.html" data-nav-page="development" aria-current="page"><span class="nav-number">12</span><span>Разработка</span></a><ul class="nav-sections"><li><a href="development.html#trebovaniya">Требования</a></li><li><a href="development.html#backend">Backend</a></li><li><a href="development.html#frontend">Frontend</a></li><li><a href="development.html#testovye-dannye">Тестовые данные</a></li><li><a href="development.html#testy">Тесты</a></li><li><a href="development.html#migratsii">Миграции</a></li><li><a href="development.html#soglasheniya">Соглашения</a></li><li><a href="development.html#git-protsess">Git-процесс</a></li><li><a href="development.html#dokumentatsiya">Документация</a></li><li><a href="development.html#poleznye-komandy">Полезные команды</a></li><li><a href="development.html#diagnostika">Диагностика</a></li><li><a href="development.html#svyazannoe">Связанное</a></li></ul></li></ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
+        <span>v1 · 10.12.2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="content-grid">
+      <article class="article">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Документация</a>
+          <span class="sep">/</span>
+          <span>Эксплуатация</span>
+          <span class="sep">/</span>
+          <span>Разработка и тесты</span>
+        </nav>
+
+        <header class="page-header">
+          <p class="page-kicker">Глава 12 · Эксплуатация</p>
+          <h1>Разработка и тесты</h1>
+          <p class="page-lead">Локальный запуск, скрипты, миграции, 94 теста, соглашения и сборка документации.</p>
+          <div class="page-meta">
+            <span>Собрано 10.12.2026</span>
+            <a href="https://github.com/tichdog/management/blob/main/docs/development.md" target="_blank" rel="noopener">Исходник на GitHub</a>
+            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          </div>
+        </header>
+
+        <div class="prose">
+          <p>Страница для разработчика: как поднять backend и frontend без Docker, какие
+скрипты есть для данных, как проверять изменения и как устроен процесс
+разработки.</p>
+<h2 id="trebovaniya">Требования<a class="heading-link" href="#trebovaniya" aria-label="Скопировать ссылку на раздел «Требования»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Python 3.12+</li>
+<li>Node.js 22+ и npm</li>
+<li>PostgreSQL 18 (локально или в Docker)</li>
+<li>Git</li>
+</ul>
+<h2 id="backend">Backend<a class="heading-link" href="#backend" aria-label="Скопировать ссылку на раздел «Backend»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="linux-macos">Linux/macOS<a class="heading-link" href="#linux-macos" aria-label="Скопировать ссылку на раздел «Linux/macOS»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+<span class="c1"># заполнить POSTGRES_* в backend/.env</span>
+
+.venv/bin/python<span class="w"> </span>scripts/create_db.py
+.venv/bin/alembic<span class="w"> </span>upgrade<span class="w"> </span>head
+.venv/bin/python<span class="w"> </span>scripts/create_test_users.py
+.venv/bin/python<span class="w"> </span>scripts/create_demo_data.py
+
+.venv/bin/uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--reload
+</code></pre></div></figure>
+
+<p><code>create_db.py</code> создаёт БД, <code>alembic upgrade head</code> применяет миграции,
+<code>create_test_users.py</code> и <code>create_demo_data.py</code> заполняют тестовые данные.
+Скрипты идемпотентны. Сервер запускает только <code>uvicorn</code>; остановить — <code>Ctrl+C</code>.</p>
+<h3 id="windows">Windows<a class="heading-link" href="#windows" aria-label="Скопировать ссылку на раздел «Windows»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">backend</span>
+
+<span class="n">py</span> <span class="p">-</span><span class="n">3</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="s2">".[dev]"</span>
+<span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span> <span class="n">-Force</span>
+<span class="n">notepad</span> <span class="p">.</span><span class="n">env</span>
+
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">scripts</span><span class="p">\</span><span class="n">create_db</span><span class="p">.</span><span class="n">py</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">alembic</span> <span class="n">upgrade</span> <span class="n">head</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">scripts</span><span class="p">\</span><span class="n">create_test_users</span><span class="p">.</span><span class="n">py</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">scripts</span><span class="p">\</span><span class="n">create_demo_data</span><span class="p">.</span><span class="n">py</span>
+
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">uvicorn</span> <span class="n">app</span><span class="p">.</span><span class="n">main</span><span class="p">:</span><span class="n">app</span> <span class="p">-</span><span class="n">-reload</span>
+</code></pre></div></figure>
+
+<p>В Windows исполняемые файлы виртуального окружения находятся в
+<code>.venv\Scripts</code>, а не в <code>.venv/bin</code>.</p>
+<h3 id="peremennye-okruzheniya">Переменные окружения<a class="heading-link" href="#peremennye-okruzheniya" aria-label="Скопировать ссылку на раздел «Переменные окружения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Файл <code>.env</code> должен лежать именно в <code>backend/.env</code>. Если его нет, используются
+значения по умолчанию, включая <code>POSTGRES_HOST=rock</code>. Если этот хост не
+резолвится, вход вернёт <code>500</code>, а в логах будет <code>getaddrinfo failed</code>.</p>
+<p>Минимальный локальный <code>.env</code>:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>APP_ENV=development
+DEBUG=false
+SECRET_KEY=dev-secret-change-me
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_DB=electiv
+POSTGRES_USER=electiv
+POSTGRES_PASSWORD=change-me
+CORS_ORIGINS=["http://localhost:5173","http://127.0.0.1:5173"]
+</code></pre></div></figure>
+
+<p>Полная таблица настроек — в <a href="backend.html#konfiguratsiya">backend</a>.</p>
+<h2 id="frontend">Frontend<a class="heading-link" href="#frontend" aria-label="Скопировать ссылку на раздел «Frontend»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>frontend
+npm<span class="w"> </span>install
+npm<span class="w"> </span>run<span class="w"> </span>dev<span class="w">      </span><span class="c1"># http://localhost:5173</span>
+npm<span class="w"> </span>run<span class="w"> </span>build<span class="w">    </span><span class="c1"># tsc -b &amp;&amp; vite build</span>
+npm<span class="w"> </span>run<span class="w"> </span>preview<span class="w">  </span><span class="c1"># http://localhost:4173</span>
+</code></pre></div></figure>
+
+<p>Vite проксирует <code>/api</code> на <code>http://localhost:8000</code> (см. <code>vite.config.ts</code>).
+Backend и frontend должны работать одновременно.</p>
+<p>Переменная <code>VITE_API_URL</code> переопределяет адрес API:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nv">VITE_API_URL</span><span class="o">=</span>http://localhost:8000/api/v1<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>dev
+</code></pre></div></figure>
+
+<h2 id="testovye-dannye">Тестовые данные<a class="heading-link" href="#testovye-dannye" aria-label="Скопировать ссылку на раздел «Тестовые данные»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="bazovye-akkaunty">Базовые аккаунты<a class="heading-link" href="#bazovye-akkaunty" aria-label="Скопировать ссылку на раздел «Базовые аккаунты»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>scripts/create_test_users.py
+</code></pre></div></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Логин</th>
+<th>Пароль</th>
+<th>Роль</th>
+<th>Курс</th>
+<th>Группа</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>student1</code></td>
+<td><code>student123</code></td>
+<td>student</td>
+<td>2</td>
+<td><code>23-ИСБО-005</code></td>
+</tr>
+<tr>
+<td><code>student2</code></td>
+<td><code>student123</code></td>
+<td>student</td>
+<td>3</td>
+<td><code>23-ИСБО-006</code></td>
+</tr>
+<tr>
+<td><code>admin</code></td>
+<td><code>admin123</code></td>
+<td>admin</td>
+<td>—</td>
+<td><code>Администрация</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Скрипт идемпотентен: существующим пользователям он исправляет роль, если она
+не совпадает, и заполняет курс, если он пуст. Пароль, ФИО и группу он не
+меняет.</p>
+<h3 id="demo-katalog">Демо-каталог<a class="heading-link" href="#demo-katalog" aria-label="Скопировать ссылку на раздел «Демо-каталог»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>scripts/create_demo_data.py
+</code></pre></div></figure>
+
+<p>Создаёт:</p>
+<ul>
+<li>3 преподавателей;</li>
+<li>6 дисциплин;</li>
+<li>период <code>2026/2027</code>, осень (активный, если активного ещё нет);</li>
+<li>по 6 элективов для курсов 2, 3 и 4 (18 всего);</li>
+<li>элективы без ограничений по группам.</li>
+</ul>
+<p>Повторный запуск не создаёт дубликаты. Если период уже есть, но активного
+периода в БД нет, скрипт активирует его. Флаг с другого активного периода он
+не снимает.</p>
+<h3 id="massovye-studenty">Массовые студенты<a class="heading-link" href="#massovye-studenty" aria-label="Скопировать ссылку на раздел «Массовые студенты»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="c1"># 100 студентов с паролем student123</span>
+.venv/bin/python<span class="w"> </span>scripts/seed_test_users.py<span class="w"> </span>--count<span class="w"> </span><span class="m">100</span>
+
+<span class="c1"># + по одной заявке с тремя приоритетами</span>
+.venv/bin/python<span class="w"> </span>scripts/seed_test_users.py<span class="w"> </span>--count<span class="w"> </span><span class="m">100</span><span class="w"> </span>--with-applications
+
+<span class="c1"># реалистичный поток: 141 студент на каждый курс</span>
+.venv/bin/python<span class="w"> </span>scripts/seed_test_users.py<span class="w"> </span>--cleanup
+.venv/bin/python<span class="w"> </span>scripts/seed_test_users.py<span class="w"> </span>--count<span class="w"> </span><span class="m">141</span><span class="w"> </span>--per-course<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-applications
+
+<span class="c1"># перераспределить существующих тестовых студентов</span>
+.venv/bin/python<span class="w"> </span>scripts/rebalance_groups.py<span class="w"> </span>--apply
+
+<span class="c1"># удалить тестовых студентов и их заявки</span>
+.venv/bin/python<span class="w"> </span>scripts/seed_test_users.py<span class="w"> </span>--cleanup
+</code></pre></div></figure>
+
+<p>Параметры:</p>
+<ul>
+<li><code>--count N</code> — 1…1000, по умолчанию 100;</li>
+<li><code>--per-course</code> — <code>--count</code> на каждый курс;</li>
+<li><code>--courses 2,3,4</code> — курсы;</li>
+<li><code>--prefix test-student-</code> — префикс логинов;</li>
+<li><code>--with-applications</code> — заявки с тремя приоритетами;</li>
+<li><code>--cleanup</code> — удалить по префиксу;</li>
+<li><code>--force</code> — разрешить при <code>APP_ENV=production</code>.</li>
+</ul>
+<p>Логины: <code>test-student-001</code>, <code>test-student-002</code>, … Пароль —
+<code>TEST_USER_PASSWORD</code> или <code>student123</code>, минимум 8 символов.</p>
+<p><code>rebalance_groups.py</code> без <code>--apply</code> показывает план; с <code>--apply</code> обновляет
+<code>users.group_name</code> и снимки групп в заявках. По умолчанию — только
+<code>test-student-*</code>; <code>--all-students</code> — все студенты.</p>
+<h3 id="administrator">Администратор<a class="heading-link" href="#administrator" aria-label="Скопировать ссылку на раздел «Администратор»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>scripts/create_admin.py<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--full-name<span class="w"> </span><span class="s2">"Администратор"</span>
+</code></pre></div></figure>
+
+<p>Пароль читается из <code>ADMIN_PASSWORD</code> или запрашивается интерактивно, минимум
+10 символов. <code>--reset-password</code> меняет пароль существующего пользователя и
+делает его администратором.</p>
+<h2 id="testy">Тесты<a class="heading-link" href="#testy" aria-label="Скопировать ссылку на раздел «Тесты»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
+</code></pre></div></figure>
+
+<p>На текущей ветке: <strong>94 теста, все проходят</strong>. Тесты не требуют PostgreSQL:
+они работают с моделями, схемами, сервисами и FastAPI TestClient.</p>
+<p>Что покрыто:</p>
+<ul>
+<li><code>test_health.py</code> — корень и liveness;</li>
+<li><code>test_security.py</code> — Argon2 и JWT;</li>
+<li><code>test_roles.py</code> — admin-зависимость и <code>403</code> студенту;</li>
+<li><code>test_application_validation.py</code> — ровно три приоритета, дубликаты,
+  диапазон;</li>
+<li><code>test_allocation.py</code> — раунды, места, время, последняя заявка;</li>
+<li><code>test_assignments.py</code> — все студенты, статусы, курс/группа, Excel;</li>
+<li><code>test_groups.py</code> — код группы, ФИО, курс, типовые группы, распределение;</li>
+<li><code>test_full_name.py</code> — валидные и невалидные ФИО;</li>
+<li><code>test_elective_excel.py</code> — экспорт, шаблон, разбор, ошибки импорта;</li>
+<li><code>test_admin_electives.py</code> — описания и payload;</li>
+<li><code>test_admin_pagination.py</code> — пагинация и поиск;</li>
+<li><code>test_db_resilience.py</code> — пул, health-движок, SQLSTATE → <code>503</code>.</li>
+</ul>
+<p>Проверка миграций (требует БД):</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>.venv/bin/alembic<span class="w"> </span>check
+</code></pre></div></figure>
+
+<p>Проверка синтаксиса:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>compileall<span class="w"> </span>-q<span class="w"> </span>app<span class="w"> </span>alembic<span class="w"> </span>tests
+</code></pre></div></figure>
+
+<p>Frontend:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>frontend
+npm<span class="w"> </span>run<span class="w"> </span>build
+</code></pre></div></figure>
+
+<p><code>npm run build</code> проверяет типы TypeScript и собирает production-бандл.</p>
+<h2 id="migratsii">Миграции<a class="heading-link" href="#migratsii" aria-label="Скопировать ссылку на раздел «Миграции»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>После изменения моделей:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+.venv/bin/alembic<span class="w"> </span>revision<span class="w"> </span>--autogenerate<span class="w"> </span>-m<span class="w"> </span><span class="s2">"краткое описание"</span>
+</code></pre></div></figure>
+
+<p>Перед коммитом:</p>
+<ol>
+<li>просмотрите сгенерированную миграцию;</li>
+<li>проверьте <code>upgrade</code> и <code>downgrade</code>;</li>
+<li>выполните <code>alembic upgrade head</code>;</li>
+<li>выполните <code>alembic check</code>;</li>
+<li>прогоните тесты.</li>
+</ol>
+<p>Правила:</p>
+<ul>
+<li>не редактируйте уже применённые миграции в общей ветке;</li>
+<li>используйте naming convention из <code>app/models/base.py</code>;</li>
+<li>для <code>RESTRICT</code>/<code>CASCADE</code> явно указывайте <code>ondelete</code>;</li>
+<li>для новых check-ограничений добавляйте имена;</li>
+<li>помните, что Alembic не создаёт БД — это делает <code>scripts/create_db.py</code>.</li>
+</ul>
+<h2 id="soglasheniya">Соглашения<a class="heading-link" href="#soglasheniya" aria-label="Скопировать ссылку на раздел «Соглашения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Python: типизированные <code>Mapped</code>-поля, async SQLAlchemy, <code>selectinload</code> для
+  связей, Pydantic-схемы для контрактов.</li>
+<li>HTTP-статусы — в роутерах, бизнес-логика — в сервисах.</li>
+<li>Не добавляйте SQL-конкатенацию с пользовательским вводом.</li>
+<li>Для новых эндпоинтов добавляйте тест в <code>backend/tests/</code>.</li>
+<li>Для фронтенда: CSS Modules, локальное состояние, без новых тяжёлых
+  зависимостей без необходимости.</li>
+<li>Тексты интерфейса — на русском; код и имена — на английском.</li>
+<li>Не коммитьте <code>.env</code>, дампы, <code>node_modules</code>, <code>dist</code>, <code>.venv</code>.</li>
+</ul>
+<h2 id="git-protsess">Git-процесс<a class="heading-link" href="#git-protsess" aria-label="Скопировать ссылку на раздел «Git-процесс»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Из <code>Readme.md</code>:</p>
+<ul>
+<li>в <code>main</code> не пушить напрямую, только через MR;</li>
+<li>под отдельную задачу — отдельная ветка, после закрытия задачи — запрос на
+  MR.</li>
+</ul>
+<p>Перед MR:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
+<span class="nb">cd</span><span class="w"> </span>../frontend<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build
+<span class="nb">cd</span><span class="w"> </span>..<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>diff<span class="w"> </span>--check
+</code></pre></div></figure>
+
+<h2 id="dokumentatsiya">Документация<a class="heading-link" href="#dokumentatsiya" aria-label="Скопировать ссылку на раздел «Документация»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Исходники — <code>docs/*.md</code> с front matter. Сайт собирается скриптом
+<code>docs/build_site.py</code> в <code>docs-site/</code>.</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>docs/requirements.txt
+python<span class="w"> </span>docs/build_site.py
+<span class="nb">cd</span><span class="w"> </span>docs-site
+python<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8001</span>
+<span class="c1"># http://localhost:8001</span>
+</code></pre></div></figure>
+
+<p>Что делает сборщик:</p>
+<ul>
+<li>рендерит Markdown в HTML;</li>
+<li>добавляет левое меню, правый TOC и ссылки на разделы;</li>
+<li>генерирует <code>search-index.json</code> для поиска;</li>
+<li>подсвечивает код через Pygments;</li>
+<li>собирает <code>404.html</code>;</li>
+<li>копирует статические ассеты из <code>docs-site/assets/</code>.</li>
+</ul>
+<p>Публикация — через <code>.github/workflows/pages.yml</code>. В GitHub:
+<strong>Settings → Pages → Source: GitHub Actions</strong>. Сайт будет доступен по адресу
+<code>https://&lt;username&gt;.github.io/management/</code>.</p>
+<p>Дизайн-проход сайта выполнен по методике <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop</a>
+(Damir Sokolovsky, CC BY 4.0).</p>
+<p>Если меняете структуру глав, обновите front matter:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nn">---</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Название</span>
+<span class="nt">nav</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Короткое имя</span>
+<span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Группа меню</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Подзаголовок страницы</span>
+<span class="nt">slug</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">url-страницы</span>
+<span class="nt">order</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">13</span>
+<span class="nn">---</span>
+</code></pre></div></figure>
+
+<p><code>slug</code> определяет имя HTML-файла, <code>order</code> — место в меню и нумерацию,
+<code>group</code> — заголовок группы в сайдбаре.</p>
+<h2 id="poleznye-komandy">Полезные команды<a class="heading-link" href="#poleznye-komandy" aria-label="Скопировать ссылку на раздел «Полезные команды»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="c1"># backend</span>
+<span class="nb">cd</span><span class="w"> </span>backend
+.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
+.venv/bin/alembic<span class="w"> </span>current
+.venv/bin/alembic<span class="w"> </span>upgrade<span class="w"> </span>head
+.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>compileall<span class="w"> </span>-q<span class="w"> </span>app<span class="w"> </span>alembic<span class="w"> </span>tests
+
+<span class="c1"># frontend</span>
+<span class="nb">cd</span><span class="w"> </span>frontend
+npm<span class="w"> </span>run<span class="w"> </span>build
+npm<span class="w"> </span>run<span class="w"> </span>dev
+
+<span class="c1"># docker</span>
+docker<span class="w"> </span>compose<span class="w"> </span>ps
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>backend
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.create_admin<span class="w"> </span>--username<span class="w"> </span>admin
+
+<span class="c1"># документация</span>
+python<span class="w"> </span>docs/build_site.py
+</code></pre></div></figure>
+
+<h2 id="diagnostika">Диагностика<a class="heading-link" href="#diagnostika" aria-label="Скопировать ссылку на раздел «Диагностика»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="getaddrinfo-failed-500-pri-vkhode"><code>getaddrinfo failed</code> / <code>500</code> при входе<a class="heading-link" href="#getaddrinfo-failed-500-pri-vkhode" aria-label="Скопировать ссылку на раздел «getaddrinfo failed / 500 при входе»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Нет <code>backend/.env</code> или неверный <code>POSTGRES_HOST</code>. См.
+<a href="backend.html#diagnostika">backend</a>.</p>
+<h3 id="relation-users-does-not-exist"><code>relation "users" does not exist</code><a class="heading-link" href="#relation-users-does-not-exist" aria-label="Скопировать ссылку на раздел «relation &quot;users&quot; does not exist»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Не применены миграции:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>.venv/bin/alembic<span class="w"> </span>upgrade<span class="w"> </span>head
+</code></pre></div></figure>
+
+<h3 id="modulenotfounderror-pri-zapuske-skripta"><code>ModuleNotFoundError</code> при запуске скрипта<a class="heading-link" href="#modulenotfounderror-pri-zapuske-skripta" aria-label="Скопировать ссылку на раздел «ModuleNotFoundError при запуске скрипта»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Скрипты запускаются из <code>backend/</code> и с активированным <code>.venv</code>:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>scripts.create_test_users
+</code></pre></div></figure>
+
+<p>В Docker — <code>python -m scripts.&lt;name&gt;</code> внутри контейнера.</p>
+<h3 id="npm-run-build-padaet-na-tipakh"><code>npm run build</code> падает на типах<a class="heading-link" href="#npm-run-build-padaet-na-tipakh" aria-label="Скопировать ссылку на раздел «npm run build падает на типах»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Проверьте <code>tsc -b</code>; ошибки типов нужно исправить, Vite их не игнорирует.
+Убедитесь, что <code>npm install</code> выполнен после изменения <code>package.json</code>.</p>
+<h3 id="port-zanyat">Порт занят<a class="heading-link" href="#port-zanyat" aria-label="Скопировать ссылку на раздел «Порт занят»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ul>
+<li>backend: <code>uvicorn ... --port 8001</code>;</li>
+<li>frontend: <code>npm run dev -- --port 5174</code>;</li>
+<li>Docker: измените <code>APP_PORT</code>.</li>
+</ul>
+<h2 id="svyazannoe">Связанное<a class="heading-link" href="#svyazannoe" aria-label="Скопировать ссылку на раздел «Связанное»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><a href="deployment.html">Развёртывание</a> — Docker и production.</li>
+<li><a href="backend.html">Backend</a> — устройство сервера.</li>
+<li><a href="frontend.html">Frontend</a> — устройство клиента.</li>
+<li><a href="database.html">База данных</a> — схема и миграции.</li>
+</ul>
+        </div>
+
+        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="deployment.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Развёртывание</span></a></nav>
+      </article>
+
+      <aside class="toc" aria-label="Содержание страницы">
+        <div class="toc-inner">
+          <p class="toc-title">На этой странице</p>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#trebovaniya">Требования</a></li><li class="toc-level-2"><a href="#backend">Backend</a><ul class="toc-list"><li class="toc-level-3"><a href="#linux-macos">Linux/macOS</a></li><li class="toc-level-3"><a href="#windows">Windows</a></li><li class="toc-level-3"><a href="#peremennye-okruzheniya">Переменные окружения</a></li></ul></li><li class="toc-level-2"><a href="#frontend">Frontend</a></li><li class="toc-level-2"><a href="#testovye-dannye">Тестовые данные</a><ul class="toc-list"><li class="toc-level-3"><a href="#bazovye-akkaunty">Базовые аккаунты</a></li><li class="toc-level-3"><a href="#demo-katalog">Демо-каталог</a></li><li class="toc-level-3"><a href="#massovye-studenty">Массовые студенты</a></li><li class="toc-level-3"><a href="#administrator">Администратор</a></li></ul></li><li class="toc-level-2"><a href="#testy">Тесты</a></li><li class="toc-level-2"><a href="#migratsii">Миграции</a></li><li class="toc-level-2"><a href="#soglasheniya">Соглашения</a></li><li class="toc-level-2"><a href="#git-protsess">Git-процесс</a></li><li class="toc-level-2"><a href="#dokumentatsiya">Документация</a></li><li class="toc-level-2"><a href="#poleznye-komandy">Полезные команды</a></li><li class="toc-level-2"><a href="#diagnostika">Диагностика</a><ul class="toc-list"><li class="toc-level-3"><a href="#getaddrinfo-failed-500-pri-vkhode">getaddrinfo failed / 500 при входе</a></li><li class="toc-level-3"><a href="#relation-users-does-not-exist">relation &quot;users&quot; does not exist</a></li><li class="toc-level-3"><a href="#modulenotfounderror-pri-zapuske-skripta">ModuleNotFoundError при запуске скрипта</a></li><li class="toc-level-3"><a href="#npm-run-build-padaet-na-tipakh">npm run build падает на типах</a></li><li class="toc-level-3"><a href="#port-zanyat">Порт занят</a></li></ul></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
+          <a class="toc-top" href="#content">Наверх ↑</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Electiv · система выбора элективных курсов · Высшая ИТ-школа КГУ</span>
+        <span class="footer-links">
+          <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
+          <a href="deployment.html">Развёртывание</a>
+          <a href="development.html">Разработка</a>
+          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <label class="sr-only" for="search-input" id="search-title">Поиск по документации</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> — выбор, <kbd>Enter</kbd> — открыть</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> — открыть поиск</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
+<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+</body>
+</html>

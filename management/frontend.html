@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="ru" data-page="frontend">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frontend — Electiv Docs</title>
+  <meta name="description" content="React SPA, экраны, состояние, тема, дизайн-система, адаптивность и интеграция с API.">
+  <meta name="theme-color" content="#0b4c8c">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('electiv_docs_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" data-sidebar-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="Electiv Docs — на главную">
+      <img class="brand-logo logo-light" src="assets/img/logo-header.png" alt="Высшая ИТ-школа КГУ">
+      <img class="brand-logo logo-dark" src="assets/img/logo-header-dark.png" alt="Высшая ИТ-школа КГУ">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Electiv Docs</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span>Поиск по документации</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+
+      <a class="icon-button" href="https://github.com/tichdog/management" target="_blank" rel="noopener" aria-label="Репозиторий на GitHub" title="Репозиторий на GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">Документация</span>
+        <span class="sidebar-version">Electiv · 2026</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Главы документации">
+        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page active"><a href="frontend.html" data-nav-page="frontend" aria-current="page"><span class="nav-number">07</span><span>Frontend</span></a><ul class="nav-sections"><li><a href="frontend.html#stek">Стек</a></li><li><a href="frontend.html#zapusk">Запуск</a></li><li><a href="frontend.html#temnaya-tema">Тёмная тема</a></li><li><a href="frontend.html#struktura">Структура</a></li><li><a href="frontend.html#vybor-kabineta-po-roli">Выбор кабинета по роли</a></li><li><a href="frontend.html#ekrany">Экраны</a></li><li><a href="frontend.html#dannye-i-sostoyanie">Данные и состояние</a></li><li><a href="frontend.html#integratsiya-s-backend">Интеграция с backend</a></li><li><a href="frontend.html#dizayn-sistema">Дизайн-система</a></li><li><a href="frontend.html#adaptivnost">Адаптивность</a></li><li><a href="frontend.html#dostupnost">Доступность</a></li><li><a href="frontend.html#tekushchee-sostoyanie-i-ogranicheniya">Текущее состояние и ограничения</a></li><li><a href="frontend.html#proverka">Проверка</a></li></ul></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li></ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
+        <span>v1 · 10.12.2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="content-grid">
+      <article class="article">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Документация</a>
+          <span class="sep">/</span>
+          <span>Работа системы</span>
+          <span class="sep">/</span>
+          <span>Frontend</span>
+        </nav>
+
+        <header class="page-header">
+          <p class="page-kicker">Глава 07 · Работа системы</p>
+          <h1>Frontend</h1>
+          <p class="page-lead">React SPA, экраны, состояние, тема, дизайн-система, адаптивность и интеграция с API.</p>
+          <div class="page-meta">
+            <span>Собрано 10.12.2026</span>
+            <a href="https://github.com/tichdog/management/blob/main/docs/frontend.md" target="_blank" rel="noopener">Исходник на GitHub</a>
+            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          </div>
+        </header>
+
+        <div class="prose">
+          <p>Frontend находится в <code>frontend/</code> и представляет собой одностраничное
+React-приложение. После авторизации оно выбирает кабинет по роли: студент
+видит форму заявки, администратор — админ-панель. Отдельного URL для кабинетов
+нет; маршрутизация выполняется состоянием в <code>App.tsx</code>.</p>
+<p>Устройство админ-кабинета подробно описано в <a href="admin-panel.html">админ-панели</a>,
+правила расчёта итогов — в <a href="allocation.html">распределении</a>, контракт запросов —
+в <a href="api.html">API</a>.</p>
+<h2 id="stek">Стек<a class="heading-link" href="#stek" aria-label="Скопировать ссылку на раздел «Стек»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>React 19 + TypeScript 5.9</li>
+<li>Vite 7</li>
+<li>CSS Modules (<code>*.module.css</code>)</li>
+<li>Без UI-библиотек, react-router, Redux/MobX: только React и стандартный CSS</li>
+<li>Локальные шрифты PT Root UI и IBM Plex Sans</li>
+<li>Тема light/dark через CSS-переменные и <code>ThemeProvider</code></li>
+</ul>
+<h2 id="zapusk">Запуск<a class="heading-link" href="#zapusk" aria-label="Скопировать ссылку на раздел «Запуск»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>frontend
+npm<span class="w"> </span>install
+npm<span class="w"> </span>run<span class="w"> </span>dev<span class="w">      </span><span class="c1"># http://localhost:5173</span>
+npm<span class="w"> </span>run<span class="w"> </span>build<span class="w">    </span><span class="c1"># tsc + vite build → frontend/dist/</span>
+npm<span class="w"> </span>run<span class="w"> </span>preview<span class="w">  </span><span class="c1"># http://localhost:4173</span>
+</code></pre></div></figure>
+
+<p>Для работы входа, заявок и админки backend должен быть запущен на
+<code>http://localhost:8000</code>. Vite проксирует <code>/api</code> на backend, поэтому в
+dev-режиме CORS не мешает. Адрес API можно переопределить:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nv">VITE_API_URL</span><span class="o">=</span>http://localhost:8000/api/v1<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>dev
+</code></pre></div></figure>
+
+<p>В production фронтенд собирается в образ nginx и раздаётся вместе с backend
+через Docker Compose — см. <a href="deployment.html">развёртывание</a>.</p>
+<p>Тестовые пользователи backend:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Логин</th>
+<th>Пароль</th>
+<th>Курс</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Студент</td>
+<td><code>student1</code></td>
+<td><code>student123</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Студент</td>
+<td><code>student2</code></td>
+<td><code>student123</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Администратор</td>
+<td><code>admin</code></td>
+<td><code>admin123</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пароли предназначены только для локальной разработки.</p>
+<h2 id="temnaya-tema">Тёмная тема<a class="heading-link" href="#temnaya-tema" aria-label="Скопировать ссылку на раздел «Тёмная тема»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Переключатель темы находится в шапке приложения и на экране входа. Выбор
+сохраняется в <code>localStorage</code> (<code>electiv_theme</code>); пока пользователь его не сделал,
+используется системная настройка <code>prefers-color-scheme</code>. Тема применяется до
+первого рендера скриптом в <code>index.html</code>, поэтому нет вспышки светлого фона.</p>
+<p>Палитра задана CSS-переменными в <code>src/styles/global.css</code>: светлые значения — в
+<code>:root</code>, тёмные — в <code>:root[data-theme='dark']</code>. Для тёмного фона используется
+отдельный логотип <code>public/img/logo-header-dark.png</code>; <code>BrandLogo</code> выбирает его
+по текущей теме.</p>
+<p><code>ThemeProvider</code>:</p>
+<ul>
+<li>читает тему из <code>document.documentElement.dataset.theme</code>, затем из
+  <code>localStorage</code>, затем из <code>prefers-color-scheme</code>;</li>
+<li>обновляет <code>data-theme</code> и <code>color-scheme</code>;</li>
+<li>пока пользователь не сделал выбор, слушает изменение системной темы;</li>
+<li>после ручного переключения перестаёт следовать системе;</li>
+<li><code>ThemeToggle</code> имеет <code>role="switch"</code>, <code>aria-checked</code> и подпись.</li>
+</ul>
+<h2 id="struktura">Структура<a class="heading-link" href="#struktura" aria-label="Скопировать ссылку на раздел «Структура»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>frontend/
+  public/
+    fonts/                  # локальные PT Root UI и IBM Plex Sans
+    img/                    # логотипы для светлой и тёмной темы
+  src/
+    api/client.ts           # запросы, типы, разбор ошибок, скачивание файлов
+    App.tsx                 # проверка сессии и выбор кабинета по роли
+    main.tsx                # точка входа + ThemeProvider
+    theme/ThemeProvider.tsx # тема, localStorage, prefers-color-scheme
+    styles/global.css       # шрифты, CSS-переменные, reset
+    components/
+      AppHeader/            # шапка: логотип, раздел, пользователь, тема, выход
+      BrandLogo/            # логотип светлой/тёмной темы
+      ThemeToggle/          # переключатель темы
+      LoginCard/            # вход и ручной вход без EIOS
+      CoursePriorityForm/   # кабинет студента
+      ElectiveDetails/      # карточка электива
+      AdminDashboard/       # актуальная админ-панель
+      Admin/                # старый неиспользуемый прототип
+  index.html
+  nginx.conf
+  vite.config.ts
+  tsconfig*.json
+</code></pre></div></figure>
+
+<p>В <code>AdminDashboard/</code> находятся <code>AdminDashboard.tsx</code> (оболочка, вкладки,
+сводка), <code>ApplicationsPanel.tsx</code>, <code>UsersPanel.tsx</code>, <code>ElectiveManager.tsx</code>,
+<code>PeriodManager.tsx</code>, <code>ResultsPanel.tsx</code>, <code>Pagination.tsx</code>, <code>ComboBox.tsx</code> и
+<code>formatters.ts</code>.</p>
+<blockquote>
+<p>Папка <code>components/Admin/</code> и моки <code>adminApi</code> в <code>src/api/client.ts</code> — старый
+прототип. Он не используется: <code>App.tsx</code> импортирует <code>AdminDashboard</code> из
+<code>components/AdminDashboard/</code>.</p>
+</blockquote>
+<h2 id="vybor-kabineta-po-roli">Выбор кабинета по роли<a class="heading-link" href="#vybor-kabineta-po-roli" aria-label="Скопировать ссылку на раздел «Выбор кабинета по роли»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>нет токена                 → LoginCard
+токен есть → GET /auth/me  → role=student → CoursePriorityForm
+                           → role=admin   → AdminDashboard
+</code></pre></div></figure>
+
+<ul>
+<li>В <code>localStorage</code> хранится только JWT (<code>electiv_access_token</code>); данные
+  пользователя — в состоянии React.</li>
+<li>При загрузке страницы токен проверяется через <code>GET /api/v1/auth/me</code>.
+  Если он недействителен, токен удаляется и открывается экран входа.</li>
+<li>Пока идёт проверка, показывается экран загрузки с логотипом.</li>
+<li>После успешного входа роль приходит из <code>/auth/me</code>.</li>
+<li>«Выйти» удаляет токен из <code>localStorage</code> и возвращает на экран входа.</li>
+<li>Если роль изменили на бэкенде после входа, кабинет сам не переключится:
+  следующий запрос вернёт <code>403</code>, и пользователь увидит ошибку. Нужно выйти и
+  войти снова.</li>
+</ul>
+<h2 id="ekrany">Экраны<a class="heading-link" href="#ekrany" aria-label="Скопировать ссылку на раздел «Экраны»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="1-vkhod-logincard">1. Вход (<code>LoginCard</code>)<a class="heading-link" href="#1-vkhod-logincard" aria-label="Скопировать ссылку на раздел «1. Вход ( LoginCard )»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ul>
+<li>Карточка с синей вводной панелью: три приоритета, одна заявка, распределение
+  по местам.</li>
+<li>Поля «Логин» и «Пароль», кнопка «Войти».</li>
+<li>Кнопка-глаз показывает/скрывает пароль (<code>aria-pressed</code>).</li>
+<li>После <code>POST /auth/login</code> компонент сразу запрашивает <code>/auth/me</code> и передаёт
+  токен и пользователя в <code>App</code>.</li>
+<li>При ошибке показывается сообщение, кнопка блокируется на время запроса.</li>
+<li>Восстановления пароля и регистрации нет.</li>
+<li>Кнопка «Нет доступа к EIOS» переключает карточку в ручной режим:</li>
+<li>поле «ФИО» с подсказкой, что достаточно фамилии и имени;</li>
+<li>выпадающий список групп, сгруппированный по курсам;</li>
+<li>список загружается из публичного <code>GET /auth/groups</code>;</li>
+<li>если группы нет в списке, студент должен обратиться к администратору;</li>
+<li>запрос уходит в <code>POST /auth/login/manual</code>;</li>
+<li>нормализацию группы и проверку ФИО выполняет бэкенд;</li>
+<li>кнопка «Вернуться к входу через EIOS» возвращает обычную форму.</li>
+<li>Одна и та же форма используется студентом и администратором. Роль
+  определяется после входа, а не выбором на экране.</li>
+</ul>
+<h3 id="2-forma-studenta-coursepriorityform">2. Форма студента (<code>CoursePriorityForm</code>)<a class="heading-link" href="#2-forma-studenta-coursepriorityform" aria-label="Скопировать ссылку на раздел «2. Форма студента ( CoursePriorityForm )»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ul>
+<li>ФИО, группа и курс показываются в боковой карточке «Студент»; данные
+  берутся из сессии и не редактируются.</li>
+<li>На старте параллельно загружаются активный период (<code>/periods/current</code>) и
+  заявки студента (<code>/applications/me</code>).</li>
+<li>Если активного периода нет — «Приём заявок закрыт».</li>
+<li>Если курс не указан — просьба обратиться к администратору.</li>
+<li>Если заявка на активный период уже есть — показывается её состав, период и
+  дата отправки; повторная отправка недоступна.</li>
+<li>Иначе загружается <code>GET /electives</code>; бэкенд возвращает только элективы
+  активного периода, курса студента и доступных групп.</li>
+<li>В каждой карточке есть кнопка «Подробнее об элективе». Карточка показывает
+  название, преподавателя, количество мест, период, группы, описание электива
+  и краткую информацию о преподавателе. На десктопе это модальное окно, на
+  мобильном — полноэкранный лист.</li>
+<li>Приоритеты — настоящие <code>&lt;input type="radio"&gt;</code> с номерами 1–3. Выбор номера
+  на одном курсе снимает его с другого; приоритеты уникальны.</li>
+<li>Для отправки нужно выбрать все три приоритета. В нижней панели показывается
+  «Выбрано N из 3», кнопка блокируется, пока выбраны не все.</li>
+<li>Если доступных элективов меньше трёх, форма показывает предупреждение и
+  блокирует отправку.</li>
+<li>Слева показывается шкала с названиями выбранных курсов; на мобильном она
+  скрыта.</li>
+<li><code>POST /applications</code> создаёт заявку. После успеха форма переключается в
+  режим подтверждения: синяя шапка с периодом и датой, ниже три приоритета.</li>
+<li>Ошибка загрузки заменяет содержимое панели; ошибка отправки остаётся в
+  форме.</li>
+</ul>
+<h3 id="3-admin-panel-admindashboard">3. Админ-панель (<code>AdminDashboard</code>)<a class="heading-link" href="#3-admin-panel-admindashboard" aria-label="Скопировать ссылку на раздел «3. Админ-панель ( AdminDashboard )»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Кабинет администратора открывается после входа с ролью <code>admin</code>.</p>
+<p>Оболочка:</p>
+<ul>
+<li>общая шапка <code>AppHeader</code>: логотип, «Элективы / Администрирование», данные
+  администратора, переключатель темы и кнопка «Выйти»;</li>
+<li>заголовок текущего раздела и кнопка «Обновить»;</li>
+<li>боковая навигация по разделам с количеством записей; на узких экранах она
+  превращается в горизонтальную строку вкладок;</li>
+<li>внизу боковой навигации — текущий период и статус приёма.</li>
+</ul>
+<p>Сводная полоса:</p>
+<ul>
+<li>«Период» — активный семестр и статус приёма;</li>
+<li>«Покрытие заявками» — процент студентов с заявкой в активном периоде:
+  уникальные заявители / все студенты, с полосой заполнения;</li>
+<li>«Заявки» — число заявок активного периода;</li>
+<li>«Студенты» — число учётных записей с ролью <code>student</code>;</li>
+<li>«Элективы» — число элективов активного периода и сумма мест. Если
+  активного периода нет, заявки показывают 0, а элективы не фильтруются по
+  периоду.</li>
+</ul>
+<p>Вкладки:</p>
+<ul>
+<li><strong>«Заявки»</strong> — все заявки всех периодов с серверной пагинацией
+  (по 10/20/50/100 на странице). Карточки свёрнуты по умолчанию: в заголовке
+  видны ФИО, группа, логин, период и дата, а приоритеты раскрываются по клику.
+  Поиск по ФИО, группе и логину, фильтр по периоду и сортировка (сначала
+  новые/старые, по ФИО, по группе) выполняются на бэкенде.</li>
+<li><strong>«Пользователи»</strong> — учётные записи с серверной пагинацией
+  (по 25/50/100) и поиском по ФИО, логину или группе: ФИО, логин, группа,
+  курс, роль, статус, число заявок и дата создания. Для студента курс можно
+  изменить прямо в таблице; от него зависит доступный набор элективов.
+  Группа, роль и статус в интерфейсе только отображаются.</li>
+<li><strong>«Курсы»</strong> — создание и редактирование элективов. Форма раскрывается над
+  таблицей и содержит период, курс обучения, дисциплину, преподавателя,
+  количество мест, группы, описание электива и краткую информацию о
+  преподавателе. Вверху вкладки — блок «Каталог элективов в Excel»: выбор
+  периода, выгрузка, импорт и скачивание шаблона. Дисциплина и преподаватель
+  выбираются через <code>ComboBox</code> с подсказками, но можно ввести новое значение.
+  Таблица фильтруется по периоду, курсу и тексту, сортируется по периоду,
+  курсу, дисциплине, преподавателю и местам.</li>
+<li><strong>«Периоды»</strong> — создание учебного периода, открытие и закрытие приёма.
+  Активным может быть только один период; при активации бэкенд снимает флаг с
+  остальных. Редактирования и удаления периодов нет.</li>
+<li><strong>«Итоги»</strong> — итоговое распределение: сводка, заполняемость, таблица «Кто
+  куда попал» и скачивание Excel. Обе таблицы фильтруются по тексту и курсу;
+  для результатов есть фильтры по статусу и группе и сортировка. Excel можно
+  скачать, не формируя таблицу.</li>
+</ul>
+<p>Подробно — в <a href="admin-panel.html">админ-панели</a>.</p>
+<h2 id="dannye-i-sostoyanie">Данные и состояние<a class="heading-link" href="#dannye-i-sostoyanie" aria-label="Скопировать ссылку на раздел «Данные и состояние»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Состояние — локальное React-состояние (<code>useState</code>, <code>useEffect</code>), без
+  глобального store.</li>
+<li>Переключение вкладок — <code>activeTab</code> в <code>AdminDashboard.tsx</code>.</li>
+<li>Оболочка админки загружает <code>stats</code>, <code>electives</code> и <code>references</code> параллельно
+  через <code>Promise.all</code>.</li>
+<li>Заявки и пользователи загружаются панелями при открытии вкладки и повторно
+  при смене страницы, поиска, фильтра или сортировки.</li>
+<li>Поиск в админке имеет задержку 300 мс, чтобы не отправлять запрос на каждый
+  символ.</li>
+<li>Повторная загрузка — по кнопке «Обновить» и после успешного сохранения курса
+  или изменения периода.</li>
+<li>При первой загрузке показывается «Загрузка данных...»; при обновлении уже
+  загруженные данные остаются на экране.</li>
+<li>Итоговое распределение и Excel запрашиваются отдельно на вкладке «Итоги».</li>
+<li>Если один из параллельных запросов оболочки завершился ошибкой, новые
+  данные не применяются, а пользователь видит сообщение.</li>
+</ul>
+<h2 id="integratsiya-s-backend">Интеграция с backend<a class="heading-link" href="#integratsiya-s-backend" aria-label="Скопировать ссылку на раздел «Интеграция с backend»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Место</th>
+<th>Запрос</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>LoginCard.tsx</code></td>
+<td><code>GET /auth/groups</code></td>
+<td>группы для ручного входа</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>LoginCard.tsx</code></td>
+<td><code>POST /auth/login</code></td>
+<td>получить JWT</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>LoginCard.tsx</code></td>
+<td><code>POST /auth/login/manual</code></td>
+<td>вход по ФИО и группе</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>LoginCard.tsx</code></td>
+<td><code>GET /auth/me</code></td>
+<td>пользователь после входа</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>App.tsx</code></td>
+<td><code>GET /auth/me</code></td>
+<td>проверить сохранённый токен</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>CoursePriorityForm.tsx</code></td>
+<td><code>GET /periods/current</code></td>
+<td>активный семестр</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>CoursePriorityForm.tsx</code></td>
+<td><code>GET /applications/me</code></td>
+<td>уже поданная заявка</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>CoursePriorityForm.tsx</code></td>
+<td><code>GET /electives</code></td>
+<td>доступные элективы</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>CoursePriorityForm.tsx</code></td>
+<td><code>POST /applications</code></td>
+<td>отправить заявку</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>ApplicationsPanel.tsx</code></td>
+<td><code>GET /admin/applications</code></td>
+<td>страница заявок</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>UsersPanel.tsx</code></td>
+<td><code>GET /admin/users</code></td>
+<td>страница пользователей</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>UsersPanel.tsx</code></td>
+<td><code>PATCH /admin/users/{id}</code></td>
+<td>изменить курс</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>AdminDashboard.tsx</code></td>
+<td><code>GET /admin/stats</code></td>
+<td>агрегаты</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>AdminDashboard.tsx</code></td>
+<td><code>GET /admin/electives</code></td>
+<td>все курсы</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>AdminDashboard.tsx</code></td>
+<td><code>GET /admin/references</code></td>
+<td>справочники</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>ElectiveManager.tsx</code></td>
+<td><code>POST/PUT /admin/electives</code></td>
+<td>создать/изменить курс</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>ElectiveManager.tsx</code></td>
+<td><code>GET /admin/electives/export</code></td>
+<td>выгрузить каталог</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>ElectiveManager.tsx</code></td>
+<td><code>POST /admin/electives/import</code></td>
+<td>импорт каталога</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>ElectiveManager.tsx</code></td>
+<td><code>GET /admin/electives/import/template</code></td>
+<td>шаблон</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>PeriodManager.tsx</code></td>
+<td><code>POST /admin/periods</code></td>
+<td>создать период</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>PeriodManager.tsx</code></td>
+<td><code>activate</code> / <code>deactivate</code></td>
+<td>открыть/закрыть приём</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>ResultsPanel.tsx</code></td>
+<td><code>GET /admin/assignments</code></td>
+<td>распределение</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>ResultsPanel.tsx</code></td>
+<td><code>GET /admin/assignments/export</code></td>
+<td>Excel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Все защищённые запросы передают <code>Authorization: Bearer &lt;token&gt;</code>. Права
+проверяет backend: фронтенд только выбирает экран по роли и обрабатывает
+ответы.</p>
+<h2 id="dizayn-sistema">Дизайн-система<a class="heading-link" href="#dizayn-sistema" aria-label="Скопировать ссылку на раздел «Дизайн-система»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Оформление построено на бело-синей палитре КГУ: белая бумага, синие акценты,
+холодные нейтральные поверхности. Значения вынесены в CSS-переменные
+(<code>frontend/src/styles/global.css</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Переменная</th>
+<th>Светлая</th>
+<th>Тёмная</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--canvas</code></td>
+<td><code>#f4f7fb</code></td>
+<td><code>#080f18</code></td>
+<td>фон страниц</td>
+</tr>
+<tr>
+<td><code>--paper</code></td>
+<td><code>#ffffff</code></td>
+<td><code>#101a28</code></td>
+<td>карточки и таблицы</td>
+</tr>
+<tr>
+<td><code>--surface</code></td>
+<td><code>#eef3f9</code></td>
+<td><code>#162335</code></td>
+<td>вторичные поверхности</td>
+</tr>
+<tr>
+<td><code>--surface-2</code></td>
+<td><code>#f8fafd</code></td>
+<td><code>#0c1623</code></td>
+<td>подложки</td>
+</tr>
+<tr>
+<td><code>--ink</code></td>
+<td><code>#102a47</code></td>
+<td><code>#e9f0f9</code></td>
+<td>основной текст</td>
+</tr>
+<tr>
+<td><code>--ink-2</code></td>
+<td><code>#52657c</code></td>
+<td><code>#a9b9cb</code></td>
+<td>вторичный текст</td>
+</tr>
+<tr>
+<td><code>--ink-3</code></td>
+<td><code>#5f7187</code></td>
+<td><code>#8094a9</code></td>
+<td>подписи и метаданные</td>
+</tr>
+<tr>
+<td><code>--line</code></td>
+<td><code>#e0e7f0</code></td>
+<td><code>#1f2e42</code></td>
+<td>разделители</td>
+</tr>
+<tr>
+<td><code>--line-strong</code></td>
+<td><code>#c9d6e5</code></td>
+<td><code>#33475f</code></td>
+<td>границы полей</td>
+</tr>
+<tr>
+<td><code>--blue</code></td>
+<td><code>#0b4c8c</code></td>
+<td><code>#2d6fa9</code></td>
+<td>основное действие</td>
+</tr>
+<tr>
+<td><code>--blue-soft</code></td>
+<td><code>#e9f1fa</code></td>
+<td><code>#152b40</code></td>
+<td>подсветка выбора</td>
+</tr>
+<tr>
+<td><code>--positive</code> / <code>--negative</code></td>
+<td><code>#1c7a52</code> / <code>#b42318</code></td>
+<td><code>#48c98a</code> / <code>#ff8078</code></td>
+<td>статусы</td>
+</tr>
+<tr>
+<td><code>--warning</code></td>
+<td><code>#8a5a12</code></td>
+<td><code>#e1ad55</code></td>
+<td>предупреждения</td>
+</tr>
+<tr>
+<td><code>--focus</code></td>
+<td><code>#1a6fc4</code></td>
+<td><code>#6cb0f5</code></td>
+<td>фокус</td>
+</tr>
+<tr>
+<td><code>--radius-control</code></td>
+<td><code>8px</code></td>
+<td>—</td>
+<td>поля и кнопки</td>
+</tr>
+<tr>
+<td><code>--radius-card</code></td>
+<td><code>12px</code></td>
+<td>—</td>
+<td>карточки</td>
+</tr>
+<tr>
+<td><code>--radius-panel</code></td>
+<td><code>16px</code></td>
+<td>—</td>
+<td>крупные панели</td>
+</tr>
+<tr>
+<td><code>--font-head</code></td>
+<td>PT Root UI</td>
+<td>—</td>
+<td>заголовки</td>
+</tr>
+<tr>
+<td><code>--font-text</code></td>
+<td>IBM Plex Sans</td>
+<td>—</td>
+<td>текст</td>
+</tr>
+<tr>
+<td><code>--container-wide</code></td>
+<td><code>1440px</code></td>
+<td>—</td>
+<td>ширина админки</td>
+</tr>
+</tbody>
+</table></div>
+<p>Фирменный приём — шкала приоритетов: номер в рамке (свободен) или на синем
+фоне (выбран). Она используется в форме студента, подтверждении заявки и
+списке заявок администратора.</p>
+<h2 id="adaptivnost">Адаптивность<a class="heading-link" href="#adaptivnost" aria-label="Скопировать ссылку на раздел «Адаптивность»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>Студенческие экраны:</p>
+<ul>
+<li><code>960px</code> — боковая карточка и заявка в одну колонку;</li>
+<li><code>768px</code> — карточки курсов вертикально, шкала приоритетов скрыта;</li>
+<li><code>600px</code> — компактная шапка (по <code>AppHeader</code> — от <code>900px</code> и <code>600px</code>);</li>
+<li><code>480px</code> — компактная карточка входа.</li>
+</ul>
+<p>Экран входа:</p>
+<ul>
+<li><code>860px</code> — вводная синяя панель скрывается, остаётся форма;</li>
+<li><code>480px</code> — уменьшенные отступы и заголовок.</li>
+</ul>
+<p>Админ-панель:</p>
+<ul>
+<li><code>1024px</code> — боковая навигация становится горизонтальной строкой вкладок,
+  блок текущего периода скрывается;</li>
+<li><code>768px</code> — сводка и инструменты в одну колонку, компактные отступы;</li>
+<li><code>600px</code> — вкладки переносятся на две строки, кнопка обновления компактная;</li>
+<li><code>480px</code> — показатели сводки идут строками.</li>
+</ul>
+<p>Таблицы пользователей, курсов, периодов и итогов на узких экранах получают
+горизонтальную прокрутку внутри контейнера, не растягивая страницу.</p>
+<h2 id="dostupnost">Доступность<a class="heading-link" href="#dostupnost" aria-label="Скопировать ссылку на раздел «Доступность»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Семантическая разметка (<code>main</code>, <code>form</code>, <code>header</code>, <code>nav</code>, <code>table</code>, <code>label</code>).</li>
+<li>Видимые подписи полей входа и форм.</li>
+<li>Радиокнопки приоритетов — настоящие <code>&lt;input type="radio"&gt;</code> с <code>aria-label</code>.</li>
+<li><code>ComboBox</code> имеет <code>role="combobox"</code>, <code>aria-expanded</code>, <code>aria-controls</code> и
+  <code>role="listbox"</code> у списка; поддерживает стрелки, Enter, Escape и Tab.</li>
+<li>Вкладки админ-панели имеют <code>role="tab"</code> и <code>aria-selected</code>; активная область
+  отмечена <code>role="tabpanel"</code>.</li>
+<li>Сообщения загрузки и успеха имеют <code>role="status"</code>, ошибки — <code>role="alert"</code>.</li>
+<li>Видимый фокус: <code>outline: 2px solid #1a6fc4; outline-offset: 2px</code>, у полей —
+  рамка и мягкое кольцо цвета <code>--blue</code>.</li>
+<li>Управление с клавиатуры: Tab, стрелки в группе приоритетов, кнопки
+  доступны по Enter/Space.</li>
+<li><code>ThemeToggle</code> — <code>role="switch"</code> с <code>aria-checked</code>.</li>
+<li>Карточка электива — нативный <code>&lt;dialog&gt;</code> с <code>showModal()</code>, блокировкой
+  прокрутки фона и возвратом фокуса.</li>
+</ul>
+<h2 id="tekushchee-sostoyanie-i-ogranicheniya">Текущее состояние и ограничения<a class="heading-link" href="#tekushchee-sostoyanie-i-ogranicheniya" aria-label="Скопировать ссылку на раздел «Текущее состояние и ограничения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Регистрации и восстановления пароля нет.</li>
+<li>Пользователи и администратор создаются скриптами backend; ручной вход
+  создаёт студента автоматически.</li>
+<li>Админ-панель позволяет создавать и редактировать курсы, менять курс
+  студента и управлять периодами. Удаление курсов и периодов, изменение
+  ролей, блокировка пользователей и удаление заявок не реализованы.</li>
+<li>Группа студента в интерфейсе не редактируется, хотя API принимает
+  <code>group_name</code>.</li>
+<li>Отдельной сущности «группа» нет: список групп собирается из учётных записей
+  студентов и типового набора.</li>
+<li>Студент может иметь только одну заявку в периоде, но может подать новую
+  заявку в следующем семестре.</li>
+<li>Итоговое распределение рассчитывается на лету и не сохраняется в БД.</li>
+<li>Старый прототип <code>components/Admin/</code> и моки <code>adminApi</code> не используются.</li>
+<li>Excel-файл распределения содержит всех студентов, а не только подавших
+  заявку; студенты без заявки выносятся на отдельный лист.</li>
+<li>Внешняя авторизация ЕИОС/СДО не подключена. Для перехода на OAuth2 нужно
+  заменить <code>src/api/client.ts</code> и проверку сессии в <code>App.tsx</code>, а на бэкенде —
+  <code>app/api/deps.py</code> и роут <code>/auth/login/manual</code>.</li>
+<li>При истечении токена защищённый запрос вернёт <code>401</code>; пользователь может
+  выйти и войти снова.</li>
+<li>Данные пользователя (<code>course</code>, <code>group_name</code>) загружаются один раз при входе.
+  Если администратор изменил курс во время открытой сессии, карточка студента
+  может показывать старое значение до перезагрузки страницы, хотя сервер уже
+  применяет новый курс в <code>/electives</code> и <code>/applications</code>.</li>
+<li>В админ-панели есть поиск, фильтры и пагинация для заявок и пользователей;
+  для курсов, периодов и итогов пагинации нет.</li>
+</ul>
+<h2 id="proverka">Проверка<a class="heading-link" href="#proverka" aria-label="Скопировать ссылку на раздел «Проверка»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>frontend
+npm<span class="w"> </span>run<span class="w"> </span>build
+</code></pre></div></figure>
+
+<p><code>npm run build</code> проверяет типы TypeScript и собирает production-бандл.</p>
+<p>Ручной сценарий:</p>
+<ol>
+<li>Войти как <code>student1</code> — видны только элективы 2 курса. Если заявка за
+   активный период уже есть, открывается её карточка без формы.</li>
+<li>Выйти и войти как <code>student2</code> — видны только элективы 3 курса; кнопка
+   «Отправить заявку» заблокирована при 0–2 выбранных приоритетах и активна
+   после выбора всех трёх.</li>
+<li>Войти как <code>admin</code>.</li>
+<li>В «Пользователях» проверить курсы студентов; в «Курсах» открыть форму
+   создания и убедиться, что можно выбрать период, курс, преподавателя,
+   дисциплину и группы.</li>
+<li>В «Периодах» проверить активный период и кнопку закрытия/открытия приёма.</li>
+<li>В «Итогах» выбрать период, сформировать таблицу, проверить статусы
+   «Распределён / Не распределён / Не записался» и скачать Excel.</li>
+<li>Убедиться, что админ-панель недоступна студенту (<code>403</code> на <code>/admin/*</code>).</li>
+<li>Переключить тему в шапке и на экране входа, перезагрузить страницу —
+   выбор должен сохраниться.</li>
+</ol>
+        </div>
+
+        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="api.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">API</span></a><a class="next" href="admin-panel.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Админ-панель</span></a></nav>
+      </article>
+
+      <aside class="toc" aria-label="Содержание страницы">
+        <div class="toc-inner">
+          <p class="toc-title">На этой странице</p>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#stek">Стек</a></li><li class="toc-level-2"><a href="#zapusk">Запуск</a></li><li class="toc-level-2"><a href="#temnaya-tema">Тёмная тема</a></li><li class="toc-level-2"><a href="#struktura">Структура</a></li><li class="toc-level-2"><a href="#vybor-kabineta-po-roli">Выбор кабинета по роли</a></li><li class="toc-level-2"><a href="#ekrany">Экраны</a><ul class="toc-list"><li class="toc-level-3"><a href="#1-vkhod-logincard">1. Вход (LoginCard)</a></li><li class="toc-level-3"><a href="#2-forma-studenta-coursepriorityform">2. Форма студента (CoursePriorityForm)</a></li><li class="toc-level-3"><a href="#3-admin-panel-admindashboard">3. Админ-панель (AdminDashboard)</a></li></ul></li><li class="toc-level-2"><a href="#dannye-i-sostoyanie">Данные и состояние</a></li><li class="toc-level-2"><a href="#integratsiya-s-backend">Интеграция с backend</a></li><li class="toc-level-2"><a href="#dizayn-sistema">Дизайн-система</a></li><li class="toc-level-2"><a href="#adaptivnost">Адаптивность</a></li><li class="toc-level-2"><a href="#dostupnost">Доступность</a></li><li class="toc-level-2"><a href="#tekushchee-sostoyanie-i-ogranicheniya">Текущее состояние и ограничения</a></li><li class="toc-level-2"><a href="#proverka">Проверка</a></li></ul>
+          <a class="toc-top" href="#content">Наверх ↑</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Electiv · система выбора элективных курсов · Высшая ИТ-школа КГУ</span>
+        <span class="footer-links">
+          <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
+          <a href="deployment.html">Развёртывание</a>
+          <a href="development.html">Разработка</a>
+          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <label class="sr-only" for="search-input" id="search-title">Поиск по документации</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> — выбор, <kbd>Enter</kbd> — открыть</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> — открыть поиск</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
+<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+</body>
+</html>

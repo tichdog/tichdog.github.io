@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ru" data-page="index">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electiv — документация — Electiv Docs</title>
+  <meta name="description" content="Система выбора элективных курсов Высшей ИТ-школы КГУ — как устроена, как работает и как её запустить.">
+  <meta name="theme-color" content="#0b4c8c">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('electiv_docs_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" data-sidebar-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="Electiv Docs — на главную">
+      <img class="brand-logo logo-light" src="assets/img/logo-header.png" alt="Высшая ИТ-школа КГУ">
+      <img class="brand-logo logo-dark" src="assets/img/logo-header-dark.png" alt="Высшая ИТ-школа КГУ">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Electiv Docs</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span>Поиск по документации</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+
+      <a class="icon-button" href="https://github.com/tichdog/management" target="_blank" rel="noopener" aria-label="Репозиторий на GitHub" title="Репозиторий на GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">Документация</span>
+        <span class="sidebar-version">Electiv · 2026</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Главы документации">
+        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page active"><a href="index.html" data-nav-page="index" aria-current="page"><span class="nav-number">01</span><span>Обзор</span></a><ul class="nav-sections"><li><a href="index.html#roli">Роли</a></li><li><a href="index.html#chto-delaet-prilozhenie">Что делает приложение</a></li><li><a href="index.html#kak-eto-rabotaet">Как это работает</a></li><li><a href="index.html#sloi-sistemy">Слои системы</a></li><li><a href="index.html#klyuchevye-proektnye-resheniya">Ключевые проектные решения</a></li><li><a href="index.html#bystryy-zapusk">Быстрый запуск</a></li><li><a href="index.html#testovye-akkaunty">Тестовые аккаунты</a></li><li><a href="index.html#dokumentatsiya">Документация</a></li><li><a href="index.html#struktura-repozitoriya">Структура репозитория</a></li><li><a href="index.html#tekushchee-sostoyanie">Текущее состояние</a></li></ul></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li></ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
+        <span>v1 · 10.12.2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="content-grid">
+      <article class="article">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Документация</a>
+          <span class="sep">/</span>
+          <span>Начало</span>
+          <span class="sep">/</span>
+          <span>Electiv — документация</span>
+        </nav>
+
+        <header class="page-header">
+          <p class="page-kicker">Старт · документация</p>
+          <h1>Electiv — документация</h1>
+          <p class="page-lead">Система выбора элективных курсов Высшей ИТ-школы КГУ — как устроена, как работает и как её запустить.</p>
+          <div class="page-meta">
+            <span>Собрано 10.12.2026</span>
+            <a href="https://github.com/tichdog/management/blob/main/docs/README.md" target="_blank" rel="noopener">Исходник на GitHub</a>
+            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          </div>
+        </header>
+
+        <div class="prose">
+          <div class="hero">
+  <div class="hero-copy">
+    <p class="hero-kicker">Высшая ИТ-школа КГУ · 2026/2027</p>
+    <h2>Выбор элективов по трём приоритетам</h2>
+    <p>Документация системы: архитектура, база данных, API, интерфейс и эксплуатация. Одна заявка на семестр, распределение по местам.</p>
+    <div class="hero-actions">
+      <a class="is-primary" href="architecture.html">Как устроена система</a>
+      <a class="is-secondary" href="database.html">Схема базы данных</a>
+    </div>
+    <div class="hero-facts">
+      <span><strong>12</strong> глав</span>
+      <span><strong>3</strong> приоритета</span>
+      <span><strong>1</strong> заявка за семестр</span>
+      <span><strong>94</strong> теста</span>
+    </div>
+  </div>
+  <div class="blueprint" aria-label="Контур запроса Electiv">
+    <div class="blueprint-head">
+      <span>Electiv · контур запроса</span>
+      <span class="blueprint-meta">2026/2027</span>
+    </div>
+    <ol class="blueprint-stack">
+      <li class="blueprint-node">
+        <span class="blueprint-index">01</span>
+        <div><strong>Браузер</strong><span>React SPA · JWT</span></div>
+      </li>
+      <li class="blueprint-node">
+        <span class="blueprint-index">02</span>
+        <div><strong>nginx</strong><span>статика · /api</span></div>
+      </li>
+      <li class="blueprint-node">
+        <span class="blueprint-index">03</span>
+        <div><strong>FastAPI</strong><span>роутеры · сервисы</span></div>
+      </li>
+      <li class="blueprint-node is-accent">
+        <span class="blueprint-index">04</span>
+        <div><strong>PostgreSQL 18</strong><span>8 таблиц · 6 миграций</span></div>
+      </li>
+    </ol>
+    <div class="blueprint-foot">
+      <span>заявка → распределение</span>
+      <span class="priority-rail" aria-label="Три приоритета"><i>1</i><i>2</i><i>3</i></span>
+    </div>
+  </div>
+</div>
+
+<p><strong>Electiv</strong> — система выбора элективных курсов для студентов Высшей ИТ-школы
+Костромского государственного университета. Студент один раз за семестр
+указывает три курса в порядке приоритета. Администратор ведёт каталог
+элективов, открывает приём заявок и получает итоговое распределение с учётом
+количества мест.</p>
+<p>Система состоит из React-фронтенда, FastAPI-бэкенда и PostgreSQL. Обе роли
+входят через одну форму авторизации; после проверки токена приложение само
+открывает нужный кабинет.</p>
+<h2 id="roli">Роли<a class="heading-link" href="#roli" aria-label="Скопировать ссылку на раздел «Роли»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Код в БД</th>
+<th>Кабинет</th>
+<th>Что может делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Студент</td>
+<td><code>student</code></td>
+<td>форма заявки</td>
+<td>Видит свои ФИО, группу и курс, выбирает элективы своего курса и доступных групп, подаёт одну заявку за активный семестр</td>
+</tr>
+<tr>
+<td>Администратор</td>
+<td><code>admin</code></td>
+<td>админ-панель</td>
+<td>Видит заявки и пользователей, создаёт и редактирует элективы, управляет периодами, группами доступа, смотрит распределение и выгружает Excel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Права проверяются на бэкенде. Студенческий токен на <code>/api/v1/admin/*</code>
+получает <code>403 Admin access required</code>. Фронтенд дополнительно не показывает
+студенту административные экраны.</p>
+<h2 id="chto-delaet-prilozhenie">Что делает приложение<a class="heading-link" href="#chto-delaet-prilozhenie" aria-label="Скопировать ссылку на раздел «Что делает приложение»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><strong>Авторизует</strong> студента и администратора по логину и паролю, а при
+  отсутствии EIOS — по ФИО и коду группы.</li>
+<li><strong>Показывает студенту</strong> только элективы активного периода, его курса и
+  доступных ему групп.</li>
+<li><strong>Принимает ровно одну заявку</strong> на студента за период с тремя уникальными
+  приоритетами.</li>
+<li><strong>Хранит каталог</strong> элективов: период, курс, дисциплина, преподаватель,
+  количество мест, доступные группы и два уровня описаний.</li>
+<li><strong>Позволяет администратору</strong> открывать и закрывать приём, менять курс
+  студента, импортировать и экспортировать каталог через Excel.</li>
+<li><strong>Распределяет студентов</strong> по приоритетам и местам детерминированным
+  алгоритмом; результат рассчитывается на чтении и не сохраняется в БД.</li>
+<li><strong>Выгружает итоги</strong> в Excel со сводкой, распределением, списком не
+  подавших заявку и заполняемостью.</li>
+</ul>
+<h2 id="kak-eto-rabotaet">Как это работает<a class="heading-link" href="#kak-eto-rabotaet" aria-label="Скопировать ссылку на раздел «Как это работает»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="vkhod">Вход<a class="heading-link" href="#vkhod" aria-label="Скопировать ссылку на раздел «Вход»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ol>
+<li>Пользователь вводит логин и пароль в общей форме.</li>
+<li>Фронтенд вызывает <code>POST /api/v1/auth/login</code>, бэкенд проверяет
+   Argon2-хеш и возвращает JWT.</li>
+<li>Фронтенд запрашивает <code>GET /api/v1/auth/me</code> и получает роль, группу и курс.</li>
+<li><code>App.tsx</code> выбирает кабинет: <code>student</code> → форма заявки, <code>admin</code> →
+   админ-панель.</li>
+</ol>
+<p>Пока авторизация через EIOS не подключена, кнопка «Нет доступа к EIOS»
+открывает ручную форму: студент вводит ФИО, выбирает группу из списка, и
+бэкенд создаёт или обновляет служебную учётную запись. Подробнее —
+в <a href="security.html#ruchnoy-vkhod-bez-eios">безопасности</a> и
+<a href="backend.html#ruchnoy-vkhod-bez-eios">backend</a>.</p>
+<h3 id="student">Студент<a class="heading-link" href="#student" aria-label="Скопировать ссылку на раздел «Студент»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ol>
+<li>Загружаются активный период и заявки студента.</li>
+<li>Если активного периода нет — «Приём заявок закрыт».</li>
+<li>Если курс не указан — просьба обратиться к администратору.</li>
+<li>Если заявка на текущий период уже есть — показывается её состав в режиме
+   просмотра.</li>
+<li>Иначе загружаются доступные элективы. Студент назначает три приоритета,
+   открывает карточки «Подробнее» и отправляет заявку.</li>
+<li>После отправки заявка показывается с периодом, датой и тремя выборами;
+   повторная отправка в этом семестре недоступна.</li>
+</ol>
+<h3 id="administrator">Администратор<a class="heading-link" href="#administrator" aria-label="Скопировать ссылку на раздел «Администратор»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ol>
+<li>После входа открывается <code>AdminDashboard</code>.</li>
+<li>Оболочка загружает статистику, все элективы и справочники.</li>
+<li>Вкладки «Заявки» и «Пользователи» запрашивают страницы с сервера.</li>
+<li>Вкладка «Курсы» позволяет создавать и редактировать элективы, а также
+   выгружать, импортировать и скачивать шаблон Excel.</li>
+<li>Вкладка «Периоды» открывает и закрывает приём.</li>
+<li>Вкладка «Итоги» рассчитывает распределение и выгружает Excel.</li>
+</ol>
+<p>Подробные сценарии — в <a href="admin-panel.html">админ-панели</a>.</p>
+<h2 id="sloi-sistemy">Слои системы<a class="heading-link" href="#sloi-sistemy" aria-label="Скопировать ссылку на раздел «Слои системы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="diagram">
+  <div class="diagram-stack">
+    <div class="diagram-box"><strong>Браузер</strong><span>React SPA, CSS Modules, localStorage, JWT</span></div>
+    <div class="diagram-arrow" aria-hidden="true"></div>
+    <div class="diagram-box"><strong>nginx</strong><span>статика Vite, SPA fallback, проксирование <code>/api/</code></span></div>
+    <div class="diagram-arrow" aria-hidden="true"></div>
+    <div class="diagram-box is-accent"><strong>FastAPI</strong><span>роутеры, зависимости, Pydantic-схемы, сервисы, JWT и роли</span></div>
+    <div class="diagram-arrow" aria-hidden="true"></div>
+    <div class="diagram-box"><strong>SQLAlchemy async + asyncpg</strong><span>модели, сессия на запрос, пул соединений, ограничения БД</span></div>
+    <div class="diagram-arrow" aria-hidden="true"></div>
+    <div class="diagram-box"><strong>PostgreSQL 18</strong><span>таблицы, индексы, check- и unique-ограничения, Alembic</span></div>
+  </div>
+  <p class="diagram-caption">Слои приложения. Подробная схема взаимодействия — в <a href="architecture.html">архитектуре</a>.</p>
+</div>
+
+<h2 id="klyuchevye-proektnye-resheniya">Ключевые проектные решения<a class="heading-link" href="#klyuchevye-proektnye-resheniya" aria-label="Скопировать ссылку на раздел «Ключевые проектные решения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Решение</th>
+<th>Почему так</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Один вход для всех ролей</td>
+<td>Отдельной регистрации нет; роль хранится в БД и проверяется на бэкенде при каждом запросе</td>
+</tr>
+<tr>
+<td>В JWT только <code>id</code> пользователя</td>
+<td>Роль, блокировка и курс применяются без перевыпуска токена</td>
+</tr>
+<tr>
+<td>Ровно три приоритета</td>
+<td>Ограничение закреплено в Pydantic-схеме и БД; фронтенд блокирует отправку неполной заявки</td>
+</tr>
+<tr>
+<td>Одна заявка на период</td>
+<td>Уникальное ограничение <code>(student_eios_id, period_id)</code> защищает от дублей даже при гонке</td>
+</tr>
+<tr>
+<td>Активный период один</td>
+<td>Инвариант поддерживает API: активация снимает флаг с остальных периодов</td>
+</tr>
+<tr>
+<td>Элективы привязаны к периоду и курсу</td>
+<td>Студент видит только актуальный семестр и свой курс</td>
+</tr>
+<tr>
+<td>Группы — строки, а не таблица</td>
+<td>Справочник объединяет типовой набор ИС/ИБ/ПМ с группами из учётных записей; можно выдать доступ группе, студентов которой ещё нет в БД</td>
+</tr>
+<tr>
+<td>Распределение на чтении</td>
+<td>Результат детерминирован и всегда соответствует текущим данным; в БД не сохраняется</td>
+</tr>
+<tr>
+<td>Снимок ФИО и группы в заявке</td>
+<td>История заявки не меняется; распределение при этом использует актуальные данные пользователя</td>
+</tr>
+<tr>
+<td>Excel — полный цикл каталога</td>
+<td>Администратор может выгрузить каталог, отредактировать описания и загрузить обратно; импорт атомарный</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bystryy-zapusk">Быстрый запуск<a class="heading-link" href="#bystryy-zapusk" aria-label="Скопировать ссылку на раздел «Быстрый запуск»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="docker">Docker<a class="heading-link" href="#docker" aria-label="Скопировать ссылку на раздел «Docker»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Из корня репозитория:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>cp<span class="w"> </span>.env.docker.example<span class="w"> </span>.env
+<span class="c1"># заполнить SECRET_KEY и POSTGRES_PASSWORD</span>
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>scripts.create_admin<span class="w"> </span>--username<span class="w"> </span>admin<span class="w"> </span>--full-name<span class="w"> </span><span class="s2">"Администратор"</span>
+</code></pre></div></figure>
+
+<p>Приложение будет доступно на <code>http://localhost:8080</code>. Порядок запуска:
+PostgreSQL → миграции Alembic → backend → frontend. Подробности —
+в <a href="deployment.html">развёртывании</a>.</p>
+<h3 id="lokalno">Локально<a class="heading-link" href="#lokalno" aria-label="Скопировать ссылку на раздел «Локально»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="c1"># backend</span>
+<span class="nb">cd</span><span class="w"> </span>backend
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+<span class="c1"># указать POSTGRES_* в backend/.env</span>
+.venv/bin/python<span class="w"> </span>scripts/create_db.py
+.venv/bin/alembic<span class="w"> </span>upgrade<span class="w"> </span>head
+.venv/bin/python<span class="w"> </span>scripts/create_test_users.py
+.venv/bin/python<span class="w"> </span>scripts/create_demo_data.py
+.venv/bin/uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--reload
+
+<span class="c1"># frontend — в отдельном терминале</span>
+<span class="nb">cd</span><span class="w"> </span>frontend
+npm<span class="w"> </span>install
+npm<span class="w"> </span>run<span class="w"> </span>dev
+</code></pre></div></figure>
+
+<ul>
+<li>приложение: <code>http://localhost:5173</code></li>
+<li>API: <code>http://localhost:8000</code></li>
+<li>Swagger: <code>http://localhost:8000/docs</code></li>
+</ul>
+<p>Полная инструкция для Linux и Windows — в <a href="development.html">разработке</a>.</p>
+<h2 id="testovye-akkaunty">Тестовые аккаунты<a class="heading-link" href="#testovye-akkaunty" aria-label="Скопировать ссылку на раздел «Тестовые аккаунты»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Логин</th>
+<th>Пароль</th>
+<th>Курс</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Студент</td>
+<td><code>student1</code></td>
+<td><code>student123</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Студент</td>
+<td><code>student2</code></td>
+<td><code>student123</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Администратор</td>
+<td><code>admin</code></td>
+<td><code>admin123</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Аккаунты создаёт <code>backend/scripts/create_test_users.py</code>; пароли хранятся
+только в виде Argon2-хеша. Это локальные тестовые данные, в production их
+нужно заменить.</p>
+<h2 id="dokumentatsiya">Документация<a class="heading-link" href="#dokumentatsiya" aria-label="Скопировать ссылку на раздел «Документация»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<div class="card-grid">
+  <a class="doc-card" href="architecture.html"><span class="doc-card-kicker">Устройство</span><span class="doc-card-title">Архитектура</span><span class="doc-card-text">Слои, потоки запросов, транзакции, асинхронность и отказоустойчивость.</span></a>
+  <a class="doc-card" href="database.html"><span class="doc-card-kicker">Данные</span><span class="doc-card-title">База данных</span><span class="doc-card-text">ERD, таблицы, ограничения, индексы, миграции и жизненный цикл данных.</span></a>
+  <a class="doc-card" href="backend.html"><span class="doc-card-kicker">Сервер</span><span class="doc-card-title">Backend</span><span class="doc-card-text">FastAPI, конфигурация, сервисы, авторизация, скрипты и диагностика.</span></a>
+  <a class="doc-card" href="api.html"><span class="doc-card-kicker">Контракт</span><span class="doc-card-title">API</span><span class="doc-card-text">Все эндпоинты, параметры, ответы, коды ошибок и примеры запросов.</span></a>
+  <a class="doc-card" href="frontend.html"><span class="doc-card-kicker">Клиент</span><span class="doc-card-title">Frontend</span><span class="doc-card-text">Экраны, компоненты, тема, дизайн-система, адаптивность и доступность.</span></a>
+  <a class="doc-card" href="admin-panel.html"><span class="doc-card-kicker">Кабинет</span><span class="doc-card-title">Админ-панель</span><span class="doc-card-text">Заявки, пользователи, курсы, периоды, итоги и Excel-сценарии.</span></a>
+  <a class="doc-card" href="allocation.html"><span class="doc-card-kicker">Правила</span><span class="doc-card-title">Алгоритм распределения</span><span class="doc-card-text">Приоритеты, места, статусы, примеры и граничные случаи.</span></a>
+  <a class="doc-card" href="excel.html"><span class="doc-card-kicker">Обмен</span><span class="doc-card-title">Excel</span><span class="doc-card-text">Форматы выгрузки, импорт каталога, шаблон и обработка ошибок.</span></a>
+  <a class="doc-card" href="security.html"><span class="doc-card-kicker">Защита</span><span class="doc-card-title">Безопасность</span><span class="doc-card-text">JWT, роли, Argon2, ручной вход, ограничения и чек-лист.</span></a>
+  <a class="doc-card" href="deployment.html"><span class="doc-card-kicker">Эксплуатация</span><span class="doc-card-title">Развёртывание</span><span class="doc-card-text">Docker Compose, миграции, backup, HTTPS и GitHub Pages.</span></a>
+  <a class="doc-card" href="development.html"><span class="doc-card-kicker">Процесс</span><span class="doc-card-title">Разработка и тесты</span><span class="doc-card-text">Локальный запуск, скрипты, 94 теста, миграции и сборка документации.</span></a>
+</div>
+
+<h2 id="struktura-repozitoriya">Структура репозитория<a class="heading-link" href="#struktura-repozitoriya" aria-label="Скопировать ссылку на раздел «Структура репозитория»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>management/
+  backend/      # FastAPI, SQLAlchemy, Alembic, тесты, скрипты
+  frontend/     # React + TypeScript + Vite, CSS Modules
+  docs/         # исходники документации в Markdown
+  docs-site/    # собранный HTML-сайт для GitHub Pages
+  docker-compose.yml
+  .github/workflows/pages.yml
+</code></pre></div></figure>
+
+<h2 id="tekushchee-sostoyanie">Текущее состояние<a class="heading-link" href="#tekushchee-sostoyanie" aria-label="Скопировать ссылку на раздел «Текущее состояние»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Регистрации и восстановления пароля нет; пользователи создаются скриптами
+  или ручным входом.</li>
+<li>Внешняя авторизация EIOS/СДО не подключена; вместо неё работает ручной
+  вход по ФИО и группе.</li>
+<li>Удаление элективов, периодов и пользователей через API не предусмотрено.</li>
+<li>Роль, статус и группа студента в интерфейсе только отображаются; курс
+  можно изменить в админ-панели.</li>
+<li>Итоговое распределение не сохраняется в БД и пересчитывается при каждом
+  запросе.</li>
+<li>В репозитории остался старый прототип <code>frontend/src/components/Admin/</code>,
+  который не используется актуальным приложением.</li>
+</ul>
+<p>Документация описывает текущее состояние ветки <code>main</code> на момент сборки.
+Исходники страниц лежат в <code>docs/</code>, статическая версия собирается командой
+<code>python docs/build_site.py</code> и публикуется на GitHub Pages.</p>
+        </div>
+
+        <nav class="page-nav" aria-label="Навигация по главам"><span></span><a class="next" href="architecture.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Архитектура</span></a></nav>
+      </article>
+
+      <aside class="toc" aria-label="Содержание страницы">
+        <div class="toc-inner">
+          <p class="toc-title">На этой странице</p>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#roli">Роли</a></li><li class="toc-level-2"><a href="#chto-delaet-prilozhenie">Что делает приложение</a></li><li class="toc-level-2"><a href="#kak-eto-rabotaet">Как это работает</a><ul class="toc-list"><li class="toc-level-3"><a href="#vkhod">Вход</a></li><li class="toc-level-3"><a href="#student">Студент</a></li><li class="toc-level-3"><a href="#administrator">Администратор</a></li></ul></li><li class="toc-level-2"><a href="#sloi-sistemy">Слои системы</a></li><li class="toc-level-2"><a href="#klyuchevye-proektnye-resheniya">Ключевые проектные решения</a></li><li class="toc-level-2"><a href="#bystryy-zapusk">Быстрый запуск</a><ul class="toc-list"><li class="toc-level-3"><a href="#docker">Docker</a></li><li class="toc-level-3"><a href="#lokalno">Локально</a></li></ul></li><li class="toc-level-2"><a href="#testovye-akkaunty">Тестовые аккаунты</a></li><li class="toc-level-2"><a href="#dokumentatsiya">Документация</a></li><li class="toc-level-2"><a href="#struktura-repozitoriya">Структура репозитория</a></li><li class="toc-level-2"><a href="#tekushchee-sostoyanie">Текущее состояние</a></li></ul>
+          <a class="toc-top" href="#content">Наверх ↑</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Electiv · система выбора элективных курсов · Высшая ИТ-школа КГУ</span>
+        <span class="footer-links">
+          <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
+          <a href="deployment.html">Развёртывание</a>
+          <a href="development.html">Разработка</a>
+          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <label class="sr-only" for="search-input" id="search-title">Поиск по документации</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> — выбор, <kbd>Enter</kbd> — открыть</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> — открыть поиск</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
+<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+</body>
+</html>

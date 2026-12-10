@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ru" data-page="excel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel — Electiv Docs</title>
+  <meta name="description" content="Форматы выгрузки распределения, каталога элективов, шаблона и правила импорта.">
+  <meta name="theme-color" content="#0b4c8c">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('electiv_docs_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" data-sidebar-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="Electiv Docs — на главную">
+      <img class="brand-logo logo-light" src="assets/img/logo-header.png" alt="Высшая ИТ-школа КГУ">
+      <img class="brand-logo logo-dark" src="assets/img/logo-header-dark.png" alt="Высшая ИТ-школа КГУ">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Electiv Docs</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span>Поиск по документации</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+
+      <a class="icon-button" href="https://github.com/tichdog/management" target="_blank" rel="noopener" aria-label="Репозиторий на GitHub" title="Репозиторий на GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">Документация</span>
+        <span class="sidebar-version">Electiv · 2026</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Главы документации">
+        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page active"><a href="excel.html" data-nav-page="excel" aria-current="page"><span class="nav-number">10</span><span>Excel</span></a><ul class="nav-sections"><li><a href="excel.html#raspredelenie">Распределение</a></li><li><a href="excel.html#katalog-elektivov">Каталог элективов</a></li><li><a href="excel.html#import-kataloga">Импорт каталога</a></li><li><a href="excel.html#rekomenduemyy-poryadok-raboty">Рекомендуемый порядок работы</a></li><li><a href="excel.html#ogranicheniya">Ограничения</a></li><li><a href="excel.html#svyazannoe">Связанное</a></li></ul></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li></ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
+        <span>v1 · 10.12.2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="content-grid">
+      <article class="article">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Документация</a>
+          <span class="sep">/</span>
+          <span>Работа системы</span>
+          <span class="sep">/</span>
+          <span>Excel</span>
+        </nav>
+
+        <header class="page-header">
+          <p class="page-kicker">Глава 10 · Работа системы</p>
+          <h1>Excel</h1>
+          <p class="page-lead">Форматы выгрузки распределения, каталога элективов, шаблона и правила импорта.</p>
+          <div class="page-meta">
+            <span>Собрано 10.12.2026</span>
+            <a href="https://github.com/tichdog/management/blob/main/docs/excel.md" target="_blank" rel="noopener">Исходник на GitHub</a>
+            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          </div>
+        </header>
+
+        <div class="prose">
+          <p>Excel — основной обменный формат для администратора. Система формирует два
+типа файлов:</p>
+<ol>
+<li><strong>Распределение</strong> — итоги по студентам и заполняемость элективов.</li>
+<li><strong>Каталог элективов</strong> — выгрузка, редактирование и обратная загрузка
+   каталога выбранного периода.</li>
+</ol>
+<p>Все файлы формируются на бэкенде через <code>openpyxl</code>. В JSON и Excel используются
+одни и те же строки, поэтому данные не расходятся.</p>
+<h2 id="raspredelenie">Распределение<a class="heading-link" href="#raspredelenie" aria-label="Скопировать ссылку на раздел «Распределение»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="endpoint">Эндпоинт<a class="heading-link" href="#endpoint" aria-label="Скопировать ссылку на раздел «Эндпоинт»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>GET /api/v1/admin/assignments/export?period_id=1
+Authorization: Bearer &lt;token&gt;
+</code></pre></div></figure>
+
+<p><code>period_id</code> необязателен. Без него выбирается активный период; если активного
+периода нет — <code>409 No active period</code>; если период не найден — <code>404</code>.</p>
+<p>Имя файла:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>assignments_2026-2027_autumn.xlsx
+</code></pre></div></figure>
+
+<p>Учебный год и семестр берутся из периода.</p>
+<h3 id="listy">Листы<a class="heading-link" href="#listy" aria-label="Скопировать ссылку на раздел «Листы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Лист</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Сводка»</td>
+<td>всего студентов, распределено, не распределено, не записались</td>
+</tr>
+<tr>
+<td>«Распределение»</td>
+<td>все студенты, включая не подавших заявку</td>
+</tr>
+<tr>
+<td>«Не записались»</td>
+<td>только студенты со статусом <code>no_application</code></td>
+</tr>
+<tr>
+<td>«Заполняемость»</td>
+<td>места, распределено и свободно по каждому элективу</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="kolonki-raspredeleniya-i-ne-zapisalis">Колонки «Распределения» и «Не записались»<a class="heading-link" href="#kolonki-raspredeleniya-i-ne-zapisalis" aria-label="Скопировать ссылку на раздел «Колонки «Распределения» и «Не записались»»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Колонка</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Курс</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>Группа</td>
+<td><code>23-ИСБО-005</code></td>
+</tr>
+<tr>
+<td>ФИО</td>
+<td><code>Иванов Иван Иванович</code></td>
+</tr>
+<tr>
+<td>Логин</td>
+<td><code>student1</code></td>
+</tr>
+<tr>
+<td>Статус</td>
+<td><code>Распределён</code> / <code>Не распределён</code> / <code>Не записался</code></td>
+</tr>
+<tr>
+<td>Электив</td>
+<td><code>Веб-разработка</code></td>
+</tr>
+<tr>
+<td>Преподаватель</td>
+<td><code>Кузнецова Мария Сергеевна</code></td>
+</tr>
+<tr>
+<td>Курс электива</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>Приоритет</td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Для нераспределённых и не подавших заявку поля электива и приоритета пустые.
+Статусы подписаны по-русски.</p>
+<h3 id="kolonki-zapolnyaemosti">Колонки «Заполняемости»<a class="heading-link" href="#kolonki-zapolnyaemosti" aria-label="Скопировать ссылку на раздел «Колонки «Заполняемости»»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Колонка</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Дисциплина</td>
+<td><code>Веб-разработка</code></td>
+</tr>
+<tr>
+<td>Преподаватель</td>
+<td><code>Кузнецова Мария Сергеевна</code></td>
+</tr>
+<tr>
+<td>Курс</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>Период</td>
+<td><code>2026/2027 · осень</code></td>
+</tr>
+<tr>
+<td>Мест</td>
+<td><code>20</code></td>
+</tr>
+<tr>
+<td>Распределено</td>
+<td><code>17</code></td>
+</tr>
+<tr>
+<td>Свободно</td>
+<td><code>3</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="oformlenie-i-sortirovka">Оформление и сортировка<a class="heading-link" href="#oformlenie-i-sortirovka" aria-label="Скопировать ссылку на раздел «Оформление и сортировка»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ul>
+<li>Заголовки выделены жирным и заливкой.</li>
+<li>Включён автофильтр и закрепление строки заголовков.</li>
+<li>Студенты отсортированы по курсу, группе и ФИО; студенты без курса — в конце.</li>
+<li>В файл попадают все студенты, а не только подавшие заявку.</li>
+<li>Элективы с нулевым количеством мест также попадают в «Заполняемость».</li>
+</ul>
+<h2 id="katalog-elektivov">Каталог элективов<a class="heading-link" href="#katalog-elektivov" aria-label="Скопировать ссылку на раздел «Каталог элективов»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="vygruzka">Выгрузка<a class="heading-link" href="#vygruzka" aria-label="Скопировать ссылку на раздел «Выгрузка»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>GET /api/v1/admin/electives/export?period_id=1
+Authorization: Bearer &lt;token&gt;
+</code></pre></div></figure>
+
+<p><code>period_id</code> обязателен. Возвращается <code>.xlsx</code> с листом «Элективы».</p>
+<p>Имя файла:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>electives-2026-2027-autumn.xlsx
+</code></pre></div></figure>
+
+<p>Колонки:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Колонка</th>
+<th>Обязательна при импорте</th>
+<th>Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Дисциплина</td>
+<td>да</td>
+<td>точное название; при отсутствии создаётся</td>
+</tr>
+<tr>
+<td>Преподаватель</td>
+<td>да</td>
+<td>точное ФИО; при отсутствии создаётся</td>
+</tr>
+<tr>
+<td>Курс</td>
+<td>да</td>
+<td>целое 1–6</td>
+</tr>
+<tr>
+<td>Мест</td>
+<td>да</td>
+<td>целое ≥ 0</td>
+</tr>
+<tr>
+<td>Группы</td>
+<td>нет</td>
+<td>через <code>;</code>, пусто — все группы курса</td>
+</tr>
+<tr>
+<td>Описание электива</td>
+<td>нет</td>
+<td>свободный текст</td>
+</tr>
+<tr>
+<td>О преподавателе</td>
+<td>нет</td>
+<td>общее био преподавателя</td>
+</tr>
+</tbody>
+</table></div>
+<p>Группы в выгрузке разделены <code>;</code>. Пустой список групп отображается пустой
+ячейкой. Описания, если их нет, также пустые.</p>
+<p>Файл можно открыть в Excel, отредактировать и загрузить обратно — это основной
+сценарий массового заполнения описаний.</p>
+<h3 id="shablon">Шаблон<a class="heading-link" href="#shablon" aria-label="Скопировать ссылку на раздел «Шаблон»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>GET /api/v1/admin/electives/import/template
+Authorization: Bearer &lt;token&gt;
+</code></pre></div></figure>
+
+<p>Файл <code>electives-import-template.xlsx</code> содержит:</p>
+<ul>
+<li>«Элективы» — только заголовки;</li>
+<li>«Пример» — одна заполненная строка;</li>
+<li>«Инструкция» — правила заполнения.</li>
+</ul>
+<p>Шаблон не привязан к периоду: период выбирается в интерфейсе при импорте.</p>
+<h2 id="import-kataloga">Импорт каталога<a class="heading-link" href="#import-kataloga" aria-label="Скопировать ссылку на раздел «Импорт каталога»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="endpoint_1">Эндпоинт<a class="heading-link" href="#endpoint_1" aria-label="Скопировать ссылку на раздел «Эндпоинт»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>POST /api/v1/admin/electives/import
+Authorization: Bearer &lt;token&gt;
+Content-Type: multipart/form-data
+
+period_id=1
+file=@catalog.xlsx
+</code></pre></div></figure>
+
+<p>Ограничения:</p>
+<ul>
+<li>расширение <code>.xlsx</code> (регистр не важен);</li>
+<li>размер файла ≤ 5 МБ;</li>
+<li>не более 1000 строк данных;</li>
+<li>лист «Элективы», если он есть, иначе активный лист файла.</li>
+</ul>
+<h3 id="zagolovki">Заголовки<a class="heading-link" href="#zagolovki" aria-label="Скопировать ссылку на раздел «Заголовки»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Первая строка должна содержать заголовки. Они нормализуются: лишние пробелы
+схлопываются, регистр не важен.</p>
+<p>Обязательные:</p>
+<ul>
+<li><code>Дисциплина</code></li>
+<li><code>Преподаватель</code></li>
+<li><code>Курс</code></li>
+<li><code>Мест</code></li>
+</ul>
+<p>Необязательные:</p>
+<ul>
+<li><code>Группы</code></li>
+<li><code>Описание электива</code></li>
+<li><code>О преподавателе</code></li>
+</ul>
+<p>Если необязательной колонки нет в файле, соответствующее значение у
+существующих элективов <strong>не меняется</strong>. Если колонка есть, но ячейка пустая:</p>
+<ul>
+<li><code>Группы</code> — пустой список, то есть «все группы курса»;</li>
+<li><code>Описание электива</code> — очищает описание (<code>NULL</code>);</li>
+<li><code>О преподавателе</code> — очищает био преподавателя (<code>NULL</code>).</li>
+</ul>
+<h3 id="razbor-strok">Разбор строк<a class="heading-link" href="#razbor-strok" aria-label="Скопировать ссылку на раздел «Разбор строк»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ul>
+<li>Полностью пустые строки пропускаются.</li>
+<li><code>Курс</code> и <code>Мест</code> принимаются как целые числа или строки из цифр; <code>15.0</code>
+  принимается, <code>15.5</code> — нет.</li>
+<li><code>Курс</code> должен быть 1–6, <code>Мест</code> — ≥ 0.</li>
+<li>Дисциплина и преподаватель обязательны.</li>
+<li>Группы делятся по <code>;</code>, запятой или переводу строки; пробелы обрезаются,
+  пустые значения и дубликаты удаляются.</li>
+<li>Электив ищется по комбинации: <strong>период + курс + дисциплина +
+  преподаватель</strong>.</li>
+<li>Если электив найден, обновляются места; при наличии колонки — описание;
+  при наличии колонки — группы (набор заменяется целиком).</li>
+<li>Если электив не найден, создаётся новый.</li>
+<li>Если дисциплины или преподавателя нет в БД, они создаются по точному
+  названию/ФИО.</li>
+<li><code>О преподавателе</code> обновляет общее био преподавателя. Если в файле для
+  одного преподавателя указаны разные описания в разных строках — это ошибка.</li>
+<li>Дубликаты элективов в файле (одинаковые курс + дисциплина + преподаватель)
+  запрещены: ошибка указывает на первую строку.</li>
+</ul>
+<h3 id="atomarnost">Атомарность<a class="heading-link" href="#atomarnost" aria-label="Скопировать ссылку на раздел «Атомарность»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Файл разбирается полностью до записи в БД. Если хотя бы одна строка содержит
+ошибку, возвращается <code>400</code>, и <strong>ни одна</strong> строка не применяется. Это защищает
+каталог от частичного обновления.</p>
+<p>После успешного разбора все изменения выполняются в одной транзакции и
+фиксируются одним <code>commit()</code>. Ответ:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"created"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"updated"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div></figure>
+
+<h3 id="oshibki">Ошибки<a class="heading-link" href="#oshibki" aria-label="Скопировать ссылку на раздел «Ошибки»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Формат:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"loc"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"row"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"msg"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Строка 4: Курс должен быть числом от 1 до 6"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"loc"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"row"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"msg"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Строка 4: Количество мест должно быть целым неотрицательным числом"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div></figure>
+
+<p>Типовые сообщения:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Сообщение</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Не удалось прочитать файл Excel</code></td>
+<td>файл повреждён или это не <code>.xlsx</code></td>
+</tr>
+<tr>
+<td><code>Файл пустой</code></td>
+<td>нет даже строки заголовков</td>
+</tr>
+<tr>
+<td><code>Не найдены обязательные колонки: …</code></td>
+<td>отсутствует <code>Дисциплина</code>, <code>Преподаватель</code>, <code>Курс</code> или <code>Мест</code></td>
+</tr>
+<tr>
+<td><code>Не указана дисциплина</code></td>
+<td>пустая ячейка</td>
+</tr>
+<tr>
+<td><code>Не указан преподаватель</code></td>
+<td>пустая ячейка</td>
+</tr>
+<tr>
+<td><code>Курс должен быть числом от 1 до 6</code></td>
+<td>текст, дробь или диапазон</td>
+</tr>
+<tr>
+<td><code>Количество мест должно быть целым неотрицательным числом</code></td>
+<td>текст, дробь или отрицательное</td>
+</tr>
+<tr>
+<td><code>Такой электив уже указан в строке N</code></td>
+<td>дубликат в файле</td>
+</tr>
+<tr>
+<td><code>Для преподавателя «…» указаны разные описания</code></td>
+<td>конфликт био в файле</td>
+</tr>
+<tr>
+<td><code>Слишком много строк: не более 1000</code></td>
+<td>превышен лимит</td>
+</tr>
+<tr>
+<td><code>В файле нет строк с данными</code></td>
+<td>только заголовки</td>
+</tr>
+<tr>
+<td><code>Загрузите файл в формате .xlsx</code></td>
+<td>неверное расширение</td>
+</tr>
+<tr>
+<td><code>Файл больше 5 МБ</code></td>
+<td>превышен размер</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="primer-korrektnogo-fayla">Пример корректного файла<a class="heading-link" href="#primer-korrektnogo-fayla" aria-label="Скопировать ссылку на раздел «Пример корректного файла»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Дисциплина</th>
+<th>Преподаватель</th>
+<th>Курс</th>
+<th>Мест</th>
+<th>Группы</th>
+<th>Описание электива</th>
+<th>О преподавателе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Основы программирования</td>
+<td>Сидоров Алексей Петрович</td>
+<td>2</td>
+<td>25</td>
+<td>25-ИСБО-1; 25-ИСБО-2</td>
+<td>Алгоритмы и структуры данных</td>
+<td>Доцент кафедры ИТ</td>
+</tr>
+<tr>
+<td>Веб-разработка</td>
+<td>Кузнецова Мария Сергеевна</td>
+<td>2</td>
+<td>20</td>
+<td></td>
+<td>Современный фронтенд и бэкенд</td>
+<td>Старший преподаватель</td>
+</tr>
+</tbody>
+</table></div>
+<p>Во второй строке пустые группы означают «все группы 2 курса».</p>
+<h2 id="rekomenduemyy-poryadok-raboty">Рекомендуемый порядок работы<a class="heading-link" href="#rekomenduemyy-poryadok-raboty" aria-label="Скопировать ссылку на раздел «Рекомендуемый порядок работы»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ol>
+<li>Создать и активировать период.</li>
+<li>Выгрузить каталог периода (или скачать шаблон).</li>
+<li>Заполнить описания, места и группы.</li>
+<li>Загрузить файл обратно.</li>
+<li>Проверить сообщение «Импорт завершён».</li>
+<li>Открыть карточку электива у студента и убедиться, что описание и
+   преподаватель отображаются.</li>
+<li>Сформировать итоговое распределение и скачать Excel.</li>
+</ol>
+<h2 id="ogranicheniya">Ограничения<a class="heading-link" href="#ogranicheniya" aria-label="Скопировать ссылку на раздел «Ограничения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Импорт не удаляет элективы, которых нет в файле.</li>
+<li>Импорт не меняет описание дисциплины у существующей дисциплины.</li>
+<li>Импорт не проверяет, что группа существует в справочнике; это строка.</li>
+<li>Импорт не проверяет, что электив доступен студентам; он только заполняет
+  каталог.</li>
+<li>Дубли элективов, созданные вручную через API, импорт не объединяет: он
+  найдёт первый по ключу (период, курс, дисциплина, преподаватель).</li>
+<li>Формат <code>.xls</code> не поддерживается, только <code>.xlsx</code>.</li>
+<li>Файл распределения не импортируется обратно.</li>
+</ul>
+<h2 id="svyazannoe">Связанное<a class="heading-link" href="#svyazannoe" aria-label="Скопировать ссылку на раздел «Связанное»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><a href="admin-panel.html#kursy">Админ-панель</a> — блок Excel в интерфейсе.</li>
+<li><a href="api.html#import-kataloga">API</a> — эндпоинт и ответы.</li>
+<li><a href="backend.html#excel">Backend</a> — реализация.</li>
+<li><a href="allocation.html">Распределение</a> — что попадает в файл.</li>
+</ul>
+        </div>
+
+        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="allocation.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Алгоритм распределения</span></a><a class="next" href="deployment.html"><span class="page-nav-label">Следующая глава →</span><span class="page-nav-title">Развёртывание</span></a></nav>
+      </article>
+
+      <aside class="toc" aria-label="Содержание страницы">
+        <div class="toc-inner">
+          <p class="toc-title">На этой странице</p>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#raspredelenie">Распределение</a><ul class="toc-list"><li class="toc-level-3"><a href="#endpoint">Эндпоинт</a></li><li class="toc-level-3"><a href="#listy">Листы</a></li><li class="toc-level-3"><a href="#kolonki-raspredeleniya-i-ne-zapisalis">Колонки «Распределения» и «Не записались»</a></li><li class="toc-level-3"><a href="#kolonki-zapolnyaemosti">Колонки «Заполняемости»</a></li><li class="toc-level-3"><a href="#oformlenie-i-sortirovka">Оформление и сортировка</a></li></ul></li><li class="toc-level-2"><a href="#katalog-elektivov">Каталог элективов</a><ul class="toc-list"><li class="toc-level-3"><a href="#vygruzka">Выгрузка</a></li><li class="toc-level-3"><a href="#shablon">Шаблон</a></li></ul></li><li class="toc-level-2"><a href="#import-kataloga">Импорт каталога</a><ul class="toc-list"><li class="toc-level-3"><a href="#endpoint_1">Эндпоинт</a></li><li class="toc-level-3"><a href="#zagolovki">Заголовки</a></li><li class="toc-level-3"><a href="#razbor-strok">Разбор строк</a></li><li class="toc-level-3"><a href="#atomarnost">Атомарность</a></li><li class="toc-level-3"><a href="#oshibki">Ошибки</a></li><li class="toc-level-3"><a href="#primer-korrektnogo-fayla">Пример корректного файла</a></li></ul></li><li class="toc-level-2"><a href="#rekomenduemyy-poryadok-raboty">Рекомендуемый порядок работы</a></li><li class="toc-level-2"><a href="#ogranicheniya">Ограничения</a></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
+          <a class="toc-top" href="#content">Наверх ↑</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Electiv · система выбора элективных курсов · Высшая ИТ-школа КГУ</span>
+        <span class="footer-links">
+          <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
+          <a href="deployment.html">Развёртывание</a>
+          <a href="development.html">Разработка</a>
+          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <label class="sr-only" for="search-input" id="search-title">Поиск по документации</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> — выбор, <kbd>Enter</kbd> — открыть</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> — открыть поиск</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
+<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+</body>
+</html>
