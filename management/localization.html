@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru" data-page="localization">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Локализация — Electiv Docs</title>
+  <meta name="description" content="Русский и английский интерфейс, серверные ошибки, Excel и правила добавления нового языка.">
+  <meta name="theme-color" content="#0b4c8c">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=857467087e7b">
+  <link rel="stylesheet" href="assets/pygments.css?v=857467087e7b">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('electiv_docs_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body class="">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-button nav-toggle" type="button" data-sidebar-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="Electiv Docs — на главную">
+      <img class="brand-logo logo-light" src="assets/img/logo-header.png" alt="Высшая ИТ-школа КГУ">
+      <img class="brand-logo logo-dark" src="assets/img/logo-header-dark.png" alt="Высшая ИТ-школа КГУ">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Electiv Docs</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Открыть поиск" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <span>Поиск по документации</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+
+      <a class="icon-button" href="https://github.com/tichdog/management" target="_blank" rel="noopener" aria-label="Репозиторий на GitHub" title="Репозиторий на GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">Документация</span>
+        <span class="sidebar-version">Electiv · 2026</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Главы документации">
+        <p class="nav-group-label">Начало</p><ul class="nav-pages"><li class="nav-page"><a href="index.html" data-nav-page="index"><span class="nav-number">01</span><span>Обзор</span></a></li></ul><p class="nav-group-label">Архитектура</p><ul class="nav-pages"><li class="nav-page"><a href="architecture.html" data-nav-page="architecture"><span class="nav-number">02</span><span>Архитектура</span></a></li><li class="nav-page"><a href="backend.html" data-nav-page="backend"><span class="nav-number">03</span><span>Backend</span></a></li><li class="nav-page"><a href="database.html" data-nav-page="database"><span class="nav-number">04</span><span>База данных</span></a></li><li class="nav-page"><a href="security.html" data-nav-page="security"><span class="nav-number">05</span><span>Безопасность</span></a></li></ul><p class="nav-group-label">Работа системы</p><ul class="nav-pages"><li class="nav-page"><a href="api.html" data-nav-page="api"><span class="nav-number">06</span><span>API</span></a></li><li class="nav-page"><a href="frontend.html" data-nav-page="frontend"><span class="nav-number">07</span><span>Frontend</span></a></li><li class="nav-page"><a href="admin-panel.html" data-nav-page="admin-panel"><span class="nav-number">08</span><span>Админ-панель</span></a></li><li class="nav-page"><a href="allocation.html" data-nav-page="allocation"><span class="nav-number">09</span><span>Распределение</span></a></li><li class="nav-page"><a href="excel.html" data-nav-page="excel"><span class="nav-number">10</span><span>Excel</span></a></li></ul><p class="nav-group-label">Эксплуатация</p><ul class="nav-pages"><li class="nav-page"><a href="deployment.html" data-nav-page="deployment"><span class="nav-number">11</span><span>Развёртывание</span></a></li><li class="nav-page"><a href="development.html" data-nav-page="development"><span class="nav-number">12</span><span>Разработка</span></a></li><li class="nav-page active"><a href="localization.html" data-nav-page="localization" aria-current="page"><span class="nav-number">13</span><span>Локализация</span></a><ul class="nav-sections"><li><a href="localization.html#chto-lokalizovano">Что локализовано</a></li><li><a href="localization.html#kak-vybiraetsya-yazyk">Как выбирается язык</a></li><li><a href="localization.html#slovari">Словари</a></li><li><a href="localization.html#excel">Excel</a></li><li><a href="localization.html#kak-dobavit-novyy-yazyk">Как добавить новый язык</a></li><li><a href="localization.html#ogranicheniya">Ограничения</a></li><li><a href="localization.html#svyazannoe">Связанное</a></li></ul></li></ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">Репозиторий</a>
+        <span>v1 · 10.12.2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content">
+    <div class="content-grid">
+      <article class="article">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Документация</a>
+          <span class="sep">/</span>
+          <span>Эксплуатация</span>
+          <span class="sep">/</span>
+          <span>Локализация</span>
+        </nav>
+
+        <header class="page-header">
+          <p class="page-kicker">Глава 13 · Эксплуатация</p>
+          <h1>Локализация</h1>
+          <p class="page-lead">Русский и английский интерфейс, серверные ошибки, Excel и правила добавления нового языка.</p>
+          <div class="page-meta">
+            <span>Собрано 10.12.2026</span>
+            <a href="https://github.com/tichdog/management/blob/main/docs/localization.md" target="_blank" rel="noopener">Исходник на GitHub</a>
+            <a href="https://github.com/tichdog/management/issues" target="_blank" rel="noopener">Сообщить об ошибке</a>
+          </div>
+        </header>
+
+        <div class="prose">
+          <p>Приложение поддерживает русский (<code>ru</code>) и английский (<code>en</code>) языки. Язык
+выбирается в шапке приложения или на экране входа, сохраняется в
+<code>localStorage</code> (<code>electiv_language</code>) и передаётся на бэкенд заголовком
+<code>Accept-Language</code>.</p>
+<h2 id="chto-lokalizovano">Что локализовано<a class="heading-link" href="#chto-lokalizovano" aria-label="Скопировать ссылку на раздел «Что локализовано»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>все экраны студента и администратора;</li>
+<li>кнопки, подписи, подсказки, пустые состояния и сообщения загрузки;</li>
+<li>ошибки API, включая <code>401</code>, <code>403</code>, <code>404</code>, <code>409</code>, <code>422</code> и <code>503</code>;</li>
+<li>ошибки валидации Pydantic;</li>
+<li>ошибки импорта Excel;</li>
+<li>заголовки, названия листов и статусы Excel-выгрузок;</li>
+<li>форматы дат, периода и семестра.</li>
+</ul>
+<p>Не переводятся пользовательские данные: ФИО, названия дисциплин, коды групп,
+логины и содержимое БД. Это данные, а не текст интерфейса.</p>
+<h2 id="kak-vybiraetsya-yazyk">Как выбирается язык<a class="heading-link" href="#kak-vybiraetsya-yazyk" aria-label="Скопировать ссылку на раздел «Как выбирается язык»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ol>
+<li>При первом открытии приложения язык определяется по <code>navigator.language</code>:
+   <code>en-*</code> → английский, остальные → русский.</li>
+<li>Ручной выбор сохраняется в <code>localStorage</code> под ключом <code>electiv_language</code>.</li>
+<li>Для проверки можно открыть страницу с параметром <code>?lang=en</code> или <code>?lang=ru</code>.</li>
+<li><code>I18nProvider</code> выставляет <code>document.documentElement.lang</code> и передаёт
+   <code>Accept-Language</code> во все запросы API.</li>
+<li>Бэкенд читает <code>Accept-Language</code> в middleware и сохраняет язык в
+   <code>ContextVar</code> на время запроса.</li>
+</ol>
+<p>Без заголовка <code>Accept-Language</code> API отвечает на английском; Excel-функции при
+прямом вызове по умолчанию используют русский — так сохраняется совместимость
+с существующими файлами и тестами.</p>
+<h2 id="slovari">Словари<a class="heading-link" href="#slovari" aria-label="Скопировать ссылку на раздел «Словари»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="frontend">Frontend<a class="heading-link" href="#frontend" aria-label="Скопировать ссылку на раздел «Frontend»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>frontend/src/i18n/
+  core.ts                 # типы, выбор языка, translate(), localeTag()
+  I18nProvider.tsx        # React-контекст и хук useI18n()
+  formatters.ts           # даты и названия периодов
+  locales/en.ts           # английский словарь
+</code></pre></div></figure>
+
+<p>Русские строки в коде — исходные ключи. Если перевода нет, возвращается
+русская строка. Это сделано намеренно: новый экран не сломается, даже если
+перевод ещё не добавили.</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useI18n</span><span class="p">()</span>
+
+<span class="nx">t</span><span class="p">(</span><span class="s1">'Заявки'</span><span class="p">)</span>
+<span class="nx">t</span><span class="p">(</span><span class="s1">'Показано {shown} из {total}'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">shown</span><span class="o">:</span><span class="w"> </span><span class="kt">10</span><span class="p">,</span><span class="w"> </span><span class="nx">total</span><span class="o">:</span><span class="w"> </span><span class="kt">40</span><span class="w"> </span><span class="p">})</span>
+</code></pre></div></figure>
+
+<h3 id="backend">Backend<a class="heading-link" href="#backend" aria-label="Скопировать ссылку на раздел «Backend»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>backend/app/core/i18n.py   # Locale, словари, resolve_locale(), t()
+</code></pre></div></figure>
+
+<ul>
+<li>для API исходные сообщения английские, словарь <code>API_RU</code> переводит их на
+  русский;</li>
+<li>для Excel исходные сообщения русские, словарь <code>EXCEL_EN</code> переводит их на
+  английский;</li>
+<li><code>t()</code> использует язык текущего запроса, <code>translate(locale, text)</code> — явно
+  заданный язык.</li>
+</ul>
+<p>Ошибки API возвращаются в прежнем формате:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Требуется доступ администратора"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div></figure>
+
+<p>Ошибки валидации:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"missing"</span><span class="p">,</span><span class="w"> </span><span class="nt">"loc"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"body"</span><span class="p">,</span><span class="w"> </span><span class="s2">"priorities"</span><span class="p">],</span><span class="w"> </span><span class="nt">"msg"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Поле обязательно"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div></figure>
+
+<h2 id="excel">Excel<a class="heading-link" href="#excel" aria-label="Скопировать ссылку на раздел «Excel»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<p>В английской локали:</p>
+<ul>
+<li>заголовки каталога: <code>Discipline</code>, <code>Teacher</code>, <code>Course</code>, <code>Seats</code>, <code>Groups</code>,
+  <code>Elective description</code>, <code>About the teacher</code>;</li>
+<li>листы распределения: <code>Summary</code>, <code>Assignments</code>, <code>No application</code>,
+  <code>Capacity</code>;</li>
+<li>статусы: <code>Assigned</code>, <code>Unassigned</code>, <code>No application</code>;</li>
+<li>шаблон содержит листы <code>Electives</code>, <code>Example</code>, <code>Instructions</code>.</li>
+</ul>
+<p>Импорт принимает и русские, и английские заголовки. Это важно: файл,
+выгруженный в одной локали, можно загрузить после переключения языка.</p>
+<h2 id="kak-dobavit-novyy-yazyk">Как добавить новый язык<a class="heading-link" href="#kak-dobavit-novyy-yazyk" aria-label="Скопировать ссылку на раздел «Как добавить новый язык»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<h3 id="1-frontend-slovar">1. Frontend-словарь<a class="heading-link" href="#1-frontend-slovar" aria-label="Скопировать ссылку на раздел «1. Frontend-словарь»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>Создайте <code>frontend/src/i18n/locales/xx.ts</code> по образцу <code>en.ts</code>: ключи — русские
+исходные строки, значения — перевод. Затем зарегистрируйте язык в
+<code>frontend/src/i18n/core.ts</code>:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Locale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ru'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'en'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'xx'</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">LOCALES</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'ru'</span><span class="p">,</span><span class="w"> </span><span class="s1">'en'</span><span class="p">,</span><span class="w"> </span><span class="s1">'xx'</span><span class="p">]</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">dictionaries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ru</span><span class="o">:</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="nx">en</span><span class="p">,</span><span class="w"> </span><span class="nx">xx</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div></figure>
+
+<p>Добавьте вариант в <code>LanguageSwitcher</code> (<code>RU</code>, <code>EN</code>, <code>XX</code>) и проверьте
+<code>getInitialLocale()</code>.</p>
+<h3 id="2-backend-slovar">2. Backend-словарь<a class="heading-link" href="#2-backend-slovar" aria-label="Скопировать ссылку на раздел «2. Backend-словарь»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<p>В <code>backend/app/core/i18n.py</code>:</p>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="n">Locale</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"ru"</span><span class="p">,</span> <span class="s2">"en"</span><span class="p">,</span> <span class="s2">"xx"</span><span class="p">]</span>
+<span class="n">SUPPORTED_LOCALES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"ru"</span><span class="p">,</span> <span class="s2">"en"</span><span class="p">,</span> <span class="s2">"xx"</span><span class="p">)</span>
+<span class="n">API_XX</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"Admin access required"</span><span class="p">:</span> <span class="s2">"..."</span> <span class="p">}</span>
+<span class="n">EXCEL_XX</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"Дисциплина"</span><span class="p">:</span> <span class="s2">"..."</span> <span class="p">}</span>
+</code></pre></div></figure>
+
+<p><code>resolve_locale()</code> должен распознавать тег <code>xx</code>, а <code>translate()</code> — выбирать
+<code>API_XX</code> для английских исходных строк и <code>EXCEL_XX</code> для русских.</p>
+<h3 id="3-proverka">3. Проверка<a class="heading-link" href="#3-proverka" aria-label="Скопировать ссылку на раздел «3. Проверка»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h3>
+<ul>
+<li>переключить язык в шапке и на экране входа;</li>
+<li>проверить ошибку без токена, ошибку валидации и Excel-выгрузку;</li>
+<li>добавить тест в <code>backend/tests/test_i18n.py</code>;</li>
+<li>выполнить:</li>
+</ul>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
+
+<span class="nb">cd</span><span class="w"> </span>../frontend
+npm<span class="w"> </span>run<span class="w"> </span>build
+
+<span class="nb">cd</span><span class="w"> </span>..
+python<span class="w"> </span>docs/build_site.py
+python<span class="w"> </span>docs/check_site.py
+</code></pre></div></figure>
+
+<h2 id="ogranicheniya">Ограничения<a class="heading-link" href="#ogranicheniya" aria-label="Скопировать ссылку на раздел «Ограничения»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li>Служебные сообщения CLI-скриптов (<code>create_admin</code>, <code>seed_test_users</code> и т.д.)
+  остаются на русском: это инструменты разработчика, а не пользовательский
+  интерфейс.</li>
+<li>Содержимое документации ведётся на русском; язык приложения и язык
+  документации — независимые вещи.</li>
+<li>Пользовательские данные из БД не переводятся.</li>
+<li>Сторонние сообщения, которые не удалось сопоставить со словарём, выводятся
+  на языке источника.</li>
+</ul>
+<h2 id="svyazannoe">Связанное<a class="heading-link" href="#svyazannoe" aria-label="Скопировать ссылку на раздел «Связанное»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
+<ul>
+<li><a href="frontend.html">Frontend</a> — компоненты и подключение языка.</li>
+<li><a href="backend.html">Backend</a> — API и middleware.</li>
+<li><a href="excel.html">Excel</a> — локализованные форматы файлов.</li>
+<li><a href="development.html">Разработка и тесты</a> — проверки и CI.</li>
+</ul>
+        </div>
+
+        <nav class="page-nav" aria-label="Навигация по главам"><a class="prev" href="development.html"><span class="page-nav-label">← Предыдущая глава</span><span class="page-nav-title">Разработка и тесты</span></a></nav>
+      </article>
+
+      <aside class="toc" aria-label="Содержание страницы">
+        <div class="toc-inner">
+          <p class="toc-title">На этой странице</p>
+          <ul class="toc-list"><li class="toc-level-2"><a href="#chto-lokalizovano">Что локализовано</a></li><li class="toc-level-2"><a href="#kak-vybiraetsya-yazyk">Как выбирается язык</a></li><li class="toc-level-2"><a href="#slovari">Словари</a><ul class="toc-list"><li class="toc-level-3"><a href="#frontend">Frontend</a></li><li class="toc-level-3"><a href="#backend">Backend</a></li></ul></li><li class="toc-level-2"><a href="#excel">Excel</a></li><li class="toc-level-2"><a href="#kak-dobavit-novyy-yazyk">Как добавить новый язык</a><ul class="toc-list"><li class="toc-level-3"><a href="#1-frontend-slovar">1. Frontend-словарь</a></li><li class="toc-level-3"><a href="#2-backend-slovar">2. Backend-словарь</a></li><li class="toc-level-3"><a href="#3-proverka">3. Проверка</a></li></ul></li><li class="toc-level-2"><a href="#ogranicheniya">Ограничения</a></li><li class="toc-level-2"><a href="#svyazannoe">Связанное</a></li></ul>
+          <a class="toc-top" href="#content">Наверх ↑</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Electiv · система выбора элективных курсов · Высшая ИТ-школа КГУ</span>
+        <span class="footer-links">
+          <a href="https://github.com/tichdog/management" target="_blank" rel="noopener">GitHub</a>
+          <a href="deployment.html">Развёртывание</a>
+          <a href="development.html">Разработка</a>
+          <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <label class="sr-only" for="search-input" id="search-title">Поиск по документации</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Поиск по документации" autocomplete="off" spellcheck="false" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close>Esc</button>
+    </div>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> — выбор, <kbd>Enter</kbd> — открыть</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> — открыть поиск</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="search-index.js?v=857467087e7b" defer></script>
+<script src="assets/app.js?v=857467087e7b" defer></script>
+</body>
+</html>
