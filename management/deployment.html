@@ -7,8 +7,8 @@
   <meta name="description" content="Docker Compose, PostgreSQL, миграции, первый администратор, backup, HTTPS и GitHub Pages.">
   <meta name="theme-color" content="#0b4c8c">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
-  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/style.css?v=d7f10d0e0fc5">
+  <link rel="stylesheet" href="assets/pygments.css?v=d7f10d0e0fc5">
   <script>
     (() => {
       try {
@@ -485,26 +485,34 @@ curl<span class="w"> </span>http://localhost:8080/api/v1/health/db
 </ul>
 <h2 id="dokumentatsiya-na-github-pages">Документация на GitHub Pages<a class="heading-link" href="#dokumentatsiya-na-github-pages" aria-label="Скопировать ссылку на раздел «Документация на GitHub Pages»" title="Скопировать ссылку на раздел"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a></h2>
 <p>Сайт документации лежит в <code>docs-site/</code> и собирается из Markdown-файлов
-<code>docs/*.md</code> скриптом <code>docs/build_site.py</code>. Для публикации добавлен workflow
-<code>.github/workflows/pages.yml</code>.</p>
-<p>Что делает workflow:</p>
+<code>docs/*.md</code> скриптом <code>docs/build_site.py</code>.</p>
+<p>Публикация вынесена в отдельный репозиторий <code>tichdog.github.io</code>: готовые
+файлы лежат в папке <code>management/</code> пользовательского сайта. В репозитории
+<code>management</code> GitHub Pages <strong>не включается</strong> и workflow публикации нет.</p>
+<p>Почему так: project Pages для репозитория <code>management</code> использовал бы тот же
+URL <code>https://tichdog.github.io/management/</code>, что и папка <code>management/</code> в
+пользовательском сайте. Два источника на один адрес конфликтуют, поэтому
+оставлен только пользовательский сайт.</p>
+<p>Порядок обновления документации:</p>
 <ol>
-<li>запускается при push в <code>main</code>, если изменились <code>docs/**</code>, <code>docs-site/**</code>
-   или сам workflow;</li>
-<li>устанавливает Python 3.12 и зависимости из <code>docs/requirements.txt</code>;</li>
-<li>выполняет <code>python docs/build_site.py</code>;</li>
-<li>загружает <code>docs-site/</code> как artifact GitHub Pages;</li>
-<li>публикует сайт.</li>
+<li>Собрать сайт локально;</li>
+<li>скопировать содержимое <code>docs-site/</code> в <code>management/</code> репозитория
+   <code>tichdog.github.io</code>;</li>
+<li>закоммитить и запушить изменения в <code>tichdog.github.io</code>.</li>
 </ol>
-<p>Чтобы включить публикацию:</p>
-<ol>
-<li>Откройте GitHub → репозиторий → <strong>Settings → Pages</strong>.</li>
-<li>В <strong>Build and deployment → Source</strong> выберите <strong>GitHub Actions</strong>.</li>
-<li>Сделайте push в <code>main</code> или запустите workflow вручную
-   (<strong>Actions → Deploy documentation to GitHub Pages → Run workflow</strong>).</li>
-<li>Через несколько минут сайт будет доступен по адресу
-   <code>https://&lt;username&gt;.github.io/management/</code>.</li>
-</ol>
+<figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>docs/requirements.txt
+python<span class="w"> </span>docs/build_site.py
+
+<span class="c1"># путь к локальной копии пользовательского сайта</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>../tichdog.github.io/management
+cp<span class="w"> </span>-a<span class="w"> </span>docs-site<span class="w"> </span>../tichdog.github.io/management
+
+<span class="nb">cd</span><span class="w"> </span>../tichdog.github.io
+git<span class="w"> </span>add<span class="w"> </span>management
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"docs: update Electiv documentation"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></div></figure>
+
 <p>Локальная сборка и проверка:</p>
 <figure class="code-block"><figcaption class="code-toolbar"><span>Код</span><button class="copy-code" type="button">Копировать</button></figcaption><div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>docs/requirements.txt
 python<span class="w"> </span>docs/build_site.py
@@ -534,7 +542,6 @@ frontend/.dockerignore
 docs/build_site.py              # сборка HTML-документации
 docs/requirements.txt           # Markdown + Pygments
 docs-site/                      # статический сайт
-.github/workflows/pages.yml     # публикация на GitHub Pages
 </code></pre></div></figure>
 
 <p>Локальная разработка без Docker не меняется: backend запускается через
@@ -591,7 +598,7 @@ docs-site/                      # статический сайт
 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
-<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+<script src="search-index.js?v=d7f10d0e0fc5" defer></script>
+<script src="assets/app.js?v=d7f10d0e0fc5" defer></script>
 </body>
 </html>

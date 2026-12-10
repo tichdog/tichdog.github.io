@@ -7,8 +7,8 @@
   <meta name="description" content="Локальный запуск, скрипты, миграции, 94 теста, соглашения и сборка документации.">
   <meta name="theme-color" content="#0b4c8c">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=29f3b5fb8ed8">
-  <link rel="stylesheet" href="assets/pygments.css?v=29f3b5fb8ed8">
+  <link rel="stylesheet" href="assets/style.css?v=d7f10d0e0fc5">
+  <link rel="stylesheet" href="assets/pygments.css?v=d7f10d0e0fc5">
   <script>
     (() => {
       try {
@@ -392,9 +392,11 @@ python<span class="w"> </span>-m<span class="w"> </span>http.server<span class="
 <li>собирает <code>404.html</code>;</li>
 <li>копирует статические ассеты из <code>docs-site/assets/</code>.</li>
 </ul>
-<p>Публикация — через <code>.github/workflows/pages.yml</code>. В GitHub:
-<strong>Settings → Pages → Source: GitHub Actions</strong>. Сайт будет доступен по адресу
-<code>https://&lt;username&gt;.github.io/management/</code>.</p>
+<p>Публикация — в репозитории <code>tichdog.github.io</code>, в папке <code>management/</code>.
+В репозитории <code>management</code> GitHub Pages не включается: project Pages занял бы
+тот же URL <code>https://tichdog.github.io/management/</code> и конфликтовал бы с папкой
+пользовательского сайта. Готовый <code>docs-site/</code> копируется в pages-репозиторий
+вручную.</p>
 <p>Дизайн-проход сайта выполнен по методике <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop</a>
 (Damir Sokolovsky, CC BY 4.0).</p>
 <p>Если меняете структуру глав, обновите front matter:</p>
@@ -516,7 +518,7 @@ python<span class="w"> </span>docs/build_site.py
 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="search-index.js?v=29f3b5fb8ed8" defer></script>
-<script src="assets/app.js?v=29f3b5fb8ed8" defer></script>
+<script src="search-index.js?v=d7f10d0e0fc5" defer></script>
+<script src="assets/app.js?v=d7f10d0e0fc5" defer></script>
 </body>
 </html>
